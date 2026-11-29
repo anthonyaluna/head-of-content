@@ -50,7 +50,7 @@ Each creates timestamped run folders with `raw.json` → `outliers.json` → `vi
 
 Configure research targets in `.claude/context/` (user-managed; never overwrite automatically) and brand/ICP context in `.agents/product-marketing.md`:
 - `.agents/product-marketing.md` - Principal brand architecture, Ideal Client Profile (ICP), Anti-Target filters, AEO regional clusters, and compliance guardrails
-- `prompts/facebook/` - Canonical Facebook Content Architect v2.1 prompt pack (`system-prompt-v2.md` for Claude/Gemini/API, plus `<8,000`-char `chatgpt-project-instructions.md` with all mandatory rules inline and `reference-examples.md` for brand theses, AEO tables, and worked acceptance tests)
+- [Facebook prompt pack](prompts/facebook/README.md) - Instructions for Claude/Gemini/API and ChatGPT Projects, sources for Anthony and Coastline voice, an optional account-specific performance brief, and the QA handoff for civic and ticket-access posts.
 - `x-accounts.md` - X/Twitter handles to monitor
 - `instagram-accounts.md` - Instagram accounts to track
 - `tiktok-accounts.md` - TikTok accounts to track

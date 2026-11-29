@@ -52,11 +52,13 @@ For group distribution, verify group existence, rules, and audience fit. Use a t
 
 ## Three-seat QA and decisions
 
-1. Strategist: algorithm/editorial score >=72, ICP >=75, zero Anti-ICP/scam flags, triggered disclaimer present, and civic bridge supported. Scores are review judgments, not predicted engagement.
+1. Strategist: for authority posts, require an editorial score >=72, ICP >=75, zero Anti-ICP/scam flags, the triggered disclaimer, and a supported civic bridge where applicable. For Anthony’s Facebook community posts covered by the carve-out above, verify the local facts, source, speaker and reader benefit. Use the dedicated civic QA route described below.
 2. Editor: observed visual/verbal opening in 0–3s, legible burned-in captions, visual changes every 3–5s, clean watermark-free export, 15–75s video or 5–12-slide carousel, and a loop for video. Apply only the relevant format checks. Unknown review evidence is Pending, never a pass.
-3. Distribution: external URLs moved to first comment/DM plan, an assigned two-hour comment-response plan, and weekly attribution logging by Owner Mindset, Operational Excellence, or AEO Vacancy. A plan is not proof that all future replies met the SLA.
+3. Distribution: use the first-comment/DM plan for routine external links. When a Facebook post’s primary job is helping the reader buy tickets, register or reach a specific resource, a verified direct link may appear in the body. Verify the exact destination and the intended action. Other links, engagement bait and individual group rules receive their usual review. Assign the two-hour comment-response plan. For weekly attribution, record the actual account, objective and available outcome. Use the existing owner/operations/AEO categories for authority posts.
 
-Composite = 0.50 * AlgoScore + 0.35 * ICPFit + 0.15 * AEOScore - 10 if the editor seat fails. Missing component scores stay missing, never silently become zero or perfect.
+For the Facebook civic route, pass the account, post job, format and evidence to the canonical QA tool. A completed review returns `READY_FOR_DRAFT_HANDOFF`. Commercial ICP and the authority composite are inapplicable for this route. Missing, stale or mismatched evidence still requires review. The review decision covers the draft only. See [the QA skill](../.claude/skills/content-qa-gate/SKILL.md) for the input contract.
+
+For authority posts, Composite = 0.50 * AlgoScore + 0.35 * ICPFit + 0.15 * AEOScore - 10 if the editor seat fails. Missing component scores stay missing, never silently become zero or perfect.
 
 - >=78 with all applicable seats passing: STAGE_AS_TRIAL_REEL_FIRST for eligible Instagram video, otherwise GO_MAIN_FEED.
 - 68–77.9 with no hard flags and complete required evidence: TRIAL_VERSION_TEST_ONLY.

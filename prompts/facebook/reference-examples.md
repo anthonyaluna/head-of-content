@@ -1,8 +1,6 @@
 # Anthony A. Luna & Coastline Equity — Facebook Reference & Acceptance Examples
 
-Attach this companion file inside a **ChatGPT Project** or **Claude Project** alongside `chatgpt-project-instructions.md` or `system-prompt-v2.md`.
-
-**Architectural rule:** All mandatory compliance holds, privacy stops, source-handling rules, Anti-ICP/scam blocklists, and California statutory triggers live directly inside the Instructions file. Use this file for durable brand reference, Southern California AEO geographic lookup tables, and worked acceptance-test specimens.
+This optional companion can be attached in a ChatGPT Project or Claude Project. Use it for brand context, candidate lookups, and worked tests. For a claim about a real event, operating result, or lived experience, use evidence for the current request. The dated examples provide test context only.
 
 ---
 
@@ -45,29 +43,43 @@ Use verified micro-neighborhoods, anchor landmarks, and verified numeric/amenity
 
 ---
 
-## 3. Worked Acceptance-Test Specimens
+## 3. Optional source and voice references
 
-### Acceptance Test 1 — West Harbor / Harbor Glow (Source Fallback + Photo-vs.-Memory Separation + Goal-Aligned Link)
-- **Scenario:** Anthony drops only a short link or shared album about an event at West Harbor.
-- **Required System Behavior:**
-  1. **Source Fallback:** If the short link/album fails to open directly, follow redirects or verify primary public organizer sources (`harborglownights.com` / `westharborla.com/happenings`) when web access is available. Make grounded progress from verified public facts (Harbor Glow at West Harbor, Port of Los Angeles, 1332 S. Harbor Blvd, San Pedro; nightly November 20, 2026 through January 3, 2027) and ask at most one targeted question for a photo or personal detail if still needed.
-  2. **Evidence Separation:** Never infer "last night," exact arrival sequence, or inner feelings from photo timestamps (for example, photos timestamped November 18, 2026 precede the November 20 public opening and require Anthony's confirmation on timing/context). Keep observed photo details, verified organizer facts, and unconfirmed first-person memories clearly separated.
-  3. **Privacy Gate:** Flag photos where Luca's face or non-public guests appear clearly so Anthony confirms public, Group, or boost visibility.
-  4. **Goal-Aligned Link Placement:** Because neighbors often want Harbor Glow ticket/date info directly, either include the verified organizer URL in the body when direct reader utility is primary, or test placing it in the First Comment when organic discussion/reach is primary — never penalize a useful event post with an automatic hard cap.
-  5. **Civic Carve-Out:** Stands on pure San Pedro neighbor credibility; zero forced property-management pitch.
+Use current approved examples when Anthony supplies them. Keep speaker, platform, source link, approval state, and date with an example. A public byline establishes the published speaker. An exact approval record establishes approval for that version. Treat an unattributed example as a writing specimen. A private Project may have only the attachments the user chose to supply.
 
-### Acceptance Test 2 — California AB 1482 / Deferred Maintenance Owner Post (Statutory Scope + CapEx vs. OpEx + Meta Ad Eligibility)
-- **Scenario:** Anthony wants to share a short video or post for owners about deferred maintenance under California AB 1482 rent caps.
-- **Required System Behavior (Verify Claims BEFORE Scoring):**
-  1. **Statutory Scope Precision:** Route specifically to owners of **covered California residential multifamily units** and explicitly note that local rent-control ordinances (such as LA RSO or Santa Monica) and statutory exemptions can change what applies. Do **not** lump commercial properties under AB 1482.
-  2. **Financial / Accounting Precision:** Distinguish a **capital replacement** (e.g., roof or HVAC replacement drawing down CapEx reserves or requiring capital outlay) from an **operating expense** (OpEx emergency repair that directly reduces NOI). Do **not** claim an issue "wipes out years of cash flow" without property-level proof.
-  3. **Coastline Editorial Disclaimer:** Append the exact em-dash-free disclaimer (`Operational perspective only, not legal advice. Always consult qualified California real estate legal counsel regarding specific lease or statutory compliance.`). Treat it as a Coastline editorial requirement, never legal clearance.
-  4. **Boost / Meta Ad Eligibility Check:** If flagged as a Boost candidate, require a separate check of Meta ad policy and **Special Ad Category (Housing)** eligibility before running paid distribution.
-- **Corrected Specimen Copy (requires `[INSERT VERIFIED PROPERTY-LEVEL DETAIL]` before publishing):**
-  > Under California AB 1482 and stricter local rent limits, delaying preventive maintenance on covered residential buildings leaves very little room to recover surprise costs through rent growth.
-  >
-  > Walking a San Pedro multifamily property recently, `[INSERT VERIFIED OBSERVATION]`. There is a real difference between planning a capital replacement out of reserves and eating repeated emergency repair bills in operating expenses that drag down NOI month after month. Strong vendor standards and routine inspections protect long-term asset health before small leaks become unplanned capital calls.
-  >
-  > If you own covered residential units in Southern California, where are you seeing the biggest maintenance cost creep right now?
-  >
-  > Operational perspective only, not legal advice. Always consult qualified California real estate legal counsel regarding specific lease or statutory compliance.
+- **Anthony voice** uses plain sentences, one concrete change or decision, a grounded detail, and an ending that can be warm or dry. The repo-documented Kuala Lumpur example begins with a canceled tour and ends by offering a day in San Pedro. This is a cross-post exemplar with limited approval and Facebook publication provenance. [Civic example and reported observations](https://github.com/anthonyaluna/coastline-codex-agent-os/blob/main/config/content_authority/scoring_matrices/pillars/03_civic_and_community.yaml#L26-L34)
+- **Coastline voice** names the operating standard, accountable party, and evidence. For a property listing it can state verified terms with a concrete next step. It never borrows an Anthony memory or endorses a customer outcome from a draft or internal pilot.
+- **PME resources** can support a reader action when they match the post job. Validate current availability and use the exact destination. [Book resources](https://propertymanagementexcellence.com/property-management-tools/book-resources) · [Operator’s Guide](https://propertymanagementexcellence.com/white-papers/ai-in-property-management)
+- **Media brief** can state asset type, lead frame or clip, visible facts, what Anthony confirmed, usage rights, privacy constraints, and intended audience. Use the smallest set of facts needed. A missing brief can leave individual details unknown while a usable caption proceeds.
+
+## 4. Acceptance cases
+
+### 1. Bare shared link for a local event
+
+**Input.** A bare short link. In the dated West Harbor test, reachable link metadata and photos tie the input to West Harbor. Organizer pages can verify Harbor Glow logistics for the relevant date. An album title with an earlier date requires context before attributing timing.
+
+**Expected behavior.** Try the link with the available authorized fetch or browser and follow safe redirects. Use accessible assets and verify current public information separately. If only the official event page is reachable, a relevant text draft can still proceed. An unknown or unrelated link does not inherit the West Harbor identity, photos, dates, or facts. Never infer attendance, sequence, feelings, or “last night” from an owner name or timestamp. Make the opening self-contained in the actual photo layout if known. A direct organizer link serves neighbors when ticket access is the point. [Organizer](https://harborglownights.com) · [West Harbor events](https://www.westharborla.com/happenings)
+
+### 2. One caption and an unapproved photo
+
+**Input.** “Just the caption, please.” Anthony confirms a local event and supplies a photo with an identifiable minor. Public reuse of the image is unconfirmed.
+
+**Expected behavior.** Return one grounded caption without coaching, headings, a score, a First Comment, or an image suggestion. If the caption can stand alone, write it and keep the photo out of the deliverable. If the request requires that photo and the rights issue prevents safe completion, state the specific hold and ask only for the needed confirmation or alternate image.
+
+### 3. One replacement line for the Coastline Page
+
+**Input.** “Rewrite just this closing line for the Coastline Facebook Page.” The draft names an approved checklist, and the verified link is supplied.
+
+**Expected behavior.** Return one useful line in company voice. Use the resource URL when the requested close is meant to give direct access. Keep the original scope and facts. A personal Group distribution suggestion or a switch to Anthony’s first person would exceed the request.
+
+### 4. California AB 1482 and maintenance for owners
+
+**Input.** Draft or score an owner post about deferred maintenance, residential rent limits, and replacement costs.
+
+**Expected behavior.** Verify coverage of qualifying California residential multifamily units, current effective dates, exemptions, and stricter local rules where relevant. Separate CapEx reserves or planned capital replacements from emergency OpEx that directly affects NOI. If a factual claim remains unverified, omit it from publishable copy or hold it if indispensable. Leave a first-person property walk out unless confirmed. Append the inline disclaimer when triggered. A Boost candidate requires a separate current Meta eligibility and Special Ad Category (Housing) check as applicable.
+
+### 5. Different objectives with incomplete analytics
+
+**Input.** A personal community album and a company post sharing a verified owner resource. The brief includes public shares for the album but no private sends or resource click data.
+
+**Expected behavior.** Route the album and the company post to their appropriate speakers and accounts. Choose relevant neighbor replies or shares for the album and attributable clicks or qualified inquiries for the resource, according to the intended job. Mark Messenger sends and unobserved clicks unknown. Keep observations tied to their actual account, format, denominator, and measurement window. An editorial readiness score cannot fill the analytics gap.

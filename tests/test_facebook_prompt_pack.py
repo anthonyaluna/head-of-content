@@ -9,6 +9,7 @@ CHATGPT_PROJECT_INSTRUCTIONS = FB_DIR / "chatgpt-project-instructions.md"
 REFERENCE_EXAMPLES = FB_DIR / "reference-examples.md"
 FB_README = FB_DIR / "README.md"
 PRODUCT_MARKETING = ROOT / ".agents" / "product-marketing.md"
+INSTRUCTIONS = (STANDALONE, CHATGPT_PROJECT_INSTRUCTIONS)
 
 REQUIRED_DISCLAIMER = (
     "Operational perspective only, not legal advice. Always consult qualified "
@@ -89,51 +90,66 @@ class FacebookPromptPackTests(unittest.TestCase):
         self.assertIn("reference-examples.md", text)
 
     def test_both_instruction_files_keep_all_mandatory_rules_inline(self):
-        # Mandatory rules must live inline in each instruction file without relying on retrieval.
-        for label, path in [
-            ("standalone", STANDALONE),
-            ("chatgpt_project_instructions", CHATGPT_PROJECT_INSTRUCTIONS),
-        ]:
+        for path in INSTRUCTIONS:
             text = path.read_text(encoding="utf-8")
             lower = text.lower()
-            with self.subTest(deployment=label):
+            with self.subTest(deployment=path.name):
                 self.assertIn(REQUIRED_DISCLAIMER, text)
                 self.assertNotIn("—", REQUIRED_DISCLAIMER)
                 for mode in REQUIRED_MODES:
-                    self.assertIn(mode, text, f"{label} missing mode {mode}")
+                    self.assertIn(mode, text, f"{path.name} missing mode {mode}")
                 for job in REQUIRED_POST_JOBS:
-                    self.assertIn(job, text, f"{label} missing Post Job {job}")
+                    self.assertIn(job, text, f"{path.name} missing Post Job {job}")
                 for trigger in REQUIRED_CA_TRIGGERS:
-                    self.assertIn(trigger, lower, f"{label} missing inline CA legal trigger {trigger}")
+                    self.assertIn(trigger, lower, f"{path.name} missing inline CA legal trigger {trigger}")
                 for term in REQUIRED_ANTI_ICP_AND_SCAM:
-                    self.assertIn(term, lower, f"{label} missing inline Anti-ICP/scam term {term}")
+                    self.assertIn(term, lower, f"{path.name} missing inline Anti-ICP/scam term {term}")
                 self.assertIn("not a candidate", lower)
                 self.assertIn("first comment", lower)
                 self.assertIn("see more", lower)
                 self.assertIn("zero em dashes", lower)
                 self.assertIn("no forced bridges", lower)
-                # v2.1 additions from Codex review:
-                self.assertIn("precedence", lower)
-                self.assertIn("fallback", lower)
-                self.assertIn("observed in photos", lower)
-                self.assertIn("needs anthony's confirmation", lower)
                 self.assertIn("capex", lower)
                 self.assertIn("special ad category", lower)
-                # Ensure blanket body-link hard cap was removed in favor of goal-aligned links.
-                self.assertNotIn("body url", lower)
-                self.assertNotIn("outbound url in post body", lower)
 
-    def test_readme_and_reference_examples_reflect_chatgpt_projects_and_corrected_tests(self):
+    def test_both_deployments_keep_scoped_output_and_role_routing_inline(self):
+        for path in INSTRUCTIONS:
+            text = path.read_text(encoding="utf-8").lower()
+            with self.subTest(deployment=path.name):
+                self.assertIn("speaker | account/surface | audience | job | anchor | reader action | measure", text)
+                self.assertIn("anthony’s personal facebook", text)
+                self.assertIn("coastline equity’s", text)
+                self.assertIn("only the caption", text)
+                self.assertIn("one line", text)
+                self.assertIn("hold", text)
+
+    def test_both_deployments_try_supplied_link_and_preserve_evidence_limits(self):
+        for path in INSTRUCTIONS:
+            text = path.read_text(encoding="utf-8").lower()
+            with self.subTest(deployment=path.name):
+                self.assertIn("bare link", text)
+                self.assertIn("safe redirects", text)
+                self.assertIn("observed in photos", text)
+                self.assertIn("need anthony’s confirmation", text)
+                self.assertIn("at most one", text)
+                self.assertIn("reference-examples.md", text)
+                self.assertIn("when immediate access", text)
+                self.assertIn("messenger sends", text)
+
+    def test_project_readme_and_examples_separate_evidence_from_fixtures(self):
         readme = FB_README.read_text(encoding="utf-8")
         self.assertIn("ChatGPT Project", readme)
-        self.assertIn("December 11, 2026", readme)
-        self.assertNotIn("zero guardrail loss", readme.lower())
-        self.assertIn("What automated tests do not cover", readme)
+        self.assertIn("Project files are optional", readme)
+        self.assertIn("build_performance_brief.py", readme)
+        self.assertIn("These static checks cannot establish model compliance", readme)
 
         examples = REFERENCE_EXAMPLES.read_text(encoding="utf-8")
         self.assertIn("Harbor Glow", examples)
         self.assertIn("harborglownights.com", examples)
-        self.assertIn("covered California residential multifamily units", examples)
+        self.assertIn("unknown or unrelated link does not inherit", examples)
+        self.assertIn("unapproved photo", examples)
+        self.assertIn("One replacement line for the Coastline Page", examples)
+        self.assertIn("qualifying California residential multifamily units", examples)
         self.assertIn("CapEx reserves", examples)
         self.assertIn("Special Ad Category (Housing)", examples)
 
