@@ -5,8 +5,8 @@ ROOT = Path(__file__).resolve().parents[1]
 FB_DIR = ROOT / "prompts" / "facebook"
 
 STANDALONE = FB_DIR / "system-prompt-v2.md"
-CUSTOM_GPT_INSTRUCTIONS = FB_DIR / "chatgpt-custom-gpt-instructions.md"
-CUSTOM_GPT_KNOWLEDGE = FB_DIR / "chatgpt-custom-gpt-knowledge.md"
+CHATGPT_PROJECT_INSTRUCTIONS = FB_DIR / "chatgpt-project-instructions.md"
+REFERENCE_EXAMPLES = FB_DIR / "reference-examples.md"
 FB_README = FB_DIR / "README.md"
 PRODUCT_MARKETING = ROOT / ".agents" / "product-marketing.md"
 
@@ -75,25 +75,26 @@ REQUIRED_ANTI_ICP_AND_SCAM = [
 
 
 class FacebookPromptPackTests(unittest.TestCase):
-    def test_all_prompt_pack_files_exist(self):
-        for path in [STANDALONE, CUSTOM_GPT_INSTRUCTIONS, CUSTOM_GPT_KNOWLEDGE, FB_README]:
+    def test_all_prompt_pack_files_exist_and_legacy_custom_gpt_removed(self):
+        for path in [STANDALONE, CHATGPT_PROJECT_INSTRUCTIONS, REFERENCE_EXAMPLES, FB_README]:
             self.assertTrue(path.is_file(), f"Missing {path}")
+        self.assertFalse((FB_DIR / "chatgpt-custom-gpt-instructions.md").exists())
+        self.assertFalse((FB_DIR / "chatgpt-custom-gpt-knowledge.md").exists())
 
-    def test_custom_gpt_instructions_fit_8000_char_cap_lf_and_crlf(self):
-        text = CUSTOM_GPT_INSTRUCTIONS.read_text(encoding="utf-8")
+    def test_chatgpt_project_instructions_fit_8000_char_cap_lf_and_crlf(self):
+        text = CHATGPT_PROJECT_INSTRUCTIONS.read_text(encoding="utf-8")
         crlf_text = text.replace("\r\n", "\n").replace("\n", "\r\n")
-        self.assertLessEqual(len(text), 8000, f"LF length {len(text)} exceeds 8000-char Custom GPT cap")
-        self.assertLessEqual(len(crlf_text), 8000, f"CRLF length {len(crlf_text)} exceeds 8000-char Custom GPT cap")
-        self.assertIn("chatgpt-custom-gpt-knowledge.md", text)
+        self.assertLessEqual(len(text), 8000, f"LF length {len(text)} exceeds 8000-char cap")
+        self.assertLessEqual(len(crlf_text), 8000, f"CRLF length {len(crlf_text)} exceeds 8000-char cap")
+        self.assertIn("reference-examples.md", text)
 
-    def test_both_deployments_preserve_all_modes_jobs_and_core_guardrails(self):
-        standalone_text = STANDALONE.read_text(encoding="utf-8")
-        custom_gpt_combined = (
-            CUSTOM_GPT_INSTRUCTIONS.read_text(encoding="utf-8")
-            + "\n"
-            + CUSTOM_GPT_KNOWLEDGE.read_text(encoding="utf-8")
-        )
-        for label, text in [("standalone", standalone_text), ("custom_gpt_pair", custom_gpt_combined)]:
+    def test_both_instruction_files_keep_all_mandatory_rules_inline(self):
+        # Mandatory rules must live inline in each instruction file without relying on retrieval.
+        for label, path in [
+            ("standalone", STANDALONE),
+            ("chatgpt_project_instructions", CHATGPT_PROJECT_INSTRUCTIONS),
+        ]:
+            text = path.read_text(encoding="utf-8")
             lower = text.lower()
             with self.subTest(deployment=label):
                 self.assertIn(REQUIRED_DISCLAIMER, text)
@@ -103,14 +104,38 @@ class FacebookPromptPackTests(unittest.TestCase):
                 for job in REQUIRED_POST_JOBS:
                     self.assertIn(job, text, f"{label} missing Post Job {job}")
                 for trigger in REQUIRED_CA_TRIGGERS:
-                    self.assertIn(trigger, lower, f"{label} missing CA legal trigger {trigger}")
+                    self.assertIn(trigger, lower, f"{label} missing inline CA legal trigger {trigger}")
                 for term in REQUIRED_ANTI_ICP_AND_SCAM:
-                    self.assertIn(term, lower, f"{label} missing Anti-ICP/scam term {term}")
+                    self.assertIn(term, lower, f"{label} missing inline Anti-ICP/scam term {term}")
                 self.assertIn("not a candidate", lower)
                 self.assertIn("first comment", lower)
                 self.assertIn("see more", lower)
                 self.assertIn("zero em dashes", lower)
                 self.assertIn("no forced bridges", lower)
+                # v2.1 additions from Codex review:
+                self.assertIn("precedence", lower)
+                self.assertIn("fallback", lower)
+                self.assertIn("observed in photos", lower)
+                self.assertIn("needs anthony's confirmation", lower)
+                self.assertIn("capex", lower)
+                self.assertIn("special ad category", lower)
+                # Ensure blanket body-link hard cap was removed in favor of goal-aligned links.
+                self.assertNotIn("body url", lower)
+                self.assertNotIn("outbound url in post body", lower)
+
+    def test_readme_and_reference_examples_reflect_chatgpt_projects_and_corrected_tests(self):
+        readme = FB_README.read_text(encoding="utf-8")
+        self.assertIn("ChatGPT Project", readme)
+        self.assertIn("December 11, 2026", readme)
+        self.assertNotIn("zero guardrail loss", readme.lower())
+        self.assertIn("What automated tests do not cover", readme)
+
+        examples = REFERENCE_EXAMPLES.read_text(encoding="utf-8")
+        self.assertIn("Harbor Glow", examples)
+        self.assertIn("harborglownights.com", examples)
+        self.assertIn("covered California residential multifamily units", examples)
+        self.assertIn("CapEx reserves", examples)
+        self.assertIn("Special Ad Category (Housing)", examples)
 
     def test_product_marketing_records_facebook_civic_carve_out_and_disclaimer(self):
         pm_text = PRODUCT_MARKETING.read_text(encoding="utf-8")
