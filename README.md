@@ -351,6 +351,13 @@ content-plans/2024-01-15_143022/
 
 ---
 
+## Prompt Packs & Cross-Platform Playbooks
+
+- **[`prompts/facebook/`](prompts/facebook/README.md):** Canonical Facebook Content Architect **v2.2** prompt pack (`system-prompt-v2.md`, `<=7,800`-char CRLF `chatgpt-project-instructions.md` for ChatGPT Projects with ~200-char headroom below the 8,000-char ceiling, `reference-examples.md`, and the optional `prompts/facebook/scripts/build_performance_brief.py` helper), synced with Nov 23 PR #2957 voice rules, the 24/28 Voice Fidelity Gate, Muse visual packaging checks, the sanitized non-deceptive 3-Tier Facebook Group taxonomy, and the repository civic/Conversion QA handoff.
+- **[`prompts/cross-platform-playbooks.md`](prompts/cross-platform-playbooks.md):** Public cross-platform content intelligence playbook synthesizing verified frameworks from `anthonyaluna/marketingskills` (v2026.11 social, carousels, short-form video, AI-SEO/OKF/May 7, 2026 FAQ retirement, copy-editing, ad-creative, Meta Andromeda paired with Housing Special Ad Category compliance, community-marketing, and export security), `anthonyaluna/knowledge-work-plugins` (`brand-review`, `performance-report`), durable `Brand Voice 2.0` strategic IP (subordinate to Nov 23 PR #2957 voice rules), and `Social Spark` owner personas. Private operational data, client addresses, internal staff names, and real platform exports stay strictly out of this public repository, and packaged synthetic calibration data must never stand in for real account history.
+
+---
+
 ## Research scoring and evidence
 
 The shared `.claude/lib/social_policy_2026.json` records the user-supplied operating weights. These are configurable policy, not verified platform ranking coefficients or a promise of reach.

@@ -20,7 +20,7 @@ Required environment variables (configure in `.env`):
 - `TUBELAB_API_KEY` - For YouTube outlier detection (get from https://tubelab.net/settings/api)
 - `GEMINI_API_KEY` - For video analysis and thumbnail generation (get from https://aistudio.google.com/api-keys)
 
-Python packages needed: `apify-client`, `google-genai`, `requests`, `python-dotenv`, `opencv-python-headless`, `mediapipe`, `Pillow`, `numpy`
+Python packages needed: `apify-client`, `google-genai`, `requests`, `python-dotenv`, `opencv-python-headless`, `mediapipe`, `Pillow`, `numpy`, `openpyxl`
 
 Load env vars in subagents:
 ```bash
@@ -50,7 +50,8 @@ Each creates timestamped run folders with `raw.json` → `outliers.json` → `vi
 
 Configure research targets in `.claude/context/` (user-managed; never overwrite automatically) and brand/ICP context in `.agents/product-marketing.md`:
 - `.agents/product-marketing.md` - Principal brand architecture, Ideal Client Profile (ICP), Anti-Target filters, AEO regional clusters, and compliance guardrails
-- [Facebook prompt pack](prompts/facebook/README.md) - Instructions for Claude/Gemini/API and ChatGPT Projects, sources for Anthony and Coastline voice, an optional account-specific performance brief, and the QA handoff for civic and ticket-access posts.
+- [`prompts/facebook/`](prompts/facebook/README.md) - Canonical Facebook Content Architect v2.2 prompt pack (`system-prompt-v2.md` for Claude/Gemini/API, `<=7,800`-char CRLF `chatgpt-project-instructions.md` for ChatGPT Projects with all mandatory compliance, PR #2957 voice, Muse visual, and 3-Tier Group rules inline, `reference-examples.md` with brand theses, 24/28 voice fidelity rubric, AEO/Group tables, and worked acceptance tests), optional account-specific performance brief (`prompts/facebook/scripts/build_performance_brief.py`), and the QA handoff for civic and ticket-access posts.
+- `prompts/cross-platform-playbooks.md` - Public cross-platform content intelligence guide synthesizing verified public frameworks (`anthonyaluna/marketingskills` v2026.11, `anthonyaluna/knowledge-work-plugins`, durable `Brand Voice 2.0` strategic IP subordinate to Nov 23 PR #2957 voice rules, and `Social Spark` owner personas + mentor-not-vendor Golden Rule, with Meta Special Ad Category Housing compliance and synthetic-calibration bans)
 - `x-accounts.md` - X/Twitter handles to monitor
 - `instagram-accounts.md` - Instagram accounts to track
 - `tiktok-accounts.md` - TikTok accounts to track
