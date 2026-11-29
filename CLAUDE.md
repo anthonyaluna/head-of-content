@@ -46,10 +46,11 @@ Each creates timestamped run folders with `raw.json` → `outliers.json` → `vi
 - **historical-calibrator**: Stages selected CSV/XLS/XLSX exports, records input hashes, verifies ingest coverage, and runs the explicitly selected canonical engine in an isolated database. ZIP/JSON require canonical harvesting first. Output needs provenance and coverage review before use.
 - **content-qa-gate**: Pre-publish EOS Content Team Accountability Gate (Strategist, Video Editor, and Distribution seats), ICP/Anti-ICP & AEO Entity Scorer, Trial Reel SOP, and `Content-to-Clients` multi-asset atomizer.
 
-## Context Files
+## Context Files & Prompt Packs
 
 Configure research targets in `.claude/context/` (user-managed; never overwrite automatically) and brand/ICP context in `.agents/product-marketing.md`:
 - `.agents/product-marketing.md` - Principal brand architecture, Ideal Client Profile (ICP), Anti-Target filters, AEO regional clusters, and compliance guardrails
+- `prompts/facebook/` - Canonical Facebook Content Architect v2 prompt pack (`system-prompt-v2.md` for Claude/Gemini/API, plus `<8,000`-char `chatgpt-custom-gpt-instructions.md` paired with `chatgpt-custom-gpt-knowledge.md`)
 - `x-accounts.md` - X/Twitter handles to monitor
 - `instagram-accounts.md` - Instagram accounts to track
 - `tiktok-accounts.md` - TikTok accounts to track

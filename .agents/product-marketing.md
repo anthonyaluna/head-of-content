@@ -18,7 +18,7 @@ Authority posts require at least two relevant ICP signals: multi-tenant, commerc
 
 Anti-ICP flags: duplex, triplex, fourplex, cheap fee, lowest management fee, discount property management, passive income hack, house hacking, airbnb arbitrage, squeeze every dollar. Each incurs -18 and hard hold under this policy. Scam/extractive flags: dm for price, inbox for price, message for rent, evict tenants fast, top 5 ways to evict. Each incurs -22 and hard hold. A quoted critique may trigger the detector too: report it for revision/context review, never silently approve it.
 
-For leasing content, require source-verified rent/pricing, square footage, parking, and pet terms. Do not invent missing details. Civic/nonprofit stories must explicitly connect to operational asset stewardship under this policy. Flag unanchored partisanship including boycott, partisan, vote out.
+For leasing content, require source-verified rent/pricing, square footage, parking, and pet terms. Do not invent missing details. Civic/nonprofit stories must explicitly connect to operational asset stewardship on LinkedIn and authority channels; on Facebook, San Pedro, Harbor Area, and Boys & Girls Club community posts may stand on pure civic and neighbor credibility without forcing an artificial property-management bridge unless the operational connection is genuinely earned. Flag unanchored partisanship including boycott, partisan, vote out.
 
 ## Legal-topic disclaimer and claim verification
 
@@ -27,6 +27,10 @@ Triggers: AB 1482, AB 130, SB 79, SB 707, AB 1154, rent cap, rent control, CEQA,
 When triggered, append exactly once:
 
 > Operational perspective only — always consult qualified California real estate legal counsel regarding specific lease or statutory compliance.
+
+For channels with a strict zero-em-dash copy standard (such as Facebook under `prompts/facebook/`), use the equivalent em-dash-free form:
+
+> Operational perspective only, not legal advice. Always consult qualified California real estate legal counsel regarding specific lease or statutory compliance.
 
 The disclaimer is an editorial safeguard, not legal clearance. Verify the actual statutory claim against current primary authority. A missing or unverified effective date, geographic applicability, or exception remains unresolved even with the disclaimer present.
 
