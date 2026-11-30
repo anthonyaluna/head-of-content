@@ -18,7 +18,7 @@ Authority posts require at least two relevant ICP signals: multi-tenant, commerc
 
 Anti-ICP flags: duplex, triplex, fourplex, cheap fee, lowest management fee, discount property management, passive income hack, house hacking, airbnb arbitrage, squeeze every dollar. Each incurs -18 and hard hold under this policy. Scam/extractive flags: dm for price, inbox for price, message for rent, evict tenants fast, top 5 ways to evict. Each incurs -22 and hard hold. A quoted critique may trigger the detector too: report it for revision/context review, never silently approve it.
 
-For leasing content, require source-verified rent/pricing, square footage, parking, and pet terms. Do not invent missing details. Civic/nonprofit stories must explicitly connect to operational asset stewardship under this policy. Flag unanchored partisanship including boycott, partisan, vote out.
+For leasing content, require source-verified rent/pricing, square footage, parking, and pet terms. Do not invent missing details. Civic/nonprofit stories must explicitly connect to operational asset stewardship on LinkedIn and authority channels; on Facebook, San Pedro, Harbor Area, and Boys & Girls Club community posts may stand on pure civic and neighbor credibility without forcing an artificial property-management bridge unless the operational connection is genuinely earned. Flag unanchored partisanship including boycott, partisan, vote out.
 
 ## Legal-topic disclaimer and claim verification
 
@@ -27,6 +27,10 @@ Triggers: AB 1482, AB 130, SB 79, SB 707, AB 1154, rent cap, rent control, CEQA,
 When triggered, append exactly once:
 
 > Operational perspective only — always consult qualified California real estate legal counsel regarding specific lease or statutory compliance.
+
+For channels with a strict zero-em-dash copy standard (such as Facebook under `prompts/facebook/`), use the equivalent em-dash-free form:
+
+> Operational perspective only, not legal advice. Always consult qualified California real estate legal counsel regarding specific lease or statutory compliance.
 
 The disclaimer is an editorial safeguard, not legal clearance. Verify the actual statutory claim against current primary authority. A missing or unverified effective date, geographic applicability, or exception remains unresolved even with the disclaimer present.
 
@@ -48,11 +52,13 @@ For group distribution, verify group existence, rules, and audience fit. Use a t
 
 ## Three-seat QA and decisions
 
-1. Strategist: algorithm/editorial score >=72, ICP >=75, zero Anti-ICP/scam flags, triggered disclaimer present, and civic bridge supported. Scores are review judgments, not predicted engagement.
+1. Strategist: for authority posts, require an editorial score >=72, ICP >=75, zero Anti-ICP/scam flags, the triggered disclaimer, and a supported civic bridge where applicable. For Anthony's Facebook community posts covered by the carve-out above, verify the local facts, source, speaker and reader benefit. Use the dedicated civic QA route described below.
 2. Editor: observed visual/verbal opening in 0–3s, legible burned-in captions, visual changes every 3–5s, clean watermark-free export, 15–75s video or 5–12-slide carousel, and a loop for video. Apply only the relevant format checks. Unknown review evidence is Pending, never a pass.
-3. Distribution: external URLs moved to first comment/DM plan, an assigned two-hour comment-response plan, and weekly attribution logging by Owner Mindset, Operational Excellence, or AEO Vacancy. A plan is not proof that all future replies met the SLA.
+3. Distribution: use the first-comment/DM plan for routine external links. When a Facebook post's primary job is helping the reader buy tickets, register or reach a specific resource, a verified direct link may appear in the body. Verify the exact destination and the intended action. Other links, engagement bait and individual group rules receive their usual review. A Facebook Group that prohibits links does not inherit this personal-feed direct-link exception; obey Group rules and use a link-free post or a permitted comment, profile, or DM-on-request path. Assign the two-hour comment-response plan. For weekly attribution, record the actual account, objective and available outcome. Use the existing owner/operations/AEO categories for authority posts.
 
-Composite = 0.50 * AlgoScore + 0.35 * ICPFit + 0.15 * AEOScore - 10 if the editor seat fails. Missing component scores stay missing, never silently become zero or perfect.
+For the Facebook civic route, pass the account, post job, format and evidence to the canonical QA tool. A completed review returns `READY_FOR_DRAFT_HANDOFF`. Commercial ICP and the authority composite are inapplicable for this route. Missing, stale or mismatched evidence still requires review. The review decision covers the draft only. See [the QA skill](../.claude/skills/content-qa-gate/SKILL.md) for the input contract.
+
+For authority posts, Composite = 0.50 * AlgoScore + 0.35 * ICPFit + 0.15 * AEOScore - 10 if the editor seat fails. Missing component scores stay missing, never silently become zero or perfect.
 
 - >=78 with all applicable seats passing: STAGE_AS_TRIAL_REEL_FIRST for eligible Instagram video, otherwise GO_MAIN_FEED.
 - 68–77.9 with no hard flags and complete required evidence: TRIAL_VERSION_TEST_ONLY.
@@ -72,3 +78,5 @@ Input: one verified operational story and one metric or supported lesson. Preser
 5. Five practitioner discussion prompts for the author/comment-response workflow. No fake engagement or unapproved automated replies.
 
 See `.claude/lib/social_policy_2026.json` for exact supplied weights, targets, modifiers, and their provenance. Read `.claude/lib/SCORING.md` before interpreting scores or calibration reports.
+
+For Facebook-specific voice mechanics (Nov 23 PR #2957 rules, 24/28 Voice Fidelity Gate, Muse visual checks, and sanitized 3-Tier Group rules), see `prompts/facebook/`. For cross-platform frameworks, Meta Special Ad Category (`Housing`) ad-compliance pairings, and durable strategic IP subordinate to Nov 23 voice rules, see `prompts/cross-platform-playbooks.md`.

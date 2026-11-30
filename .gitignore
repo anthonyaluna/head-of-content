@@ -33,8 +33,11 @@ x-research/*/
 instagram-research/*/
 youtube-research/*/
 tiktok-research/*/
+linkedin-research/*/
 content-plans/*/
 
+# Agent teamwork scratch metadata (never commit to public repo)
+.agents/teamwork/
 
 # Reference images (personal photos)
 .claude/context/reference_images/
