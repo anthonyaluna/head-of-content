@@ -1,0 +1,63 @@
+<template id="endcard-template">
+  <div class="scene" data-composition-id="endcard" data-width="1080" data-height="1920">
+    <style>
+      [data-composition-id="endcard"] .safe { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+      [data-composition-id="endcard"] .brand-block { display: none; }
+      html[data-brand="coastline"] [data-composition-id="endcard"] .ec-coastline,
+      html[data-brand="pme"] [data-composition-id="endcard"] .ec-pme { display: block; }
+      [data-composition-id="endcard"] .logo { display: none; max-width: 560px; max-height: 360px; }
+      [data-composition-id="endcard"] .has-logo .logo { display: block; }
+      [data-composition-id="endcard"] .has-logo .lockup { display: none; }
+      [data-composition-id="endcard"] .wordmark { font-size: 88px; color: var(--ink); letter-spacing: 0; }
+      [data-composition-id="endcard"] .pme-title { font-size: 96px; line-height: 1.05; }
+      [data-composition-id="endcard"] .pme-rule { width: 420px; height: 8px; margin-top: 40px; background: var(--rule); }
+    </style>
+    <div class="safe">
+      <!-- Coastline Equity: verified facts only -->
+      <div class="brand-block ec-coastline">
+        <div class="mark">
+          <div class="lockup title wordmark">Coastline Equity</div>
+        </div>
+        <div class="rule ec-rule" style="margin-top: 56px"></div>
+        <div class="title ec-line1" style="font-size: 72px; margin-top: 30px">Family-owned<br />since <span class="accent">1972</span></div>
+        <div class="label ec-line2" style="margin-top: 26px; text-transform: none; font-size: 36px">Southern California multifamily<br />and commercial property management</div>
+      </div>
+      <!-- Property Management Excellence: title, subtitle and author from the cover -->
+      <div class="brand-block ec-pme">
+        <div class="mark">
+          <div class="lockup title pme-title">Property<br />Management<br /><span class="accent">Excellence</span></div>
+        </div>
+        <div class="pme-rule ec-rule"></div>
+        <div class="label ec-line2" style="margin-top: 30px; font-size: 30px">A values-based approach to<br />real estate and property investing</div>
+        <div class="title ec-line1" style="font-size: 68px; margin-top: 40px; white-space: nowrap">Anthony A. Luna</div>
+      </div>
+    </div>
+    <script>
+      (() => {
+        const R = document.querySelector('[data-composition-id="endcard"]');
+        const E = window.__episode || {};
+        const brand = E.brand === "pme" ? "pme" : "coastline";
+        const block = R.querySelector(brand === "pme" ? ".ec-pme" : ".ec-coastline");
+        if (E.logo) {
+          const img = document.createElement("img");
+          img.className = "logo";
+          img.alt = brand === "pme" ? "Property Management Excellence logo" : "Coastline Equity logo";
+          img.src = E.logo;
+          const mark = block.querySelector(".mark");
+          mark.insertBefore(img, mark.firstChild);
+          mark.classList.add("has-logo");
+        }
+        const q = (s) => block.querySelector(s);
+        const tl = gsap.timeline({ paused: true });
+        const IN = { duration: 0.4, ease: "power2.out" };
+        tl.fromTo(R.querySelector(".safe"), { opacity: 0 }, { opacity: 1, ...IN }, 0);
+        tl.fromTo(q(".mark"), { opacity: 0, y: 24 }, { opacity: 1, y: 0, ...IN }, 0);
+        tl.fromTo(q(".ec-rule"), { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, ...IN }, 0.4);
+        tl.fromTo(q(".ec-line1"), { opacity: 0, y: 24 }, { opacity: 1, y: 0, ...IN }, 0.6);
+        tl.fromTo(q(".ec-line2"), { opacity: 0, y: 24 }, { opacity: 1, y: 0, ...IN }, 1.0);
+        tl.fromTo(q(".mark"), { scale: 1 }, { scale: 1.03, duration: 3, ease: "none", transformOrigin: "left center" }, 0.5);
+        window.__timelines["endcard"] = tl;
+      })();
+    </script>
+  </div>
+</template>

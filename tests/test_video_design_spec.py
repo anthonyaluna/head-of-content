@@ -1,0 +1,175 @@
+"""Validate the Coastline video design spec and HyperFrames templates.
+
+Checks are deterministic and offline: token format, WCAG contrast claims,
+safe-zone geometry, template wiring, and public-repo hygiene.
+"""
+import json
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+VIDEO = ROOT / 'video'
+SPEC = json.loads((VIDEO / 'brand/design.json').read_text())
+HEX = re.compile(r'^#[0-9A-F]{6}$')
+
+
+def _lin(channel):
+    c = channel / 255
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
+def luminance(hex_color):
+    r, g, b = (int(hex_color[i:i + 2], 16) for i in (1, 3, 5))
+    return 0.2126 * _lin(r) + 0.7152 * _lin(g) + 0.0722 * _lin(b)
+
+
+def contrast(a, b):
+    la, lb = sorted((luminance(a), luminance(b)), reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+
+C = {k: v['hex'] for k, v in SPEC['brand_colors'].items()}
+WHITE = '#FFFFFF'
+PAIRS = {
+    'whitesmoke_on_charcoal': (C['white'], C['charcoal']),
+    'yellow_on_charcoal': (C['yellow'], C['charcoal']),
+    'charcoal_on_yellow': (C['charcoal'], C['yellow']),
+    'whitesmoke_on_sapphire': (C['white'], C['sapphire']),
+    'charcoal_on_whitesmoke': (C['charcoal'], C['white']),
+    'sapphire_on_whitesmoke': (C['sapphire'], C['white']),
+    'gray_on_charcoal_LARGE_ONLY': (C['gray'], C['charcoal']),
+    'gray_on_whitesmoke_LARGE_ONLY': (C['gray'], C['white']),
+    'yellow_on_sapphire_LARGE_ONLY': (C['yellow'], C['sapphire']),
+    'white_on_red_LARGE_ONLY': (WHITE, C['red']),
+    'sapphire_on_charcoal_FAIL': (C['sapphire'], C['charcoal']),
+    'red_on_charcoal_FAIL': (C['red'], C['charcoal']),
+    'yellow_text_on_whitesmoke_FAIL': (C['yellow'], C['white']),
+}
+
+# CE Brand Guidelines V3 (2025), pages 32-33.
+GUIDE_PRIMARY = {'charcoal': '#333333', 'gray': '#8A8A8A', 'white': '#F5F5F5'}
+GUIDE_SECONDARY = {'sapphire': '#126180', 'yellow': '#F6B51F', 'red': '#ED2939'}
+RETIRED = ('#00597C', '#003A5E', '#63B8D2', '#FECF52', '#DE2828')
+
+
+class DesignSpecTests(unittest.TestCase):
+    def test_core_theme_keys_present(self):
+        for key in ('background', 'text', 'accent', 'accent_2', 'font_title', 'font_body',
+                    'font_mono', 'caption_size', 'caption_position', 'max_hold'):
+            self.assertIn(key, SPEC)
+
+    def test_all_brand_hex_values_are_uppercase_six_digit(self):
+        for name, color in C.items():
+            self.assertRegex(color, HEX, name)
+        pme = SPEC['sub_brands']['pme']
+        for color in [pme['accent'], pme['accent_2'], *pme['rule'], *pme['background_gradient']]:
+            self.assertRegex(color, HEX)
+
+    def test_palette_matches_brand_guide_v3(self):
+        self.assertEqual(SPEC['background'], GUIDE_PRIMARY['charcoal'])
+        self.assertEqual(C, {**GUIDE_PRIMARY, **GUIDE_SECONDARY})
+        self.assertEqual(SPEC['modes']['warning_only'], GUIDE_SECONDARY['red'])
+        pme = SPEC['sub_brands']['pme']
+        self.assertEqual(pme['rule'], list(GUIDE_SECONDARY.values()))
+
+    def test_retired_2012_colors_are_gone_from_templates(self):
+        for path in (VIDEO / 'templates').rglob('*.html'):
+            html = path.read_text().upper()
+            for hex_color in RETIRED:
+                self.assertNotIn(hex_color, html, path)
+            self.assertNotIn('OSWALD', html, path)
+
+    def test_recorded_contrast_ratios_match_computed(self):
+        recorded = SPEC['contrast_wcag']
+        self.assertEqual(set(recorded), set(PAIRS))
+        for name, (fg, bg) in PAIRS.items():
+            self.assertAlmostEqual(recorded[name], round(contrast(fg, bg), 1), delta=0.1, msg=name)
+
+    def test_contrast_labels_are_honest(self):
+        for name, (fg, bg) in PAIRS.items():
+            ratio = contrast(fg, bg)
+            if name.endswith('_FAIL'):
+                self.assertLess(ratio, 3.0, name)
+            elif name.endswith('_LARGE_ONLY'):
+                self.assertGreaterEqual(ratio, 3.0, name)
+                self.assertLess(ratio, 4.5, name)
+            else:
+                self.assertGreaterEqual(ratio, 4.5, name)
+
+    def test_caption_chip_and_text_pairs_pass_aa(self):
+        dark = SPEC['modes']['dark']
+        self.assertGreaterEqual(contrast(dark['chip_text'], dark['chip_bg']), 4.5)
+        for bg in dark['background_gradient']:
+            self.assertGreaterEqual(contrast(dark['text'], bg), 4.5)
+            self.assertGreaterEqual(contrast(dark['accent'], bg), 4.5)
+        pme = SPEC['sub_brands']['pme']
+        self.assertGreaterEqual(contrast(pme['chip_text'], pme['chip_bg']), 4.5)
+
+    def test_safe_zone_geometry(self):
+        z = SPEC['safe_zones']['reels_9x16_1080x1920']
+        self.assertEqual((z['top'], z['bottom'], z['left'], z['right']), (288, 1248, 120, 888))
+        self.assertLessEqual(SPEC['safe_zones']['captions_bottom_edge_max_y'], z['bottom'])
+        self.assertGreaterEqual(SPEC['type_scale_px_1080w']['minimum'], 28)
+
+    def test_never_list_keeps_core_guardrails(self):
+        text = ' '.join(SPEC['never']).lower()
+        for phrase in ('invent', 'illustrative', 'street addresses', 'disclaimer', 'em dash', 'license'):
+            self.assertIn(phrase, text)
+
+
+class TemplateTests(unittest.TestCase):
+    TEMPLATES = {
+        'reel-data': ['hook', 'stat', 'breakdown', 'captions', 'endcard'],
+        'overlay-lower-third': ['lower-third', 'stat-card'],
+    }
+
+    def test_templates_mount_every_scene_and_register_timelines(self):
+        for name, scenes in self.TEMPLATES.items():
+            base = VIDEO / 'templates' / name
+            index = (base / 'index.html').read_text()
+            self.assertIn('data-composition-variables', index)
+            self.assertIn('window.__episode', index)
+            for scene in scenes:
+                path = base / 'compositions' / f'{scene}.html'
+                self.assertTrue(path.exists(), path)
+                self.assertIn(f'data-composition-src="compositions/{scene}.html"', index)
+                html = path.read_text()
+                self.assertIn('<template', html)
+                self.assertIn(f'window.__timelines["{scene}"]', html)
+                self.assertNotIn('.play()', html)
+                self.assertNotIn('Math.random', html)
+                self.assertNotIn('Date.now', html)
+
+    def test_episode_examples_declare_known_variables(self):
+        for name in self.TEMPLATES:
+            base = VIDEO / 'templates' / name
+            index = (base / 'index.html').read_text()
+            declared_json = re.search(r"data-composition-variables='(.*?)'", index, re.S).group(1)
+            declared = {v['id'] for v in json.loads(declared_json)}
+            for episode in (base / 'episodes').glob('*.json'):
+                values = json.loads(episode.read_text())
+                self.assertTrue(set(values) <= declared, f'{episode}: {set(values) - declared}')
+
+    def test_example_data_is_marked_illustrative(self):
+        for episode in (VIDEO / 'templates/reel-data/episodes').glob('*.json'):
+            values = json.loads(episode.read_text())
+            if not values.get('data_source'):
+                self.assertTrue(values.get('illustrative', True), episode)
+
+
+class PublicRepoHygieneTests(unittest.TestCase):
+    def test_no_binary_brand_assets_or_renders_tracked_in_video(self):
+        ignore = (VIDEO / '.gitignore').read_text()
+        for pattern in ('templates/*/assets/*', '*.mp4', '*.mov', '*.webm', 'renders/'):
+            self.assertIn(pattern, ignore)
+
+    def test_no_street_addresses_in_video_text_files(self):
+        address = re.compile(r'\b\d{2,5}\s+[A-Z][a-z]+\s+(St|Street|Ave|Avenue|Blvd|Boulevard|Dr|Drive|Rd|Road|Way|Ln|Lane)\b')
+        for path in VIDEO.rglob('*'):
+            if path.suffix in {'.md', '.html', '.json'}:
+                self.assertIsNone(address.search(path.read_text()), path)
+
+
+if __name__ == '__main__':
+    unittest.main()
