@@ -18,20 +18,22 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
       :root {
-        --panel: rgba(0, 58, 94, 0.92);   /* deep blue #003A5E at 92% */
-        --edge: #fecf52;                  /* logo gold */
-        --ink: #ffffff;
-        --sub: #63b8d2;                   /* sky, PANTONE 311 U (large text on deep blue: 5.3:1) */
-        --num: #fecf52;
-        --font-title: "Oswald", sans-serif;
+        /* Coastline v1.2 tokens, CE Brand Guidelines V3 2025 */
+        --panel: rgba(51, 51, 51, 0.92);  /* Black (charcoal) #333333 at 92% */
+        --edge: #f6b51f;                  /* Yellow Tuscany */
+        --ink: #f5f5f5;                   /* White */
+        --sub: #f6b51f;                   /* Yellow Tuscany on charcoal: 6.9:1 */
+        --num: #f6b51f;
+        --font-title: "Montserrat", sans-serif;
         --font-body: "Montserrat", sans-serif;
         --font-mono: "JetBrains Mono", monospace;
       }
       html[data-brand="pme"] {
         --panel: rgba(0, 3, 34, 0.92);
-        --edge: #eb2b3a;
-        --sub: #f5b41c;
-        --num: #eb2b3a;
+        --edge: #ed2939;
+        --ink: #ffffff;
+        --sub: #f6b51f;
+        --num: #ed2939;
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1920px; height: 1080px; overflow: hidden; background: transparent; }

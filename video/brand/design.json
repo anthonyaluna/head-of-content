@@ -1,24 +1,23 @@
 {
   "_meta": {
     "brand": "Coastline Equity",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "decided": "2026-12-03",
     "status": "draft-for-review",
-    "schema_note": "Core keys follow Mohcen56/ytb-edit-kit theme.py. Extra keys (sources, modes, sub_brands, safe_zones, formats, never) are Coastline extensions.",
+    "schema_note": "Core keys follow Mohcen56/ytb-edit-kit theme.py. Extra keys (sources, modes, sub_brands, safe_zones, formats, logo, never) are Coastline extensions.",
     "sources": [
-      "Identity package 12CE006 (2012): PANTONE 8223 C, PANTONE 311 U, PANTONE Cool Gray 9 U, Trade Gothic LT Std Bold No. 2",
-      "Current logo files (Drive): Coastline_Logo_Circle.png, Coastline_Logo_Lt_RGB.png -> #00597C, #63B8D2, #FECF52",
-      "coastlineequity.net CSS: #01587C, #003A5E, #001725, #CCDEE5, #E8EEF3, #FAFAFA; fonts Montserrat, Oswald",
-      "Property Management Excellence cover (Drive): #000322, #EB2B3A, rule #166180 / #F5B41C / #EB2B3A",
-      "PENDING: written brand guide in OneDrive Content/IP folders has not been reviewed yet"
+      "CE Brand Guidelines V3, 2025 (OneDrive: Content and IP Library, Brand and Template System, 00_Brand Guidelines). Governing source for colors, typefaces and logo rules.",
+      "CE New Branding logo assets, Q4 2023 (OneDrive: Documents - Marketing). Official, Horizontal, Vertical, Logo Mark and Sub-brand SVGs, positive and negative.",
+      "Property Management Excellence cover (Drive): midnight #000322 and gradient start #0B1A4A. The cover's tri-color rule matches the guide's secondary palette.",
+      "Superseded: identity package 12CE006 (2012) and the pre-2023 logo files (PANTONE 8223 C #00597C, PANTONE 311 U #63B8D2, gold #FECF52, Trade Gothic LT Std). Kept here for history only."
     ]
   },
 
-  "background": "#00597C",
-  "text": "#FFFFFF",
-  "accent": "#FECF52",
-  "accent_2": "#63B8D2",
-  "font_title": "Oswald",
+  "background": "#333333",
+  "text": "#F5F5F5",
+  "accent": "#F6B51F",
+  "accent_2": "#126180",
+  "font_title": "Montserrat",
   "font_body": "Montserrat",
   "font_mono": "JetBrains Mono",
   "caption_size": 50,
@@ -28,44 +27,48 @@
   "max_hold": 4.0,
 
   "brand_colors": {
-    "blue":      { "hex": "#00597C", "pms": "PANTONE 8223 C (metallic)", "role": "primary brand color, logo wordmark" },
-    "deep_blue": { "hex": "#003A5E", "pms": null, "role": "dark gradient end, overlay panels, text on gold" },
-    "sky":       { "hex": "#63B8D2", "pms": "PANTONE 311 U", "role": "secondary, tagline, chart bars, tags" },
-    "gold":      { "hex": "#FECF52", "pms": null, "role": "accent, logo C arc, key numbers, caption chips" },
-    "cool_gray": { "hex": "#75787B", "pms": "PANTONE Cool Gray 9 U", "role": "neutral rules and large labels on light" },
-    "tint":      { "hex": "#CCDEE5", "pms": null, "role": "muted text on blue" },
-    "mist":      { "hex": "#E8EEF3", "pms": null, "role": "light surface" },
-    "paper":     { "hex": "#FAFAFA", "pms": null, "role": "light background" },
-    "ink":       { "hex": "#1E1D1D", "pms": null, "role": "body text on light" },
-    "harbor":    { "hex": "#001725", "pms": null, "role": "deepest shadow only, never a full background" }
+    "charcoal":   { "hex": "#333333", "guide_name": "Black",           "palette": "primary",   "rgb": [51, 51, 51],    "cmyk": "69 63 62 58", "role": "dark-mode background, overlay panels, text on yellow and on light" },
+    "gray":       { "hex": "#8A8A8A", "guide_name": "Gray",            "palette": "primary",   "rgb": [138, 138, 138], "cmyk": "48 40 40 4",  "role": "rules, dividers and large labels only" },
+    "white":      { "hex": "#F5F5F5", "guide_name": "White",           "palette": "primary",   "rgb": [245, 245, 245], "cmyk": "3 2 2 0",     "role": "text on charcoal, light-mode background" },
+    "sapphire":   { "hex": "#126180", "guide_name": "Blue Sapphire",   "palette": "secondary", "rgb": [18, 97, 128],   "cmyk": "91 56 33 11", "role": "data fills, evidence tags, light-mode headings. Never as text on charcoal." },
+    "yellow":     { "hex": "#F6B51F", "guide_name": "Yellow Tuscany",  "palette": "secondary", "rgb": [246, 181, 31],  "cmyk": "2 31 100 0",  "role": "accent words, key numbers, caption chips, rules. Never as text on light.", "note": "Guide prints RGB 256, 181, 31. 256 is a typo; the hex #F6B51F is 246, 181, 31." },
+    "red":        { "hex": "#ED2939", "guide_name": "Imperial Red",    "palette": "secondary", "rgb": [237, 40, 57],   "cmyk": "1 96 82 0",   "role": "warnings only in Coastline videos (Source pending tag). PME accent in PME content." }
+  },
+
+  "partner_brand_colors": {
+    "hex": ["#5E17EB", "#00BF63", "#F77F00", "#5271FF"],
+    "role": "Partner-brand logo rectangles only (guide p.45). Not used in Coastline or PME videos."
   },
 
   "modes": {
     "dark": {
       "use_for": ["reels", "shorts", "tiktok", "talking-head overlays", "youtube lower thirds"],
-      "background_gradient": ["#00597C", "#003A5E"],
-      "panel": "rgba(0, 58, 94, 0.92)",
-      "text": "#FFFFFF",
-      "text_muted": "#CCDEE5",
-      "accent": "#FECF52",
-      "accent_2": "#63B8D2",
-      "chip_bg": "#FECF52",
-      "chip_text": "#003A5E",
-      "track": "#003A5E"
+      "background_gradient": ["#333333", "#333333"],
+      "panel": "rgba(51, 51, 51, 0.92)",
+      "text": "#F5F5F5",
+      "text_muted": "#8A8A8A",
+      "accent": "#F6B51F",
+      "accent_2": "#126180",
+      "chip_bg": "#F6B51F",
+      "chip_text": "#333333",
+      "tag_bg": "#126180",
+      "tag_text": "#F5F5F5",
+      "track": "rgba(245, 245, 245, 0.10)",
+      "bar": "#126180",
+      "bar_hi": "#F6B51F"
     },
     "light": {
       "use_for": ["linkedin charts", "carousels", "1:1 and 4:5 stat cards", "blog headers"],
-      "background": "#FAFAFA",
-      "surface": "#E8EEF3",
-      "heading": "#00597C",
-      "text_body": "#1E1D1D",
-      "label": "#75787B",
-      "data_primary": "#00597C",
-      "data_secondary": "#63B8D2",
-      "accent_fill": "#FECF52",
-      "accent_fill_text": "#003A5E"
+      "background": "#F5F5F5",
+      "heading": "#333333",
+      "text_body": "#333333",
+      "label": "#8A8A8A",
+      "data_primary": "#126180",
+      "data_secondary": "#8A8A8A",
+      "accent_fill": "#F6B51F",
+      "accent_fill_text": "#333333"
     },
-    "warning_only": "#DE2828"
+    "warning_only": "#ED2939"
   },
 
   "sub_brands": {
@@ -77,45 +80,58 @@
       "background_gradient": ["#0B1A4A", "#000322"],
       "text": "#FFFFFF",
       "text_muted": "#C9CEDD",
-      "accent": "#EB2B3A",
-      "accent_2": "#F5B41C",
-      "rule": ["#166180", "#F5B41C", "#EB2B3A"],
+      "accent": "#ED2939",
+      "accent_2": "#F6B51F",
+      "rule": ["#126180", "#F6B51F", "#ED2939"],
       "chip_bg": "#FFFFFF",
       "chip_text": "#000322",
-      "rule_note": "PME red is a sub-brand accent for large text only (4.8:1 on midnight). It never appears in Coastline-branded videos, where red means warning."
+      "rule_note": "The cover's sampled rule (#166180 / #F5B41C / #EB2B3A) is the guide's secondary palette, so PME uses the exact guide hexes. PME red is for large text only (4.8:1 on midnight). It never appears in Coastline-branded videos, where red means warning.",
+      "logo": "None found in OneDrive (searched Content and IP Library and Documents - Marketing). The PME end card uses the typographic title from the cover."
     }
   },
 
   "contrast_wcag": {
-    "white_on_blue": 7.7,
-    "gold_on_blue": 5.2,
-    "tint_on_blue": 5.6,
-    "sky_on_blue_LARGE_ONLY": 3.4,
-    "white_on_deep_blue": 11.9,
-    "gold_on_deep_blue": 8.1,
-    "deep_blue_on_gold": 8.1,
-    "deep_blue_on_sky": 5.3,
-    "blue_on_paper": 7.4,
-    "deep_blue_on_paper": 11.4,
-    "cool_gray_on_paper_LARGE_ONLY": 4.2,
-    "sky_on_white_FAIL": 2.25,
-    "gold_text_on_paper_FAIL": 1.4
+    "whitesmoke_on_charcoal": 11.6,
+    "yellow_on_charcoal": 6.9,
+    "charcoal_on_yellow": 6.9,
+    "whitesmoke_on_sapphire": 6.3,
+    "charcoal_on_whitesmoke": 11.6,
+    "sapphire_on_whitesmoke": 6.3,
+    "gray_on_charcoal_LARGE_ONLY": 3.7,
+    "gray_on_whitesmoke_LARGE_ONLY": 3.2,
+    "yellow_on_sapphire_LARGE_ONLY": 3.8,
+    "white_on_red_LARGE_ONLY": 4.2,
+    "sapphire_on_charcoal_FAIL": 1.8,
+    "red_on_charcoal_FAIL": 2.99,
+    "yellow_text_on_whitesmoke_FAIL": 1.7
   },
 
   "type_scale_px_1080w": {
-    "hook": 112,
-    "headline": 80,
+    "hook": 104,
+    "headline": 76,
     "caption": 50,
     "stat_number": 200,
     "label": 32,
     "minimum": 28
   },
   "type_rules": {
+    "title_family": "Montserrat",
     "title_transform": "uppercase",
     "title_weight": 700,
     "body_weight": 500,
     "mono_for": "numbers, units, dates only",
-    "logo_face": "Trade Gothic LT Std Bold No. 2 is the logo typeface. Use it on desktop when licensed. Oswald is the bundled stand-in for video."
+    "secondary_face": "Abril Fatface is the guide's secondary typeface, used for sub-brand names (invest, grow, live). Not used in the current video templates.",
+    "partner_rules": "Guide p.44: Montserrat, letter spacing 0, line spacing 1.1.",
+    "superseded": "Trade Gothic LT Std (2012 identity) and Oswald are not in the V3 guide and are no longer used."
+  },
+
+  "logo": {
+    "variants": ["Official (stacked wordmark)", "Horizontal", "Vertical", "Logo Mark", "Sub-brand"],
+    "on_dark": "Negative versions (light logo on dark)",
+    "on_light": "Positive versions (charcoal logo on light)",
+    "clear_space": "X = height of the lowercase c or e in the wordmark. The logo mark is 3X tall. Keep X clear on every side (guide p.19). The SA files include this clear space.",
+    "minimum_size": "Pending: the V3 guide does not set a minimum size.",
+    "color": "Monochrome only: charcoal on light or light on dark (guide p.20). Never recolor."
   },
 
   "safe_zones": {
@@ -139,10 +155,9 @@
   },
 
   "assets": {
-    "coastline_logo_on_blue": "assets/coastline_logo.png (Coastline_Logo_Lt_RGB.png from Drive, local only)",
-    "coastline_logo_on_light": "assets/coastline_logo_light.png (Coastline_Logo_Circle.png from Drive, local only)",
-    "pme_logo": "assets/pme_logo.png (OneDrive Content/IP folder, local only, optional)",
-    "svg_logos": "PENDING: OneDrive Content/IP folders"
+    "coastline_logo_on_dark": "assets/coastline_logo.svg (Official Negative SA.svg, local only)",
+    "coastline_logo_on_light": "assets/coastline_logo_light.svg (Official SA.svg, local only)",
+    "pme_logo": "None on file. Typographic end card."
   },
 
   "never": [
@@ -151,10 +166,10 @@
     "Show client street addresses, unit numbers, tenant names, or internal staff names",
     "Touch legal topics (AB 1482, rent control, eviction, just cause, fair housing) without the CA disclaimer card",
     "Use em dashes in Facebook copy",
-    "Use sky #63B8D2 or gold #FECF52 as small text on light backgrounds",
-    "Use near-black navy as a full background; the brand background is blue #00597C",
+    "Use Yellow Tuscany #F6B51F as text on light backgrounds, or Blue Sapphire #126180 as text on charcoal",
+    "Use colors outside the V3 brand guide palette; the superseded 2012 blue #00597C and gold #FECF52 are retired",
     "Place captions or key text outside the 9:16 safe zone",
-    "Use red in Coastline videos except for warnings; PME red belongs only to PME content",
+    "Use Imperial Red in Coastline videos except for warnings; PME red belongs only to PME content",
     "Recolor, stretch, or redraw the logo",
     "Use music or footage without a license on file"
   ]

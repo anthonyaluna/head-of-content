@@ -36,24 +36,24 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-      /* Coastline v1.1 tokens (video/brand/design.json), dark mode */
+      /* Coastline v1.2 tokens (video/brand/design.json), CE Brand Guidelines V3 2025, dark mode */
       :root {
-        --bg-a: #00597c;          /* brand blue, PANTONE 8223 C */
-        --bg-b: #003a5e;          /* deep blue */
-        --ink: #ffffff;
-        --muted: #ccdee5;
-        --accent: #fecf52;        /* logo gold */
-        --accent-2: #63b8d2;      /* sky, PANTONE 311 U */
-        --chip-bg: #fecf52;
-        --chip-ink: #003a5e;
-        --tag-bg: #63b8d2;
-        --tag-ink: #003a5e;
-        --track: #003a5e;
-        --bar: #63b8d2;
-        --bar-hi: #fecf52;
-        --rule: #fecf52;
-        --warn-bg: #de2828;
-        --font-title: "Oswald", sans-serif;
+        --bg-a: #333333;          /* Black (charcoal), primary palette */
+        --bg-b: #333333;
+        --ink: #f5f5f5;           /* White, primary palette */
+        --muted: #8a8a8a;         /* Gray, primary palette: large text only (3.7:1) */
+        --accent: #f6b51f;        /* Yellow Tuscany, secondary palette */
+        --accent-2: #126180;      /* Blue Sapphire, secondary palette */
+        --chip-bg: #f6b51f;
+        --chip-ink: #333333;
+        --tag-bg: #126180;
+        --tag-ink: #f5f5f5;
+        --track: rgba(245, 245, 245, 0.1);
+        --bar: #126180;
+        --bar-hi: #f6b51f;
+        --rule: #f6b51f;
+        --warn-bg: #ed2939;       /* Imperial Red: warnings only in Coastline videos */
+        --font-title: "Montserrat", sans-serif;
         --font-body: "Montserrat", sans-serif;
         --font-mono: "JetBrains Mono", monospace;
       }
@@ -62,16 +62,17 @@
         --bg-a: #0b1a4a;
         --bg-b: #000322;
         --muted: #c9cedd;
-        --accent: #eb2b3a;
-        --accent-2: #f5b41c;
+        --ink: #ffffff;
+        --accent: #ed2939;
+        --accent-2: #f6b51f;
         --chip-bg: #ffffff;
         --chip-ink: #000322;
-        --tag-bg: #f5b41c;
+        --tag-bg: #f6b51f;
         --tag-ink: #000322;
         --track: #111c44;
         --bar: #3a86ad;
-        --bar-hi: #eb2b3a;
-        --rule: linear-gradient(90deg, #166180 0 33.3%, #f5b41c 33.3% 66.6%, #eb2b3a 66.6%);
+        --bar-hi: #ed2939;
+        --rule: linear-gradient(90deg, #126180 0 33.3%, #f6b51f 33.3% 66.6%, #ed2939 66.6%);
       }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg-b); }
@@ -83,7 +84,7 @@
       .clip, .scene { position: absolute; inset: 0; }
       /* 9:16 safe zone: x 120-888, y 288-1248 */
       .safe { position: absolute; left: 120px; top: 288px; width: 768px; height: 960px; }
-      .title { font-family: var(--font-title); font-weight: 700; text-transform: uppercase; line-height: 1.02; letter-spacing: 0.005em; }
+      .title { font-family: var(--font-title); font-weight: 700; text-transform: uppercase; line-height: 1.1; letter-spacing: 0; }
       .accent { color: var(--accent); }
       .rule { width: 120px; height: 10px; background: var(--rule); border-radius: 2px; }
       .label { font-family: var(--font-body); font-weight: 600; font-size: 32px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }

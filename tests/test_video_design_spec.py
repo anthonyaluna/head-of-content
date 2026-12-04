@@ -30,21 +30,27 @@ def contrast(a, b):
 
 
 C = {k: v['hex'] for k, v in SPEC['brand_colors'].items()}
+WHITE = '#FFFFFF'
 PAIRS = {
-    'white_on_blue': ('#FFFFFF', C['blue']),
-    'gold_on_blue': (C['gold'], C['blue']),
-    'tint_on_blue': (C['tint'], C['blue']),
-    'sky_on_blue_LARGE_ONLY': (C['sky'], C['blue']),
-    'white_on_deep_blue': ('#FFFFFF', C['deep_blue']),
-    'gold_on_deep_blue': (C['gold'], C['deep_blue']),
-    'deep_blue_on_gold': (C['deep_blue'], C['gold']),
-    'deep_blue_on_sky': (C['deep_blue'], C['sky']),
-    'blue_on_paper': (C['blue'], C['paper']),
-    'deep_blue_on_paper': (C['deep_blue'], C['paper']),
-    'cool_gray_on_paper_LARGE_ONLY': (C['cool_gray'], C['paper']),
-    'sky_on_white_FAIL': (C['sky'], '#FFFFFF'),
-    'gold_text_on_paper_FAIL': (C['gold'], C['paper']),
+    'whitesmoke_on_charcoal': (C['white'], C['charcoal']),
+    'yellow_on_charcoal': (C['yellow'], C['charcoal']),
+    'charcoal_on_yellow': (C['charcoal'], C['yellow']),
+    'whitesmoke_on_sapphire': (C['white'], C['sapphire']),
+    'charcoal_on_whitesmoke': (C['charcoal'], C['white']),
+    'sapphire_on_whitesmoke': (C['sapphire'], C['white']),
+    'gray_on_charcoal_LARGE_ONLY': (C['gray'], C['charcoal']),
+    'gray_on_whitesmoke_LARGE_ONLY': (C['gray'], C['white']),
+    'yellow_on_sapphire_LARGE_ONLY': (C['yellow'], C['sapphire']),
+    'white_on_red_LARGE_ONLY': (WHITE, C['red']),
+    'sapphire_on_charcoal_FAIL': (C['sapphire'], C['charcoal']),
+    'red_on_charcoal_FAIL': (C['red'], C['charcoal']),
+    'yellow_text_on_whitesmoke_FAIL': (C['yellow'], C['white']),
 }
+
+# CE Brand Guidelines V3 (2025), pages 32-33.
+GUIDE_PRIMARY = {'charcoal': '#333333', 'gray': '#8A8A8A', 'white': '#F5F5F5'}
+GUIDE_SECONDARY = {'sapphire': '#126180', 'yellow': '#F6B51F', 'red': '#ED2939'}
+RETIRED = ('#00597C', '#003A5E', '#63B8D2', '#FECF52', '#DE2828')
 
 
 class DesignSpecTests(unittest.TestCase):
@@ -60,10 +66,19 @@ class DesignSpecTests(unittest.TestCase):
         for color in [pme['accent'], pme['accent_2'], *pme['rule'], *pme['background_gradient']]:
             self.assertRegex(color, HEX)
 
-    def test_primary_background_is_pms_8223_brand_blue(self):
-        self.assertEqual(SPEC['background'], C['blue'])
-        self.assertIn('8223', SPEC['brand_colors']['blue']['pms'])
-        self.assertIn('311', SPEC['brand_colors']['sky']['pms'])
+    def test_palette_matches_brand_guide_v3(self):
+        self.assertEqual(SPEC['background'], GUIDE_PRIMARY['charcoal'])
+        self.assertEqual(C, {**GUIDE_PRIMARY, **GUIDE_SECONDARY})
+        self.assertEqual(SPEC['modes']['warning_only'], GUIDE_SECONDARY['red'])
+        pme = SPEC['sub_brands']['pme']
+        self.assertEqual(pme['rule'], list(GUIDE_SECONDARY.values()))
+
+    def test_retired_2012_colors_are_gone_from_templates(self):
+        for path in (VIDEO / 'templates').rglob('*.html'):
+            html = path.read_text().upper()
+            for hex_color in RETIRED:
+                self.assertNotIn(hex_color, html, path)
+            self.assertNotIn('OSWALD', html, path)
 
     def test_recorded_contrast_ratios_match_computed(self):
         recorded = SPEC['contrast_wcag']
