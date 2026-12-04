@@ -1,0 +1,11 @@
+# Brand logos and covers are private Drive/OneDrive assets: drop them in locally, never commit.
+templates/*/assets/*
+!templates/*/assets/README.md
+# Renders, snapshots and previews
+templates/*/renders/
+templates/*/frames/
+templates/*/.hyperframes/
+*.mp4
+*.mov
+*.webm
+node_modules/

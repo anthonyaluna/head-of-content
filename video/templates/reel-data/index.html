@@ -1,0 +1,120 @@
+<!doctype html>
+<!--
+  Coastline data Reel template (9:16, 15s). Spec: video/brand/frame.md
+  Render an episode:  npx hyperframes render --variables-file episodes/<file>.json -o renders/<slug>.mp4
+  Scenes read episode values from window.__episode (set below) because render-time
+  variables only reach this top-level composition.
+-->
+<html lang="en" data-resolution="portrait" data-composition-variables='[
+  {"id":"brand","type":"enum","label":"Brand","options":["coastline","pme"],"default":"coastline","description":"Which brand this video promotes. Sets palette and end card.","portrays":["subject_name"]},
+  {"id":"hook_pre","type":"string","label":"Hook (before accent)","default":"Where a unit"},
+  {"id":"hook_accent","type":"string","label":"Hook accent word","default":"turnover"},
+  {"id":"hook_post","type":"string","label":"Hook (after accent)","default":"budget goes"},
+  {"id":"illustrative","type":"boolean","label":"Figures are illustrative","default":true,"description":"True shows an Illustrative figures tag. Set false only with a data_source."},
+  {"id":"data_source","type":"string","label":"Data source","default":"","description":"Verified source for real figures. Empty with illustrative=false shows Source pending.","portrays":["authority_badge"]},
+  {"id":"stat_label","type":"string","label":"Stat label","default":"Example cost of one turnover"},
+  {"id":"stat_prefix","type":"string","label":"Stat prefix","default":"$"},
+  {"id":"stat_value","type":"number","label":"Stat value","default":4200},
+  {"id":"stat_suffix","type":"string","label":"Stat suffix","default":""},
+  {"id":"stat_sub","type":"string","label":"Stat subline","default":"Per unit, before new rent starts"},
+  {"id":"breakdown_title","type":"string","label":"Breakdown title","default":"Where it goes"},
+  {"id":"bar1_label","type":"string","label":"Bar 1 label","default":"Vacant days"},
+  {"id":"bar1_value","type":"number","label":"Bar 1 percent","default":45},
+  {"id":"bar2_label","type":"string","label":"Bar 2 label","default":"Paint & cleaning"},
+  {"id":"bar2_value","type":"number","label":"Bar 2 percent","default":20},
+  {"id":"bar3_label","type":"string","label":"Bar 3 label","default":"Repairs"},
+  {"id":"bar3_value","type":"number","label":"Bar 3 percent","default":20},
+  {"id":"bar4_label","type":"string","label":"Bar 4 label","default":"Leasing"},
+  {"id":"bar4_value","type":"number","label":"Bar 4 percent","default":15},
+  {"id":"cap1","type":"string","label":"Caption 1 (0-3s)","default":"Turnover costs more than paint"},
+  {"id":"cap2","type":"string","label":"Caption 2 (3-7s)","default":"Most of it is lost rent"},
+  {"id":"cap3","type":"string","label":"Caption 3 (8-11s)","default":"Vacant days are the biggest line"},
+  {"id":"logo","type":"string","label":"End card logo file","default":"","description":"Path under assets/. Empty uses the typographic lockup.","portrays":["subject_logo"]}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Coastline v1.1 tokens (video/brand/design.json), dark mode */
+      :root {
+        --bg-a: #00597c;          /* brand blue, PANTONE 8223 C */
+        --bg-b: #003a5e;          /* deep blue */
+        --ink: #ffffff;
+        --muted: #ccdee5;
+        --accent: #fecf52;        /* logo gold */
+        --accent-2: #63b8d2;      /* sky, PANTONE 311 U */
+        --chip-bg: #fecf52;
+        --chip-ink: #003a5e;
+        --tag-bg: #63b8d2;
+        --tag-ink: #003a5e;
+        --track: #003a5e;
+        --bar: #63b8d2;
+        --bar-hi: #fecf52;
+        --rule: #fecf52;
+        --warn-bg: #de2828;
+        --font-title: "Oswald", sans-serif;
+        --font-body: "Montserrat", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+      /* Property Management Excellence sub-brand */
+      html[data-brand="pme"] {
+        --bg-a: #0b1a4a;
+        --bg-b: #000322;
+        --muted: #c9cedd;
+        --accent: #eb2b3a;
+        --accent-2: #f5b41c;
+        --chip-bg: #ffffff;
+        --chip-ink: #000322;
+        --tag-bg: #f5b41c;
+        --tag-ink: #000322;
+        --track: #111c44;
+        --bar: #3a86ad;
+        --bar-hi: #eb2b3a;
+        --rule: linear-gradient(90deg, #166180 0 33.3%, #f5b41c 33.3% 66.6%, #eb2b3a 66.6%);
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg-b); }
+      #root {
+        position: relative; width: 1080px; height: 1920px;
+        background: linear-gradient(180deg, var(--bg-a) 0%, var(--bg-b) 78%);
+        font-family: var(--font-body); color: var(--ink);
+      }
+      .clip, .scene { position: absolute; inset: 0; }
+      /* 9:16 safe zone: x 120-888, y 288-1248 */
+      .safe { position: absolute; left: 120px; top: 288px; width: 768px; height: 960px; }
+      .title { font-family: var(--font-title); font-weight: 700; text-transform: uppercase; line-height: 1.02; letter-spacing: 0.005em; }
+      .accent { color: var(--accent); }
+      .rule { width: 120px; height: 10px; background: var(--rule); border-radius: 2px; }
+      .label { font-family: var(--font-body); font-weight: 600; font-size: 32px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+      .tag { display: inline-block; font-family: var(--font-body); font-weight: 700; font-size: 30px; color: var(--tag-ink); background: var(--tag-bg); padding: 6px 16px; border-radius: 6px; letter-spacing: 0.06em; text-transform: uppercase; }
+      .tag.pending { background: var(--warn-bg); color: #ffffff; }
+      .tag.sourced { background: transparent; color: var(--muted); padding: 0; text-transform: none; letter-spacing: 0; font-weight: 600; }
+      .mono { font-family: var(--font-mono); font-weight: 700; }
+      .cap { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-family: var(--font-body); font-weight: 800; font-size: 50px; line-height: 1.15; color: var(--chip-ink); background: var(--chip-bg); padding: 12px 20px; border-radius: 10px; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+      <div id="hook-host" class="clip" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="3.2" data-track-index="0"></div>
+      <div id="stat-host" class="clip" data-composition-id="stat" data-composition-src="compositions/stat.html" data-start="3" data-duration="4.7" data-track-index="1"></div>
+      <div id="breakdown-host" class="clip" data-composition-id="breakdown" data-composition-src="compositions/breakdown.html" data-start="7.5" data-duration="4.2" data-track-index="2"></div>
+      <div id="endcard-host" class="clip" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="11.5" data-duration="3.5" data-track-index="3"></div>
+      <div id="captions-host" class="clip" data-track-kind="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="11.5" data-track-index="4"></div>
+    </div>
+    <script>
+      (() => {
+        const v = Object.assign({}, window.__hyperframes.getVariables());
+        v.evidence = v.illustrative
+          ? { text: "Illustrative figures", cls: "tag" }
+          : v.data_source
+            ? { text: "Source: " + v.data_source, cls: "tag sourced" }
+            : { text: "Source pending", cls: "tag pending" };
+        window.__episode = v;
+        document.documentElement.dataset.brand = v.brand === "pme" ? "pme" : "coastline";
+      })();
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

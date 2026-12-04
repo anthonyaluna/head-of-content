@@ -1,0 +1,161 @@
+{
+  "_meta": {
+    "brand": "Coastline Equity",
+    "version": "1.1.0",
+    "decided": "2026-12-03",
+    "status": "draft-for-review",
+    "schema_note": "Core keys follow Mohcen56/ytb-edit-kit theme.py. Extra keys (sources, modes, sub_brands, safe_zones, formats, never) are Coastline extensions.",
+    "sources": [
+      "Identity package 12CE006 (2012): PANTONE 8223 C, PANTONE 311 U, PANTONE Cool Gray 9 U, Trade Gothic LT Std Bold No. 2",
+      "Current logo files (Drive): Coastline_Logo_Circle.png, Coastline_Logo_Lt_RGB.png -> #00597C, #63B8D2, #FECF52",
+      "coastlineequity.net CSS: #01587C, #003A5E, #001725, #CCDEE5, #E8EEF3, #FAFAFA; fonts Montserrat, Oswald",
+      "Property Management Excellence cover (Drive): #000322, #EB2B3A, rule #166180 / #F5B41C / #EB2B3A",
+      "PENDING: written brand guide in OneDrive Content/IP folders has not been reviewed yet"
+    ]
+  },
+
+  "background": "#00597C",
+  "text": "#FFFFFF",
+  "accent": "#FECF52",
+  "accent_2": "#63B8D2",
+  "font_title": "Oswald",
+  "font_body": "Montserrat",
+  "font_mono": "JetBrains Mono",
+  "caption_size": 50,
+  "caption_position": "lower-middle",
+  "sfx": false,
+  "music": "none-unless-licensed",
+  "max_hold": 4.0,
+
+  "brand_colors": {
+    "blue":      { "hex": "#00597C", "pms": "PANTONE 8223 C (metallic)", "role": "primary brand color, logo wordmark" },
+    "deep_blue": { "hex": "#003A5E", "pms": null, "role": "dark gradient end, overlay panels, text on gold" },
+    "sky":       { "hex": "#63B8D2", "pms": "PANTONE 311 U", "role": "secondary, tagline, chart bars, tags" },
+    "gold":      { "hex": "#FECF52", "pms": null, "role": "accent, logo C arc, key numbers, caption chips" },
+    "cool_gray": { "hex": "#75787B", "pms": "PANTONE Cool Gray 9 U", "role": "neutral rules and large labels on light" },
+    "tint":      { "hex": "#CCDEE5", "pms": null, "role": "muted text on blue" },
+    "mist":      { "hex": "#E8EEF3", "pms": null, "role": "light surface" },
+    "paper":     { "hex": "#FAFAFA", "pms": null, "role": "light background" },
+    "ink":       { "hex": "#1E1D1D", "pms": null, "role": "body text on light" },
+    "harbor":    { "hex": "#001725", "pms": null, "role": "deepest shadow only, never a full background" }
+  },
+
+  "modes": {
+    "dark": {
+      "use_for": ["reels", "shorts", "tiktok", "talking-head overlays", "youtube lower thirds"],
+      "background_gradient": ["#00597C", "#003A5E"],
+      "panel": "rgba(0, 58, 94, 0.92)",
+      "text": "#FFFFFF",
+      "text_muted": "#CCDEE5",
+      "accent": "#FECF52",
+      "accent_2": "#63B8D2",
+      "chip_bg": "#FECF52",
+      "chip_text": "#003A5E",
+      "track": "#003A5E"
+    },
+    "light": {
+      "use_for": ["linkedin charts", "carousels", "1:1 and 4:5 stat cards", "blog headers"],
+      "background": "#FAFAFA",
+      "surface": "#E8EEF3",
+      "heading": "#00597C",
+      "text_body": "#1E1D1D",
+      "label": "#75787B",
+      "data_primary": "#00597C",
+      "data_secondary": "#63B8D2",
+      "accent_fill": "#FECF52",
+      "accent_fill_text": "#003A5E"
+    },
+    "warning_only": "#DE2828"
+  },
+
+  "sub_brands": {
+    "pme": {
+      "name": "Property Management Excellence",
+      "author": "Anthony A. Luna",
+      "subtitle": "A Values-Based Approach to Real Estate and Property Investing",
+      "use_for": ["book promotion", "author content", "PME end cards"],
+      "background_gradient": ["#0B1A4A", "#000322"],
+      "text": "#FFFFFF",
+      "text_muted": "#C9CEDD",
+      "accent": "#EB2B3A",
+      "accent_2": "#F5B41C",
+      "rule": ["#166180", "#F5B41C", "#EB2B3A"],
+      "chip_bg": "#FFFFFF",
+      "chip_text": "#000322",
+      "rule_note": "PME red is a sub-brand accent for large text only (4.8:1 on midnight). It never appears in Coastline-branded videos, where red means warning."
+    }
+  },
+
+  "contrast_wcag": {
+    "white_on_blue": 7.7,
+    "gold_on_blue": 5.2,
+    "tint_on_blue": 5.6,
+    "sky_on_blue_LARGE_ONLY": 3.4,
+    "white_on_deep_blue": 11.9,
+    "gold_on_deep_blue": 8.1,
+    "deep_blue_on_gold": 8.1,
+    "deep_blue_on_sky": 5.3,
+    "blue_on_paper": 7.4,
+    "deep_blue_on_paper": 11.4,
+    "cool_gray_on_paper_LARGE_ONLY": 4.2,
+    "sky_on_white_FAIL": 2.25,
+    "gold_text_on_paper_FAIL": 1.4
+  },
+
+  "type_scale_px_1080w": {
+    "hook": 112,
+    "headline": 80,
+    "caption": 50,
+    "stat_number": 200,
+    "label": 32,
+    "minimum": 28
+  },
+  "type_rules": {
+    "title_transform": "uppercase",
+    "title_weight": 700,
+    "body_weight": 500,
+    "mono_for": "numbers, units, dates only",
+    "logo_face": "Trade Gothic LT Std Bold No. 2 is the logo typeface. Use it on desktop when licensed. Oswald is the bundled stand-in for video."
+  },
+
+  "safe_zones": {
+    "reels_9x16_1080x1920": { "top": 288, "bottom": 1248, "left": 120, "right": 888 },
+    "captions_bottom_edge_max_y": 1248,
+    "landscape_16x9_1920x1080": { "title_safe_inset_px": 96 }
+  },
+
+  "motion": {
+    "card_in": { "duration": 0.4, "ease": "power2.out" },
+    "card_out": { "duration": 0.35, "ease": "power2.in" },
+    "visual_change_every_s": [3, 5],
+    "hook_window_s": 3,
+    "no_bounce_no_spin": true
+  },
+
+  "formats": {
+    "reel": { "width": 1080, "height": 1920, "fps": 30, "duration_s": [15, 75], "mode": "dark", "loop": true },
+    "overlay": { "width": 1920, "height": 1080, "fps": 30, "container": "mov-prores-4444", "web_alt": "webm-vp9-alpha", "mode": "dark" },
+    "linkedin_card": { "width": 1080, "height": 1350, "mode": "light" }
+  },
+
+  "assets": {
+    "coastline_logo_on_blue": "assets/coastline_logo.png (Coastline_Logo_Lt_RGB.png from Drive, local only)",
+    "coastline_logo_on_light": "assets/coastline_logo_light.png (Coastline_Logo_Circle.png from Drive, local only)",
+    "pme_logo": "assets/pme_logo.png (OneDrive Content/IP folder, local only, optional)",
+    "svg_logos": "PENDING: OneDrive Content/IP folders"
+  },
+
+  "never": [
+    "Invent copy, slogans, taglines, or on-screen text not in the approved script",
+    "Show unverified metrics as fact; demo numbers carry an 'Illustrative figures' label and real numbers carry a source",
+    "Show client street addresses, unit numbers, tenant names, or internal staff names",
+    "Touch legal topics (AB 1482, rent control, eviction, just cause, fair housing) without the CA disclaimer card",
+    "Use em dashes in Facebook copy",
+    "Use sky #63B8D2 or gold #FECF52 as small text on light backgrounds",
+    "Use near-black navy as a full background; the brand background is blue #00597C",
+    "Place captions or key text outside the 9:16 safe zone",
+    "Use red in Coastline videos except for warnings; PME red belongs only to PME content",
+    "Recolor, stretch, or redraw the logo",
+    "Use music or footage without a license on file"
+  ]
+}

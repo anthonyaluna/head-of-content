@@ -1,0 +1,55 @@
+<template id="breakdown-template">
+  <div class="scene" data-composition-id="breakdown" data-width="1080" data-height="1920">
+    <style>
+      [data-composition-id="breakdown"] .row { margin-top: 40px; }
+      [data-composition-id="breakdown"] .row-head { display: flex; justify-content: space-between; align-items: baseline; }
+      [data-composition-id="breakdown"] .row-name { font-family: var(--font-body); font-weight: 600; font-size: 40px; color: var(--ink); }
+      [data-composition-id="breakdown"] .row-val { font-size: 44px; color: var(--accent); }
+      [data-composition-id="breakdown"] .track { margin-top: 14px; height: 36px; background: var(--track); border-radius: 6px; overflow: hidden; }
+      [data-composition-id="breakdown"] .fill { height: 100%; background: var(--bar); border-radius: 6px; transform-origin: left center; }
+      [data-composition-id="breakdown"] .fill.hi { background: var(--bar-hi); }
+    </style>
+    <div class="safe">
+      <div class="evidence" style="margin-top: 20px"></div>
+      <div class="title bd-title" style="font-size: 80px; margin-top: 30px"></div>
+      <div class="rows"></div>
+    </div>
+    <script>
+      (() => {
+        const R = document.querySelector('[data-composition-id="breakdown"]');
+        const E = window.__episode || {};
+        const q = (s) => R.querySelector(s);
+        const ev = q(".evidence");
+        ev.className = "evidence " + E.evidence.cls;
+        ev.textContent = E.evidence.text;
+        q(".bd-title").textContent = E.breakdown_title || "";
+        const bars = [1, 2, 3, 4]
+          .map((i) => ({ label: E["bar" + i + "_label"], value: Number(E["bar" + i + "_value"]) }))
+          .filter((b) => b.label);
+        const max = Math.max(...bars.map((b) => b.value));
+        const rows = q(".rows");
+        bars.forEach((b, i) => {
+          const row = document.createElement("div");
+          row.className = "row";
+          row.innerHTML = `<div class="row-head"><span class="row-name"></span><span class="row-val mono"></span></div><div class="track"><div class="fill"></div></div>`;
+          row.querySelector(".row-name").textContent = b.label;
+          row.querySelector(".row-val").textContent = b.value + "%";
+          const fill = row.querySelector(".fill");
+          fill.style.width = Math.max(0, Math.min(100, b.value)) + "%"; // true share of 100%
+          if (b.value === max) fill.classList.add("hi");
+          rows.appendChild(row);
+        });
+        const tl = gsap.timeline({ paused: true });
+        const IN = { duration: 0.4, ease: "power2.out" };
+        tl.fromTo(R.querySelector(".safe"), { opacity: 0 }, { opacity: 1, ...IN }, 0);
+        tl.fromTo(R.querySelector(".bd-title"), { opacity: 0, y: 24 }, { opacity: 1, y: 0, ...IN }, 0.05);
+        rows.querySelectorAll(".row").forEach((row, i) => {
+          tl.fromTo(row, { opacity: 0, y: 20 }, { opacity: 1, y: 0, ...IN }, 0.3 + i * 0.35);
+          tl.fromTo(row.querySelector(".fill"), { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power2.out" }, 0.4 + i * 0.35);
+        });
+        tl.to(R.querySelector(".safe"), { opacity: 0, duration: 0.35, ease: "power2.in" }, 3.65);
+        window.__timelines["breakdown"] = tl;
+      })();
+    </script>
+  </div>
+</template>

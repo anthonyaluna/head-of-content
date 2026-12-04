@@ -1,0 +1,30 @@
+<template id="stat-card-template">
+  <div class="scene" data-composition-id="stat-card" data-width="1920" data-height="1080">
+    <style>
+      [data-composition-id="stat-card"] .card { position: absolute; right: 96px; top: 96px; background: var(--panel); border-top: 8px solid var(--edge); border-radius: 8px; padding: 22px 34px 26px; min-width: 420px; }
+      [data-composition-id="stat-card"] .card-label { font-family: var(--font-body); font-weight: 600; font-size: 32px; color: var(--ink); margin-bottom: 12px; }
+      [data-composition-id="stat-card"] .card-num { font-family: var(--font-mono); font-weight: 700; font-size: 84px; line-height: 1; color: var(--num); }
+    </style>
+    <div class="card">
+      <div class="card-label"></div>
+      <div class="card-num"></div>
+    </div>
+    <script>
+      (() => {
+        const R = document.querySelector('[data-composition-id="stat-card"]');
+        const E = window.__episode || {};
+        const card = R.querySelector(".card");
+        R.querySelector(".card-label").textContent = E.stat_label || "";
+        R.querySelector(".card-num").textContent = E.stat_value || "";
+        const tl = gsap.timeline({ paused: true });
+        if (E.show_stat === false || !E.stat_value) {
+          card.style.display = "none";
+        } else {
+          tl.fromTo(card, { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 1.4);
+          tl.to(card, { opacity: 0, y: -24, duration: 0.35, ease: "power2.in" }, 5.0);
+        }
+        window.__timelines["stat-card"] = tl;
+      })();
+    </script>
+  </div>
+</template>

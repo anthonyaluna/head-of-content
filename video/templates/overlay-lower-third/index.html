@@ -1,0 +1,57 @@
+<!doctype html>
+<!--
+  Coastline talking-head overlay pack (16:9, 6s, transparent). Spec: video/brand/frame.md
+  Edit-ready:  npx hyperframes render --format mov  --variables-file episodes/<file>.json -o renders/<slug>.mov
+  Web/alpha:   npx hyperframes render --format webm --variables-file episodes/<file>.json -o renders/<slug>.webm
+-->
+<html lang="en" data-resolution="landscape" data-composition-variables='[
+  {"id":"brand","type":"enum","label":"Brand","options":["coastline","pme"],"default":"coastline","portrays":["subject_name"]},
+  {"id":"name","type":"string","label":"Speaker name","default":"Anthony A. Luna"},
+  {"id":"role","type":"string","label":"Speaker role","default":"CEO, Coastline Equity"},
+  {"id":"show_stat","type":"boolean","label":"Show stat card","default":true},
+  {"id":"stat_label","type":"string","label":"Stat card label","default":"Family-owned since"},
+  {"id":"stat_value","type":"string","label":"Stat card value","default":"1972"}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --panel: rgba(0, 58, 94, 0.92);   /* deep blue #003A5E at 92% */
+        --edge: #fecf52;                  /* logo gold */
+        --ink: #ffffff;
+        --sub: #63b8d2;                   /* sky, PANTONE 311 U (large text on deep blue: 5.3:1) */
+        --num: #fecf52;
+        --font-title: "Oswald", sans-serif;
+        --font-body: "Montserrat", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+      html[data-brand="pme"] {
+        --panel: rgba(0, 3, 34, 0.92);
+        --edge: #eb2b3a;
+        --sub: #f5b41c;
+        --num: #eb2b3a;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 1920px; height: 1080px; background: transparent; }
+      .clip, .scene { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <div id="lt-host" class="clip" data-composition-id="lower-third" data-composition-src="compositions/lower-third.html" data-start="0" data-duration="6" data-track-index="0"></div>
+      <div id="stat-host" class="clip" data-composition-id="stat-card" data-composition-src="compositions/stat-card.html" data-start="0" data-duration="6" data-track-index="1"></div>
+    </div>
+    <script>
+      (() => {
+        const v = Object.assign({}, window.__hyperframes.getVariables());
+        window.__episode = v;
+        document.documentElement.dataset.brand = v.brand === "pme" ? "pme" : "coastline";
+      })();
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
