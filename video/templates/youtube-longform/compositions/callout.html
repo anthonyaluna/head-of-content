@@ -1,0 +1,125 @@
+<template id="callout-template">
+  <div class="scene" data-composition-id="callout" data-width="1920" data-height="1080">
+    <style>
+      [data-composition-id="callout"] .safe {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+      }
+      [data-composition-id="callout"] .co-card {
+        width: 100%;
+        max-width: 1320px;
+        display: flex;
+        align-items: stretch;
+        background: var(--panel);
+        border: 2px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      [data-composition-id="callout"] .co-bar {
+        width: 14px;
+        flex-shrink: 0;
+        background: var(--rule);
+      }
+      [data-composition-id="callout"] .co-body {
+        flex: 1;
+        padding: 46px 56px 50px;
+      }
+      [data-composition-id="callout"] .co-label {
+        font-family: var(--font-body);
+        font-weight: 500;
+        font-size: 34px;
+        line-height: 1.2;
+        color: var(--ink);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin-top: 28px;
+      }
+      [data-composition-id="callout"] .co-num {
+        font-family: var(--font-title);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        font-size: 148px;
+        line-height: 1.02;
+        color: var(--accent);
+        margin-top: 16px;
+      }
+      [data-composition-id="callout"] .co-sub {
+        font-family: var(--font-body);
+        font-weight: 500;
+        font-size: 36px;
+        line-height: 1.3;
+        color: var(--ink);
+        margin-top: 22px;
+        max-width: 1080px;
+      }
+    </style>
+    <div class="safe">
+      <div class="co-card" data-hold>
+        <div class="co-bar"></div>
+        <div class="co-body">
+          <div class="evidence"></div>
+          <div class="co-label"></div>
+          <div class="co-num"></div>
+          <div class="co-sub"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (() => {
+        const R = document.querySelector('[data-composition-id="callout"]');
+        const E = window.__episode || {};
+        const q = (s) => R.querySelector(s);
+        const ev = q(".evidence");
+        if (E.evidence) {
+          ev.className = "evidence " + E.evidence.cls;
+          ev.textContent = E.evidence.text;
+        }
+        q(".co-label").textContent = E.callout_label || "";
+        q(".co-sub").textContent = E.callout_sub || "";
+        const num = q(".co-num");
+        const target = Number(E.callout_value) || 0;
+        const step = target >= 1000 ? 10 : 1;
+        const fmt = (n) =>
+          (E.callout_prefix || "") +
+          (Math.round(n / step) * step).toLocaleString("en-US") +
+          (E.callout_suffix || "");
+        num.textContent = fmt(0);
+        const counter = { v: 0 };
+
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(
+          q(".co-card"),
+          { opacity: 0, y: 18 },
+          { opacity: 1, y: 0, duration: 0.42, ease: "expo.out" },
+          0
+        );
+        tl.fromTo(
+          counter,
+          { v: 0 },
+          {
+            v: target,
+            duration: 1.05,
+            ease: "expo.out",
+            onUpdate: () => { num.textContent = fmt(counter.v); }
+          },
+          0.16
+        );
+        tl.fromTo(
+          q(".co-sub"),
+          { opacity: 0, y: 14 },
+          { opacity: 1, y: 0, duration: 0.38, ease: "power4.out" },
+          0.38
+        );
+        /* Crisp exit before hard cut at 8.0s */
+        tl.to(
+          q(".co-card"),
+          { opacity: 0, y: -14, duration: 0.22, ease: "power3.in" },
+          3.74
+        );
+        window.__timelines["callout"] = tl;
+      })();
+    </script>
+  </div>
+</template>

@@ -1,11 +1,11 @@
 ---
 name: Coastline Equity
-version: 1.2.0
+version: 1.3.0
 source: CE Brand Guidelines V3, 2025
 mode_default: dark
 colors:
   charcoal: "#333333"    # Black, primary palette (dark background)
-  gray: "#8A8A8A"        # Gray, primary palette (rules, large labels only)
+  gray: "#8A8A8A"        # Gray, primary palette (rules, muted accents only; use --ink on .stat-label/.ec-line2)
   white: "#F5F5F5"       # White, primary palette
   sapphire: "#126180"    # Blue Sapphire, secondary palette (data, tags)
   yellow: "#F6B51F"      # Yellow Tuscany, secondary palette (accent)
@@ -18,15 +18,29 @@ pme:
 fonts:
   title: { family: Montserrat, weight: 700, transform: uppercase }
   body: { family: Montserrat, weight: 500 }
-  mono: { family: JetBrains Mono, weight: 700 }
+  mono: { family: JetBrains Mono, weight: 700, note: "use Montserrat Bold tabular-nums for % and metric readouts" }
   secondary: { family: Abril Fatface, use: "sub-brand names only; not used in current templates" }
 logo:
-  on_dark: assets/coastline_logo.svg        # Official Negative SA
-  on_light: assets/coastline_logo_light.svg # Official SA
+  on_dark: assets/coastline_logo.svg        # Official_White..svg
+  on_light: assets/coastline_logo_light.svg # Official SA.svg
   clear_space: "X on every side, X = height of the wordmark c or e"
 type_px_1080w: { hook: 104, headline: 76, caption: 50, stat: 200, label: 32, min: 28 }
-safe_zone_9x16: { top: 288, bottom: 1248, left: 120, right: 888 }
-motion: { in: "0.4s power2.out", out: "0.35s power2.in", change_every: "3-5s" }
+safe_zone_9x16:
+  reels: { top: 288, bottom: 1248, left: 120, right: 888 }
+  universal_upper: { top: 288, bottom: 840, left: 120, right: 888 }   # 768 px wide for large titles
+  universal_lower: { top: 840, bottom: 1248, left: 120, right: 780 }  # 660 px wide clearing TikTok right rail
+  shorts: { top: 288, bottom: 1248, left: 48, right: 888 }
+safe_zone_16x9:
+  title_safe_80pct: { top: 108, bottom: 972, left: 192, right: 1728 }
+  youtube_endscreen_clearance: { bottom_clearance_px: 220, last_seconds: 20 }
+duration_bimodal_s: { short_loop_mode_a: "10-12s", spoken_mode_b: "45-65s", avoid_dead_zone: "13-25s" }
+motion:
+  arrival: "0.35-0.50s expo.out / power4.out"
+  exit: "power3.in (40-50% shorter than arrival)"
+  landed_titles: "dead-still (zero creeping scale)"
+  transitions: "hard card rhythm (no scene opacity crossfades)"
+  frame_0: "hook + first caption visible at t=0; no rule specks or first_frame_empty"
+  change_every: "3-5s"
 ---
 
 # Coastline Frame Spec (HyperFrames)
@@ -36,14 +50,19 @@ Calm, institutional and operator-grade. Southern California multifamily and comm
 
 ## Do
 - Render **only** the exact script text supplied. No other words on screen.
-- Dark mode is a flat charcoal #333333 background with White #F5F5F5 text, Yellow Tuscany accents and Blue Sapphire data. Use it for Reels, Shorts and overlays.
+- Dark mode is a flat charcoal #333333 background with White #F5F5F5 text, Yellow Tuscany accents and Blue Sapphire data. Use it for Reels, TikTok, Shorts, YouTube long-form graphics, and overlays.
 - Light mode is White #F5F5F5 with charcoal headings and body, Blue Sapphire data, and yellow only as a filled block. Use it for LinkedIn cards.
-- Set titles in Montserrat Bold 700 uppercase, supporting lines in Montserrat Medium, and numbers in JetBrains Mono.
+- Set titles in Montserrat Bold 700 uppercase, supporting lines in Montserrat Medium, and percentage/metric readouts with `font-variant-numeric: tabular-nums` (Montserrat Bold 700 so slashed zeros never misread on mobile).
+- Use `var(--ink)` (`#F5F5F5` on Coastline dark, `#FFFFFF` on PME) on `.stat-label` and `.ec-line2` instead of dim muted gray so labels remain legible on phone screens.
 - Caption chips are yellow with charcoal text. Evidence tags are Blue Sapphire with white text.
 - Overlay panels are charcoal at 92% opacity with a yellow edge bar.
-- Use the official logo files only: negative on dark, positive on light, with clear space X on every side.
-- One idea per card. Change the visual every 3 to 5 seconds and hook within 3 seconds.
-- Keep all text inside the 9:16 safe zone, with the caption bottom edge at or above y 1248.
+- Use the official monochrome logo files only: `Official_White..svg` (`assets/coastline_logo.svg`) on dark and `Official SA.svg` (`assets/coastline_logo_light.svg`) on light, with clear space X on every side.
+- Follow the two-band universal 9:16 safe zone: `768 px` upper band (`x: 120..888, y: 288..840`) for large `104px`/`96px` titles, and `660 px` lower band (`x: 120..780, y: 840..1248`) for captions, breakdown bars, and lower overlays so nothing hits TikTok's right rail.
+- Keep all 16:9 overlays, lower thirds, and YouTube long-form graphics inside 80% title-safe (`192 px` horizontal, `108 px` vertical: `x: 192..1728, y: 108..972`), and preserve bottom `220 px` clearance in the final 20s of YouTube long-form videos for end-screen widgets.
+- Follow the bimodal short-form duration rule: ship **Mode A (`10–12s` tight loop)** or **Mode B (`45–65s` spoken commentary)**; exit the `13–25s` empirical dead zone.
+- Use role-based motion discipline: `expo.out` or `power4.out` arrivals, `power3.in` exits `40–50%` shorter, dead-still landed titles, crisp card boundaries, and a loop bridge back to Frame 0.
+- Keep Frame 0 publication-ready: the hook, hook rule, and first caption (or overlay anchor bar) must be visible cleanly at `t=0` with no frame-0 specks (`scaleX: 0.15`) and no `first_frame_empty`.
+- End cards hold verified brand facts only (Coastline: family-owned since 1972, Southern California multifamily and commercial property management; PME: the book title, subtitle, and author) with zero invented CTAs or slogans.
 - Demo numbers show "Illustrative figures". Real numbers show their source, or "Source pending" (Imperial Red tag) until one is supplied.
 - For PME (book) content, switch to the PME sub-brand: midnight gradient, Imperial Red accent, tri-color rule.
 
@@ -52,7 +71,9 @@ Calm, institutional and operator-grade. Southern California multifamily and comm
 - Show client addresses, unit numbers, tenant names, or internal staff names.
 - Use colors outside the V3 guide palette. The 2012 blue #00597C and gold #FECF52 are retired.
 - Set yellow as text on light backgrounds, or Blue Sapphire as text on charcoal.
-- Recolor, stretch, or redraw the logo.
+- Recolor, stretch, or redraw the logo, or use `Official Negative SA.svg` (black cutout) on dark backgrounds.
+- Apply creeping `scale` (`1 -> 1.03`) to landed headlines or end cards, uniform `power2.out` fade-slide across every card, or scene opacity crossfades.
+- Leave frame-0 dot artifacts or empty `t=0` frames (`first_frame_empty`), or place text/bars past `x=780` below `y=840` in 9:16 or outside 80% title-safe in 16:9.
 - Use bounce, elastic, spin, glitch, or emoji effects.
 - Use Imperial Red in Coastline videos, except as a warning.
 - Cover legal topics (AB 1482, rent control, eviction, just cause, fair housing) without the CA disclaimer card: "General information only, not legal advice. Consult a California attorney."

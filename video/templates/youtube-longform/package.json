@@ -1,0 +1,14 @@
+{
+  "name": "coastline-youtube-longform",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.15 preview",
+    "lint": "npx --yes hyperframes@0.10.15 lint",
+    "check": "npx --yes hyperframes@0.10.15 check --safe-zone standard --strict",
+    "render": "npx --yes hyperframes@0.10.15 render --quality delivery",
+    "render:coastline": "npx --yes hyperframes@0.10.15 render --quality delivery --variables-file episodes/demo-coastline.json -o renders/youtube-longform-coastline.mp4",
+    "render:pme": "npx --yes hyperframes@0.10.15 render --quality delivery --variables-file episodes/demo-pme.json -o renders/youtube-longform-pme.mp4",
+    "share": "npx --yes hyperframes@0.10.15 share"
+  }
+}

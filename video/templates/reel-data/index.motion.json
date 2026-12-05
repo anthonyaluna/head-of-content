@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "duration": 12,
+  "assertions": [
+    { "kind": "appearsBy", "selector": ".hook-title", "bySec": 0.2 },
+    { "kind": "appearsBy", "selector": ".c1", "bySec": 0.2 },
+    { "kind": "before", "a": ".hook-title", "b": ".stat-num" },
+    { "kind": "before", "a": ".stat-num", "b": ".bd-title" },
+    { "kind": "before", "a": ".bd-title", "b": ".ec-coastline .ec-line1" },
+    { "kind": "staysInFrame", "selector": ".hook-title" },
+    { "kind": "staysInFrame", "selector": ".rows" }
+  ]
+}

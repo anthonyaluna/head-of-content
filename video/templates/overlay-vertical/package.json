@@ -1,0 +1,16 @@
+{
+  "name": "coastline-overlay-vertical",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.15 preview",
+    "lint": "npx --yes hyperframes@0.10.15 lint",
+    "check": "npx --yes hyperframes@0.10.15 check --safe-zone tiktok --strict",
+    "check:reels": "npx --yes hyperframes@0.10.15 check --safe-zone reels --strict",
+    "check:shorts": "npx --yes hyperframes@0.10.15 check --safe-zone shorts --strict",
+    "render": "npx --yes hyperframes@0.10.15 render --format mov",
+    "render:mov": "npx --yes hyperframes@0.10.15 render --format mov --variables-file episodes/anthony-coastline.json -o renders/lt-vertical.mov",
+    "render:webm": "npx --yes hyperframes@0.10.15 render --format webm --variables-file episodes/anthony-coastline.json -o renders/lt-vertical.webm",
+    "share": "npx --yes hyperframes@0.10.15 share"
+  }
+}

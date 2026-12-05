@@ -1,14 +1,14 @@
 # Coastline Desktop Hybrid Video Workflow (macOS)
 
-**Setup:** macOS + DaVinci Resolve / Premiere Pro / CapCut · HyperFrames 0.10.11 · Spec: `video/brand/design.json` + `video/brand/frame.md`
+**Setup:** macOS + DaVinci Resolve / Premiere Pro / CapCut · HyperFrames 0.10.15 · Spec: `video/brand/design.json` (v1.3.0) + `video/brand/frame.md`
 
 ```mermaid
 flowchart LR
   A["Script (approved, exact text)"] --> B["Antigravity agent<br/>writes HyperFrames HTML"]
-  B --> C["hyperframes check<br/>--safe-zone reels"]
-  C --> D["HyperFrames Studio<br/>preview & tweak"]
-  D --> E1["Reel MP4<br/>(full graphic video)"]
-  D --> E2["Overlay MOV ProRes 4444<br/>(alpha)"]
+  B --> C["hyperframes check<br/>--safe-zone reels/tiktok/shorts/standard --strict"]
+  C --> D["hyperframes snapshot --review<br/>& Studio preview"]
+  D --> E1["Reel / YouTube MP4<br/>(graphic video)"]
+  D --> E2["Overlay MOV ProRes 4444<br/>(16:9 or 9:16 alpha)"]
   E2 --> F["NLE: DaVinci / Premiere / CapCut<br/>over talking-head footage"]
   E1 --> G["content-qa-gate"]
   F --> G
@@ -27,11 +27,11 @@ ffmpeg -version  # any 6.x/7.x/8.x
 echo 'export HYPERFRAMES_NO_TELEMETRY=1' >> ~/.zshrc && source ~/.zshrc
 
 # Verify the environment (Chrome is used for rendering)
-npx --yes hyperframes doctor
+npx --yes hyperframes@0.10.15 doctor
 ```
 
-- **HyperFrames Studio** (optional desktop app). `npx hyperframes open` from a project folder opens it. The browser preview works without it: `npx hyperframes preview`.
-- **Antigravity Desktop**: open the `coastline-video/` folder (below) as a workspace. The HyperFrames skills are installed by you, not by the agent: `npx hyperframes skills update`.
+- **HyperFrames Studio** (optional desktop app). `npx --yes hyperframes@0.10.15 open` from a project folder opens it. The browser preview works without it: `npx --yes hyperframes@0.10.15 preview`.
+- **Antigravity Desktop**: open the `coastline-video/` folder (below) as a workspace. The HyperFrames skills are installed by you, not by the agent: `npx --yes hyperframes@0.10.15 skills update` (back up any pre-existing Codex `figma` skill before running).
 
 ## 2. Folder layout
 
@@ -43,10 +43,12 @@ Templates and the brand spec live in this repo. Footage, logos and renders stay 
 │   └── video/
 │       ├── brand/                   # design.json, frame.md, design.md
 │       └── templates/
-│           ├── reel-data/           # 9:16 data Reel (Coastline or PME)
-│           └── overlay-lower-third/ # transparent lower third + stat card
+│           ├── reel-data/           # 9:16 data Reel (12s Mode A loop, Coastline or PME)
+│           ├── overlay-lower-third/ # 16:9 transparent lower third + stat card (80% title-safe)
+│           ├── overlay-vertical/    # 9:16 transparent talking-head overlay (two-band safe)
+│           └── youtube-longform/    # 16:9 YouTube chapter, callout & end-screen pack
 └── coastline-video/                 # NOT in git
-    ├── logos/                       # Drive + OneDrive Content/IP logos (SVG preferred)
+    ├── logos/                       # Official_White..svg (dark) & Official SA.svg (light)
     ├── episodes/2026-12-xx-<slug>/
     │   ├── script.md                # approved exact text
     │   ├── episode.json             # template variables built from script.md
@@ -55,27 +57,53 @@ Templates and the brand spec live in this repo. Footage, logos and renders stay 
     └── research/                    # yt-dlp outputs
 ```
 
-Copy the logos into each template's `assets/` folder once. That folder is gitignored.
+Copy the logos into each template's `assets/` folder once (`Official_White..svg` as `coastline_logo.svg` for dark mode, `Official SA.svg` as `coastline_logo_light.svg` for light mode). That folder is gitignored.
 
 ## 3. Agent prompt pattern (prevents invented copy)
 
 > Using `video/brand/frame.md` and `video/brand/design.json`, fill `episode.json` for the `reel-data` template from `script.md`.
 > **Render exact script text only. Add no other words, taglines, CTAs or numbers.**
 > Any number not marked Verified must show "Illustrative figures".
-> Then run `npx hyperframes check --safe-zone reels` and snapshot the key moments before you reply.
+> Then run `npx --yes hyperframes@0.10.15 check --safe-zone tiktok --strict` (plus `reels` and `shorts`) and `snapshot --review` before you reply.
 
-## 4. Render
+## 4. Verify & Render (`hyperframes@0.10.15`)
+
+Each template includes an `index.motion.json` (`"version": 1`) assertion manifest (`appearsBy`, `before`, `staysInFrame`, `keepsMoving`) validated automatically by `hyperframes check`.
 
 ```bash
+# 1. 9:16 Data Reel (12s Mode A loop; universal two-band safe zone)
 cd ~/Coastline/head-of-content/video/templates/reel-data
-npx hyperframes check --safe-zone reels                     # must be ok:true
-npx hyperframes render --quality delivery \
+npx --yes hyperframes@0.10.15 lint
+npx --yes hyperframes@0.10.15 check --safe-zone reels --strict
+npx --yes hyperframes@0.10.15 check --safe-zone tiktok --strict
+npx --yes hyperframes@0.10.15 check --safe-zone shorts --strict
+npx --yes hyperframes@0.10.15 check --craft --contrast
+npx --yes hyperframes@0.10.15 snapshot --review
+npx --yes hyperframes@0.10.15 render --quality delivery \
   --variables-file ~/Coastline/coastline-video/episodes/<slug>/episode.json \
   -o ~/Coastline/coastline-video/episodes/<slug>/renders/reel.mp4
 
+# 2. 16:9 Transparent Talking-Head Overlay (80% title-safe)
 cd ../overlay-lower-third
-npx hyperframes render --format mov  --variables-file episodes/anthony-coastline.json -o renders/lt.mov    # ProRes 4444 + alpha
-npx hyperframes render --format webm --variables-file episodes/anthony-coastline.json -o renders/lt.webm   # VP9 + alpha
+npx --yes hyperframes@0.10.15 lint
+npx --yes hyperframes@0.10.15 check --safe-zone standard --strict
+npx --yes hyperframes@0.10.15 render --format mov  --variables-file episodes/anthony-coastline.json -o renders/lt.mov    # ProRes 4444 + alpha
+npx --yes hyperframes@0.10.15 render --format webm --variables-file episodes/anthony-coastline.json -o renders/lt.webm   # VP9 + alpha
+
+# 3. 9:16 Transparent Vertical Talking-Head Overlay (two-band safe)
+cd ../overlay-vertical
+npx --yes hyperframes@0.10.15 lint
+npx --yes hyperframes@0.10.15 check --safe-zone reels --strict
+npx --yes hyperframes@0.10.15 check --safe-zone tiktok --strict
+npx --yes hyperframes@0.10.15 check --safe-zone shorts --strict
+npx --yes hyperframes@0.10.15 render --format mov  --variables-file episodes/anthony-coastline.json -o renders/lt-vertical.mov
+npx --yes hyperframes@0.10.15 render --format webm --variables-file episodes/anthony-coastline.json -o renders/lt-vertical.webm
+
+# 4. 16:9 YouTube Long-Form Chapter / Callout / End-Screen Pack
+cd ../youtube-longform
+npx --yes hyperframes@0.10.15 lint
+npx --yes hyperframes@0.10.15 check --safe-zone standard --strict
+npx --yes hyperframes@0.10.15 render --quality delivery --variables-file episodes/demo-coastline.json -o renders/yt-pack.mp4
 ```
 
 Use `"brand": "pme"` in the episode file for Property Management Excellence content.
@@ -110,10 +138,10 @@ Use transcripts and metadata to study **structure** (hook timing, card cadence) 
 
 ## 7. QA handoff
 
-1. Run `npx hyperframes check --safe-zone reels` (ok:true) and look at the snapshots.
-2. Open the final MP4 on a phone **muted**. The hook should read in under 3 seconds.
-3. Run the head-of-content QA gate on the script and caption copy (hook 0–3s, captions burned in, visual change every 3–5s, length 15–75s, no em dashes in FB copy).
-4. Commit only the script and QA result to head-of-content. **Never commit** renders, footage, or Drive logos.
+1. Run `npx --yes hyperframes@0.10.15 lint` and `check --safe-zone tiktok|reels|shorts|standard --strict` (`--craft --contrast` where applicable) and inspect `snapshot --review` contact sheets.
+2. Open the final MP4 on a phone **muted**. The hook and first caption must read at Frame 0 (`t=0`) in under 3 seconds.
+3. Run the head-of-content QA gate on the script and caption copy (hook 0–3s, captions burned in, visual change every 3–5s, length 10–75s avoiding the 13–25s dead zone—ship 10–12s Mode A or 45–65s Mode B—no em dashes in FB copy).
+4. Commit only the script and QA result to head-of-content. **Never commit** renders, footage, `.hyperframes/` caches, or local SVG logos.
 
 ## Coastline rules (always)
 - Exact script text only. No invented slogans or stats.

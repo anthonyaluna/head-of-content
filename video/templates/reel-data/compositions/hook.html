@@ -14,10 +14,10 @@
         R.querySelector(".h-acc").textContent = E.hook_accent || "";
         R.querySelector(".h-post").textContent = E.hook_post || "";
         const tl = gsap.timeline({ paused: true });
-        // Hook is on screen at frame 0 (social thumbnail). Only the rule draws in.
-        tl.fromTo(R.querySelector(".hook-rule"), { scaleX: 0.15, transformOrigin: "left center" }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 0);
-        tl.fromTo(R.querySelector(".hook-title"), { scale: 1 }, { scale: 1.03, duration: 2.4, ease: "none", transformOrigin: "left top" }, 0.5);
-        tl.to(R.querySelector(".safe"), { opacity: 0, duration: 0.35, ease: "power2.in" }, 2.85);
+        // Frame 0 is the social thumbnail: full-width rule and dead-still headline at t=0.
+        // No creeping scale; crisp power3.in exit before stat enters at 2.0s.
+        tl.to(R.querySelector(".hook-rule"), { scaleX: 0, transformOrigin: "left center", duration: 0.14, ease: "power3.in" }, 1.84);
+        tl.to(R.querySelector(".hook-title"), { opacity: 0, y: -16, duration: 0.15, ease: "power3.in" }, 1.84);
         window.__timelines["hook"] = tl;
       })();
     </script>

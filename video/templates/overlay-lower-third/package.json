@@ -3,9 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "npx --yes hyperframes@0.10.11 preview",
-    "check": "npx --yes hyperframes@0.10.11 check",
-    "render": "npx --yes hyperframes@0.10.11 render",
-    "share": "npx --yes hyperframes@0.10.11 share"
+    "dev": "npx --yes hyperframes@0.10.15 preview",
+    "lint": "npx --yes hyperframes@0.10.15 lint",
+    "check": "npx --yes hyperframes@0.10.15 check --safe-zone standard --strict",
+    "render": "npx --yes hyperframes@0.10.15 render --format mov",
+    "render:mov": "npx --yes hyperframes@0.10.15 render --format mov --variables-file episodes/anthony-coastline.json -o renders/lt-coastline.mov",
+    "render:webm": "npx --yes hyperframes@0.10.15 render --format webm --variables-file episodes/anthony-coastline.json -o renders/lt-coastline.webm",
+    "share": "npx --yes hyperframes@0.10.15 share"
   }
 }

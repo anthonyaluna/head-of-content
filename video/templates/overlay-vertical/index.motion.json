@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "duration": 6,
+  "assertions": [
+    { "kind": "appearsBy", "selector": ".lt-name", "bySec": 0.5 },
+    { "kind": "appearsBy", "selector": ".lt-role", "bySec": 0.8 },
+    { "kind": "before", "a": ".lt-name", "b": ".card" },
+    { "kind": "staysInFrame", "selector": ".lt" },
+    { "kind": "staysInFrame", "selector": ".card" }
+  ]
+}
