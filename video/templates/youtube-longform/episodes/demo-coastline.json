@@ -1,0 +1,14 @@
+{
+  "brand": "coastline",
+  "chapter_num": "01",
+  "chapter_title": "Where a unit turnover budget goes",
+  "chapter_sub": "Vacant days, paint, repairs, and leasing",
+  "illustrative": true,
+  "data_source": "",
+  "callout_label": "Example cost of one turnover",
+  "callout_prefix": "$",
+  "callout_value": 4200,
+  "callout_suffix": "",
+  "callout_sub": "Per unit, before new rent starts",
+  "logo": "assets/coastline_logo.svg"
+}

@@ -1,7 +1,7 @@
 """Validate the Coastline video design spec and HyperFrames templates.
 
 Checks are deterministic and offline: token format, WCAG contrast claims,
-safe-zone geometry, template wiring, and public-repo hygiene.
+safe-zone geometry, template wiring, motion assertions, and public-repo hygiene.
 """
 import json
 import re
@@ -10,8 +10,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 VIDEO = ROOT / 'video'
-SPEC = json.loads((VIDEO / 'brand/design.json').read_text())
+SPEC = json.loads((VIDEO / 'brand/design.json').read_text(encoding='utf-8'))
 HEX = re.compile(r'^#[0-9A-F]{6}$')
+VALID_MOTION_KINDS = {'appearsBy', 'before', 'staysInFrame', 'keepsMoving'}
 
 
 def _lin(channel):
@@ -27,6 +28,11 @@ def luminance(hex_color):
 def contrast(a, b):
     la, lb = sorted((luminance(a), luminance(b)), reverse=True)
     return (la + 0.05) / (lb + 0.05)
+
+
+def _is_cache_path(path: Path) -> bool:
+    parts = set(path.parts)
+    return '.hyperframes' in parts or 'node_modules' in parts
 
 
 C = {k: v['hex'] for k, v in SPEC['brand_colors'].items()}
@@ -75,7 +81,9 @@ class DesignSpecTests(unittest.TestCase):
 
     def test_retired_2012_colors_are_gone_from_templates(self):
         for path in (VIDEO / 'templates').rglob('*.html'):
-            html = path.read_text().upper()
+            if _is_cache_path(path):
+                continue
+            html = path.read_text(encoding='utf-8').upper()
             for hex_color in RETIRED:
                 self.assertNotIn(hex_color, html, path)
             self.assertNotIn('OSWALD', html, path)
@@ -112,6 +120,18 @@ class DesignSpecTests(unittest.TestCase):
         self.assertLessEqual(SPEC['safe_zones']['captions_bottom_edge_max_y'], z['bottom'])
         self.assertGreaterEqual(SPEC['type_scale_px_1080w']['minimum'], 28)
 
+    def test_v13_two_band_safe_zones_and_formats(self):
+        self.assertEqual(SPEC['_meta']['version'], '1.3.0')
+        uni = SPEC['safe_zones']['universal_9x16_1080x1920']
+        self.assertEqual(uni['upper'], {'top': 288, 'bottom': 840, 'left': 120, 'right': 888})
+        self.assertEqual(uni['lower'], {'top': 840, 'bottom': 1248, 'left': 120, 'right': 780})
+        land = SPEC['safe_zones']['landscape_16x9_1920x1080']['title_safe_80pct']
+        self.assertEqual(land, {'top': 108, 'bottom': 972, 'left': 192, 'right': 1728})
+        for fmt in ('reel', 'tiktok', 'youtube_shorts', 'youtube_longform',
+                    'youtube_thumbnail', 'overlay', 'overlay_vertical', 'linkedin_card'):
+            self.assertIn(fmt, SPEC['formats'], fmt)
+        self.assertEqual(SPEC['formats']['reel']['duration_s'], [10, 75])
+
     def test_never_list_keeps_core_guardrails(self):
         text = ' '.join(SPEC['never']).lower()
         for phrase in ('invent', 'illustrative', 'street addresses', 'disclaimer', 'em dash', 'license'):
@@ -122,53 +142,95 @@ class TemplateTests(unittest.TestCase):
     TEMPLATES = {
         'reel-data': ['hook', 'stat', 'breakdown', 'captions', 'endcard'],
         'overlay-lower-third': ['lower-third', 'stat-card'],
+        'overlay-vertical': ['lower-third', 'stat-card'],
+        'youtube-longform': ['chapter', 'callout', 'endscreen'],
     }
 
     def test_templates_mount_every_scene_and_register_timelines(self):
         for name, scenes in self.TEMPLATES.items():
             base = VIDEO / 'templates' / name
-            index = (base / 'index.html').read_text()
+            index = (base / 'index.html').read_text(encoding='utf-8')
             self.assertIn('data-composition-variables', index)
             self.assertIn('window.__episode', index)
             for scene in scenes:
                 path = base / 'compositions' / f'{scene}.html'
                 self.assertTrue(path.exists(), path)
                 self.assertIn(f'data-composition-src="compositions/{scene}.html"', index)
-                html = path.read_text()
+                html = path.read_text(encoding='utf-8')
                 self.assertIn('<template', html)
                 self.assertIn(f'window.__timelines["{scene}"]', html)
                 self.assertNotIn('.play()', html)
                 self.assertNotIn('Math.random', html)
                 self.assertNotIn('Date.now', html)
 
+    def test_templates_pin_hyperframes_0_10_15_and_valid_motion_assertions(self):
+        for name in self.TEMPLATES:
+            base = VIDEO / 'templates' / name
+            pkg = json.loads((base / 'package.json').read_text(encoding='utf-8'))
+            scripts_text = ' '.join(pkg.get('scripts', {}).values())
+            self.assertIn('hyperframes@0.10.15', scripts_text, name)
+            self.assertNotIn('hyperframes@0.10.11', scripts_text, name)
+            motion_path = base / 'index.motion.json'
+            self.assertTrue(motion_path.exists(), motion_path)
+            motion = json.loads(motion_path.read_text(encoding='utf-8'))
+            self.assertEqual(motion.get('version'), 1, motion_path)
+            assertions = motion.get('assertions', [])
+            self.assertTrue(assertions, motion_path)
+            for item in assertions:
+                self.assertIn(item.get('kind'), VALID_MOTION_KINDS, item)
+
     def test_episode_examples_declare_known_variables(self):
         for name in self.TEMPLATES:
             base = VIDEO / 'templates' / name
-            index = (base / 'index.html').read_text()
+            index = (base / 'index.html').read_text(encoding='utf-8')
             declared_json = re.search(r"data-composition-variables='(.*?)'", index, re.S).group(1)
             declared = {v['id'] for v in json.loads(declared_json)}
             for episode in (base / 'episodes').glob('*.json'):
-                values = json.loads(episode.read_text())
+                values = json.loads(episode.read_text(encoding='utf-8'))
                 self.assertTrue(set(values) <= declared, f'{episode}: {set(values) - declared}')
 
     def test_example_data_is_marked_illustrative(self):
-        for episode in (VIDEO / 'templates/reel-data/episodes').glob('*.json'):
-            values = json.loads(episode.read_text())
-            if not values.get('data_source'):
-                self.assertTrue(values.get('illustrative', True), episode)
+        for template_name in ('reel-data', 'overlay-vertical', 'youtube-longform'):
+            for episode in (VIDEO / 'templates' / template_name / 'episodes').glob('*.json'):
+                values = json.loads(episode.read_text(encoding='utf-8'))
+                if not values.get('data_source'):
+                    self.assertTrue(values.get('illustrative', True), episode)
+
+    def test_v13_static_safe_zone_css_geometry(self):
+        # 9:16 lower band must fit x: 120..780 (width <= 660px) to clear TikTok right rail
+        cap_html = (VIDEO / 'templates/reel-data/compositions/captions.html').read_text(encoding='utf-8')
+        self.assertIn('left: 120px', cap_html)
+        self.assertIn('width: 660px', cap_html)
+        bd_html = (VIDEO / 'templates/reel-data/compositions/breakdown.html').read_text(encoding='utf-8')
+        self.assertIn('width: 660px', bd_html)
+        # 16:9 overlays and long-form must respect 80% title-safe margins (192px H / 108px V)
+        lt_html = (VIDEO / 'templates/overlay-lower-third/compositions/lower-third.html').read_text(encoding='utf-8')
+        self.assertIn('left: 192px', lt_html)
+        self.assertIn('bottom: 108px', lt_html)
+        sc_html = (VIDEO / 'templates/overlay-lower-third/compositions/stat-card.html').read_text(encoding='utf-8')
+        self.assertIn('right: 192px', sc_html)
+        self.assertIn('top: 108px', sc_html)
+        yt_html = (VIDEO / 'templates/youtube-longform/index.html').read_text(encoding='utf-8')
+        self.assertIn('left: 192px', yt_html)
+        self.assertIn('top: 108px', yt_html)
 
 
 class PublicRepoHygieneTests(unittest.TestCase):
     def test_no_binary_brand_assets_or_renders_tracked_in_video(self):
-        ignore = (VIDEO / '.gitignore').read_text()
+        ignore = (VIDEO / '.gitignore').read_text(encoding='utf-8')
         for pattern in ('templates/*/assets/*', '*.mp4', '*.mov', '*.webm', 'renders/'):
             self.assertIn(pattern, ignore)
 
-    def test_no_street_addresses_in_video_text_files(self):
+    def test_no_street_addresses_or_local_paths_in_video_text_files(self):
         address = re.compile(r'\b\d{2,5}\s+[A-Z][a-z]+\s+(St|Street|Ave|Avenue|Blvd|Boulevard|Dr|Drive|Rd|Road|Way|Ln|Lane)\b')
+        local_path = re.compile(r'[A-Za-z]:\\Users\\|/Users/[A-Za-z0-9._-]+/|\\\\[A-Za-z0-9._-]+\\')
         for path in VIDEO.rglob('*'):
+            if _is_cache_path(path):
+                continue
             if path.suffix in {'.md', '.html', '.json'}:
-                self.assertIsNone(address.search(path.read_text()), path)
+                text = path.read_text(encoding='utf-8')
+                self.assertIsNone(address.search(text), path)
+                self.assertIsNone(local_path.search(text), path)
 
 
 if __name__ == '__main__':

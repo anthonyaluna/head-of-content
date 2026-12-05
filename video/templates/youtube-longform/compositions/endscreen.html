@@ -1,0 +1,112 @@
+<template id="endscreen-template">
+  <div class="scene" data-composition-id="endscreen" data-width="1920" data-height="1080">
+    <style>
+      /*
+        16:9 80% title-safe: x 192..1728, y 108..972.
+        YouTube end-screen clearances:
+        - Bottom 220px clearance (y <= 860px) for scrub bar & caption overlay
+        - Right-side column (x: 1120..1728, y: 140..840) kept clear for YouTube Studio video cards & subscribe element
+        All brand text and logo sit in the left column: x 192..1052 (width 860px), y 108..852 (height 744px).
+      */
+      [data-composition-id="endscreen"] .ec-region {
+        width: 860px;
+        height: 744px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+      }
+      [data-composition-id="endscreen"] .brand-block { display: none; width: 100%; }
+      html[data-brand="coastline"] [data-composition-id="endscreen"] .ec-coastline,
+      html[data-brand="pme"] [data-composition-id="endscreen"] .ec-pme { display: block; }
+      [data-composition-id="endscreen"] .logo {
+        display: none;
+        max-width: 480px;
+        max-height: 150px;
+      }
+      [data-composition-id="endscreen"] .has-logo .logo { display: block; }
+      [data-composition-id="endscreen"] .has-logo .lockup { display: none; }
+      [data-composition-id="endscreen"] .wordmark {
+        font-size: 72px;
+        color: var(--ink);
+        letter-spacing: 0;
+      }
+      [data-composition-id="endscreen"] .pme-title {
+        font-size: 74px;
+        line-height: 1.05;
+        color: var(--ink);
+      }
+      [data-composition-id="endscreen"] .pme-rule {
+        width: 360px;
+        height: 8px;
+        margin-top: 32px;
+        background: var(--rule);
+        border-radius: 2px;
+      }
+      [data-composition-id="endscreen"] .ec-line1 {
+        font-size: 56px;
+        color: var(--ink);
+        margin-top: 28px;
+      }
+      [data-composition-id="endscreen"] .ec-line2 {
+        font-family: var(--font-body);
+        font-weight: 500;
+        font-size: 32px;
+        line-height: 1.32;
+        color: var(--ink);
+        margin-top: 22px;
+      }
+    </style>
+    <div class="safe">
+      <div class="ec-region" data-hold>
+        <!-- Coastline Equity: verified brand facts only -->
+        <div class="brand-block ec-coastline">
+          <div class="mark">
+            <div class="lockup title wordmark">Coastline Equity</div>
+          </div>
+          <div class="rule ec-rule" style="margin-top: 40px"></div>
+          <div class="title ec-line1">Family-owned<br />since <span class="accent">1972</span></div>
+          <div class="ec-line2">Southern California multifamily<br />and commercial property management</div>
+        </div>
+        <!-- Property Management Excellence: title, subtitle and author from the cover -->
+        <div class="brand-block ec-pme">
+          <div class="mark">
+            <div class="lockup title pme-title">Property<br />Management<br /><span class="accent">Excellence</span></div>
+          </div>
+          <div class="pme-rule ec-rule"></div>
+          <div class="ec-line2">A values-based approach to<br />real estate and property investing</div>
+          <div class="title ec-line1" style="margin-top: 32px">Anthony A. Luna</div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (() => {
+        const R = document.querySelector('[data-composition-id="endscreen"]');
+        const E = window.__episode || {};
+        const brand = E.brand === "pme" ? "pme" : "coastline";
+        const block = R.querySelector(brand === "pme" ? ".ec-pme" : ".ec-coastline");
+        if (E.logo) {
+          const mark = block.querySelector(".mark");
+          const img = document.createElement("img");
+          img.className = "logo";
+          img.alt = brand === "pme" ? "Property Management Excellence logo" : "Coastline Equity logo";
+          img.onerror = () => {
+            mark.classList.remove("has-logo");
+            img.remove();
+          };
+          img.src = E.logo;
+          mark.insertBefore(img, mark.firstChild);
+          mark.classList.add("has-logo");
+        }
+        const q = (s) => block.querySelector(s);
+        const tl = gsap.timeline({ paused: true });
+        /* Role-based arrival, dead-still landed end screen (zero creeping scale) */
+        tl.fromTo(q(".mark"), { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0);
+        tl.fromTo(q(".ec-rule"), { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, 0.18);
+        tl.fromTo(q(".ec-line1"), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 0.32);
+        tl.fromTo(q(".ec-line2"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 0.48);
+        window.__timelines["endscreen"] = tl;
+      })();
+    </script>
+  </div>
+</template>

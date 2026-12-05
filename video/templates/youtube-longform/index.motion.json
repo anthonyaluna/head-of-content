@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "duration": 12,
+  "assertions": [
+    { "kind": "appearsBy", "selector": ".ch-title", "bySec": 0.5 },
+    { "kind": "before", "a": ".ch-title", "b": ".co-num" },
+    { "kind": "before", "a": ".co-num", "b": ".ec-region" },
+    { "kind": "staysInFrame", "selector": ".ch-wrap" },
+    { "kind": "staysInFrame", "selector": ".co-card" },
+    { "kind": "staysInFrame", "selector": ".ec-region" }
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "_meta": {
     "brand": "Coastline Equity",
-    "version": "1.2.0",
-    "decided": "2026-12-03",
+    "version": "1.3.0",
+    "decided": "2026-12-05",
     "status": "draft-for-review",
     "schema_note": "Core keys follow Mohcen56/ytb-edit-kit theme.py. Extra keys (sources, modes, sub_brands, safe_zones, formats, logo, never) are Coastline extensions.",
     "sources": [
@@ -28,7 +28,7 @@
 
   "brand_colors": {
     "charcoal":   { "hex": "#333333", "guide_name": "Black",           "palette": "primary",   "rgb": [51, 51, 51],    "cmyk": "69 63 62 58", "role": "dark-mode background, overlay panels, text on yellow and on light" },
-    "gray":       { "hex": "#8A8A8A", "guide_name": "Gray",            "palette": "primary",   "rgb": [138, 138, 138], "cmyk": "48 40 40 4",  "role": "rules, dividers and large labels only" },
+    "gray":       { "hex": "#8A8A8A", "guide_name": "Gray",            "palette": "primary",   "rgb": [138, 138, 138], "cmyk": "48 40 40 4",  "role": "rules, dividers and large muted accents only; use --ink (#F5F5F5 / #FFFFFF) for .stat-label and .ec-line2 phone legibility" },
     "white":      { "hex": "#F5F5F5", "guide_name": "White",           "palette": "primary",   "rgb": [245, 245, 245], "cmyk": "3 2 2 0",     "role": "text on charcoal, light-mode background" },
     "sapphire":   { "hex": "#126180", "guide_name": "Blue Sapphire",   "palette": "secondary", "rgb": [18, 97, 128],   "cmyk": "91 56 33 11", "role": "data fills, evidence tags, light-mode headings. Never as text on charcoal." },
     "yellow":     { "hex": "#F6B51F", "guide_name": "Yellow Tuscany",  "palette": "secondary", "rgb": [246, 181, 31],  "cmyk": "2 31 100 0",  "role": "accent words, key numbers, caption chips, rules. Never as text on light.", "note": "Guide prints RGB 256, 181, 31. 256 is a typo; the hex #F6B51F is 246, 181, 31." },
@@ -42,7 +42,7 @@
 
   "modes": {
     "dark": {
-      "use_for": ["reels", "shorts", "tiktok", "talking-head overlays", "youtube lower thirds"],
+      "use_for": ["reels", "shorts", "tiktok", "talking-head overlays", "youtube lower thirds", "youtube longform"],
       "background_gradient": ["#333333", "#333333"],
       "panel": "rgba(51, 51, 51, 0.92)",
       "text": "#F5F5F5",
@@ -119,7 +119,9 @@
     "title_transform": "uppercase",
     "title_weight": 700,
     "body_weight": 500,
-    "mono_for": "numbers, units, dates only",
+    "mono_for": "standalone stat callouts and dates; use Montserrat Bold with font-variant-numeric: tabular-nums for percentage and metric readouts so slashed zeros never misread at mobile thumbnail width",
+    "numeric_discipline": "tabular-nums",
+    "label_ink_rule": "Use var(--ink) (#F5F5F5 on Coastline dark, #FFFFFF on PME) on .stat-label and .ec-line2 instead of dim muted gray for crisp mobile legibility.",
     "secondary_face": "Abril Fatface is the guide's secondary typeface, used for sub-brand names (invest, grow, live). Not used in the current video templates.",
     "partner_rules": "Guide p.44: Montserrat, letter spacing 0, line spacing 1.1.",
     "superseded": "Trade Gothic LT Std (2012 identity) and Oswald are not in the V3 guide and are no longer used."
@@ -127,8 +129,8 @@
 
   "logo": {
     "variants": ["Official (stacked wordmark)", "Horizontal", "Vertical", "Logo Mark", "Sub-brand"],
-    "on_dark": "Negative versions (light logo on dark)",
-    "on_light": "Positive versions (charcoal logo on light)",
+    "on_dark": "White monochrome SVG (Official_White..svg, light logo on dark)",
+    "on_light": "Positive monochrome SVG (Official SA.svg, charcoal logo on light)",
     "clear_space": "X = height of the lowercase c or e in the wordmark. The logo mark is 3X tall. Keep X clear on every side (guide p.19). The SA files include this clear space.",
     "minimum_size": "Pending: the V3 guide does not set a minimum size.",
     "color": "Monochrome only: charcoal on light or light on dark (guide p.20). Never recolor."
@@ -136,27 +138,110 @@
 
   "safe_zones": {
     "reels_9x16_1080x1920": { "top": 288, "bottom": 1248, "left": 120, "right": 888 },
+    "universal_9x16_1080x1920": {
+      "upper": { "top": 288, "bottom": 840, "left": 120, "right": 888 },
+      "lower": { "top": 840, "bottom": 1248, "left": 120, "right": 780 }
+    },
+    "tiktok_9x16_1080x1920": {
+      "upper": { "top": 240, "bottom": 840, "left": 120, "right": 960 },
+      "lower": { "top": 840, "bottom": 1260, "left": 120, "right": 780 }
+    },
+    "shorts_9x16_1080x1920": { "top": 288, "bottom": 1248, "left": 48, "right": 888 },
     "captions_bottom_edge_max_y": 1248,
-    "landscape_16x9_1920x1080": { "title_safe_inset_px": 96 }
+    "landscape_16x9_1920x1080": {
+      "title_safe_80pct": { "top": 108, "bottom": 972, "left": 192, "right": 1728 },
+      "youtube_endscreen_clearance": { "bottom_clearance_px": 220, "last_seconds": 20 }
+    }
   },
 
   "motion": {
-    "card_in": { "duration": 0.4, "ease": "power2.out" },
-    "card_out": { "duration": 0.35, "ease": "power2.in" },
+    "role_based_easing": {
+      "arrival": { "duration_s": [0.35, 0.50], "ease": "expo.out or power4.out" },
+      "exit": { "duration_ratio_vs_arrival": "0.50-0.60 (40-50% shorter than arrival)", "ease": "power3.in" },
+      "data_bar_stagger_s": 0.07
+    },
+    "dead_still_landed_titles": true,
+    "no_creeping_scale": true,
+    "no_scene_crossfades": true,
+    "no_frame_0_specks": true,
+    "no_first_frame_empty": true,
+    "tabular_nums_for_metrics": true,
+    "loop_bridge_required": true,
     "visual_change_every_s": [3, 5],
     "hook_window_s": 3,
     "no_bounce_no_spin": true
   },
 
   "formats": {
-    "reel": { "width": 1080, "height": 1920, "fps": 30, "duration_s": [15, 75], "mode": "dark", "loop": true },
-    "overlay": { "width": 1920, "height": 1080, "fps": 30, "container": "mov-prores-4444", "web_alt": "webm-vp9-alpha", "mode": "dark" },
+    "reel": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": [10, 75],
+      "duration_note": "Bimodal distribution: Mode A 10-12s tight loop OR Mode B 45-65s spoken commentary. Avoid the 13-25s empirical dead zone.",
+      "mode": "dark",
+      "loop": true
+    },
+    "tiktok": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": [6, 110],
+      "duration_note": "Mode A 6-12s punchy clip, Mode B 36-55s core commentary, or 62-110s deep story. Lower band y >= 840 constrained to x: 120..780 to clear right rail.",
+      "safe_zone": "tiktok_9x16_1080x1920",
+      "mode": "dark",
+      "loop": true
+    },
+    "youtube_shorts": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": [15, 60],
+      "duration_note": "Target 18-35s with <=5s value payoff and loop reset.",
+      "safe_zone": "shorts_9x16_1080x1920",
+      "mode": "dark",
+      "loop": true
+    },
+    "youtube_longform": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration_s": [480, 1080],
+      "duration_note": "Target 8-18 min episodes; chapter, callout, and end-screen overlays stay inside 80% title-safe and respect bottom 220px clearance during the last 20s.",
+      "safe_zone": "landscape_16x9_1920x1080",
+      "mode": "dark"
+    },
+    "youtube_thumbnail": {
+      "width": 1280,
+      "height": 720,
+      "mode": "dark"
+    },
+    "overlay": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "duration_s": 6,
+      "container": "mov-prores-4444",
+      "web_alt": "webm-vp9-alpha",
+      "safe_zone": "landscape_16x9_1920x1080",
+      "mode": "dark"
+    },
+    "overlay_vertical": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_s": 6,
+      "container": "mov-prores-4444",
+      "web_alt": "webm-vp9-alpha",
+      "safe_zone": "universal_9x16_1080x1920",
+      "mode": "dark"
+    },
     "linkedin_card": { "width": 1080, "height": 1350, "mode": "light" }
   },
 
   "assets": {
-    "coastline_logo_on_dark": "assets/coastline_logo.svg (Official Negative SA.svg, local only)",
-    "coastline_logo_on_light": "assets/coastline_logo_light.svg (Official SA.svg, local only)",
+    "coastline_logo_on_dark": "assets/coastline_logo.svg (Official_White..svg, local gitignored placement)",
+    "coastline_logo_on_light": "assets/coastline_logo_light.svg (Official SA.svg, local gitignored placement)",
     "pme_logo": "None on file. Typographic end card."
   },
 
@@ -168,9 +253,10 @@
     "Use em dashes in Facebook copy",
     "Use Yellow Tuscany #F6B51F as text on light backgrounds, or Blue Sapphire #126180 as text on charcoal",
     "Use colors outside the V3 brand guide palette; the superseded 2012 blue #00597C and gold #FECF52 are retired",
-    "Place captions or key text outside the 9:16 safe zone",
+    "Place captions or key text outside the 9:16 universal safe zone (upper x:120..888 y:288..840; lower x:120..780 y:840..1248) or 16:9 80% title-safe (192..1728, 108..972)",
     "Use Imperial Red in Coastline videos except for warnings; PME red belongs only to PME content",
     "Recolor, stretch, or redraw the logo",
+    "Use creeping scale on landed headlines/endcards, scene opacity crossfades, frame-0 rule specks, or empty frame-0 compositions",
     "Use music or footage without a license on file"
   ]
 }
