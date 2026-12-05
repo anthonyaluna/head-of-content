@@ -49,14 +49,12 @@
 *Note: Agents cannot auto-install Marketplace plugins. The recommendations below are presented for optional user installation via the Agent Marketplace.*
 
 ### 3.1 Relevant Installed Plugins
-- **Enabled:** `canva`, `chrome-devtools-plugin`, `coastline-core-skills`, `coastline-social-review`, `gemini-api`, `modern-web-guidance-plugin`, `semrush`, `agent-skills`.
+- **Enabled:** `canva`, `chrome-devtools-plugin`, `coastline-core-skills`, `coastline-social-review`, `figma` *(installed during v1.3 review — enables direct Figma thumbnail/lower-third/component sync alongside Canva Brand Kits)*, `gemini-api`, `modern-web-guidance-plugin`, `scriptivox` *(installed during v1.3 review — transcribes talking-head videos and podcast episodes into timestamped `.srt`/`.vtt` captions, YouTube chapters, and show notes for `overlay-vertical` and `youtube-longform`)*, `semrush`, `agent-skills`.
 - **Installed but Disabled:** `data-agent-kit-plugin` (candidate to enable if running structured SQL/CSV analytics calibration directly over exported social performance datasets).
 
-### 3.2 Recommended Agent Marketplace Plugins (Not Yet Installed)
+### 3.2 Additional Agent Marketplace Plugins (Optional / Not Installed)
 
 | Plugin | Marketplace Catalog ID | Recommendation & Fit for Coastline Video Workflow |
 |---|---|---|
-| **Figma** | `antigravity-plugins-partners/plugin/figma` | **High fit (optional):** Useful if Coastline moves static thumbnail/lower-third masters or component tokens into Figma, enabling direct design-to-HyperFrames CSS/SVG parity alongside Canva Brand Kits. |
-| **Scriptivox** | `antigravity-plugins-partners/plugin/scriptivox` | **High fit for Mode B / YouTube Long-Form:** Transcribes Anthony's spoken talking-head videos and *The Owner Mindset Podcast* episodes to generate timestamped captions, chapter titles, and YouTube show notes that feed directly into `reel-data`, `overlay-vertical`, and `youtube-longform` episode JSONs. |
 | **invideo** | `antigravity-plugins-partners/plugin/invideo` | **Evaluate for B-roll / rough cuts:** AI-native timeline editor for quick B-roll assembly and audio mixing on talking-head videos before dropping in HyperFrames ProRes 4444 alpha overlays. *(Not a replacement for HyperFrames brand-locked motion graphics.)* |
 | **Kling AI** | `antigravity-plugins-partners/plugin/kling-ai` | **Low priority / selective B-roll only:** Useful only if Coastline wants stylized AI-generated architectural or conceptual B-roll clips; real Southern California property footage remains higher-trust for owner/investor audiences. |
