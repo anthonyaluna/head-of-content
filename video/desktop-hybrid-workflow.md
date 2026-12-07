@@ -1,6 +1,6 @@
 # Coastline Desktop Hybrid Video Workflow (macOS)
 
-**Setup:** macOS + DaVinci Resolve / Premiere Pro / CapCut · HyperFrames 0.10.15 · Spec: `video/brand/design.json` (v1.3.0) + `video/brand/frame.md`
+**Setup:** macOS/Windows + DaVinci Resolve / Premiere Pro / CapCut · HyperFrames 0.10.15 · Spec: `video/brand/design.json` (v1.4.0) + `video/brand/frame.md`
 
 ```mermaid
 flowchart LR
@@ -140,7 +140,7 @@ Use transcripts and metadata to study **structure** (hook timing, card cadence) 
 
 1. Run `npx --yes hyperframes@0.10.15 lint` and `check --safe-zone tiktok|reels|shorts|standard --strict` (`--craft --contrast` where applicable) and inspect `snapshot --review` contact sheets.
 2. Open the final MP4 on a phone **muted**. The hook and first caption must read at Frame 0 (`t=0`) in under 3 seconds.
-3. Run the head-of-content QA gate on the script and caption copy (hook 0–3s, captions burned in, visual change every 3–5s, length 10–75s avoiding the 13–25s dead zone—ship 10–12s Mode A or 45–65s Mode B—no em dashes in FB copy).
+3. Run the head-of-content QA gate on the script and caption copy (hook 0–3s, captions burned in with local `Montserrat` Bold TTF via `fontsdir` when available, visual change every 3–5s, length 10–75s avoiding the 13–25s dead zone, zero em dashes in video/overlay/caption/FB copy). On 9:16 talking-head composites (`overlay-vertical`), reserve `y: 1148..1244` (`MarginV=676` at 1920p) directly beneath the lower-third (`y: 978..1128`) and below the compact top `stat-card` (`y: 288..406`) so zero layers collide.
 4. Commit only the script and QA result to head-of-content. **Never commit** renders, footage, `.hyperframes/` caches, or local SVG logos.
 
 ## Coastline rules (always)

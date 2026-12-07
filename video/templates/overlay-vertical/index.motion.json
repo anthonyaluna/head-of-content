@@ -1,10 +1,11 @@
 {
   "version": 1,
   "duration": 6,
+  "notes": "3-band collision-free layout: stat-card y 288..406, lower-third y 978..1128 (bottom 792px), captions band y 1148..1244.",
   "assertions": [
     { "kind": "appearsBy", "selector": ".lt-name", "bySec": 0.5 },
     { "kind": "appearsBy", "selector": ".lt-role", "bySec": 0.8 },
-    { "kind": "before", "a": ".lt-name", "b": ".card" },
+    { "kind": "appearsBy", "selector": ".card-num", "bySec": 1.7 },
     { "kind": "staysInFrame", "selector": ".lt" },
     { "kind": "staysInFrame", "selector": ".card" }
   ]

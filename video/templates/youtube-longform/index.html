@@ -17,7 +17,10 @@
   {"id":"callout_value","type":"number","label":"Callout value","default":4200},
   {"id":"callout_suffix","type":"string","label":"Callout suffix","default":""},
   {"id":"callout_sub","type":"string","label":"Callout subtitle","default":"Per unit, before new rent starts"},
-  {"id":"logo","type":"string","label":"End screen logo file","default":"","description":"Path under assets/. Empty or missing file uses the typographic lockup.","portrays":["subject_logo"]}
+  {"id":"logo","type":"string","label":"End screen logo file","default":"","description":"Path under assets/. Empty or missing file uses the typographic lockup.","portrays":["subject_logo"]},
+  {"id":"bg_image","type":"string","label":"Background photo (optional)","default":"","description":"Path under assets/. Renders full-bleed behind a brand dark scrim."},
+  {"id":"audio_src","type":"string","label":"Licensed audio track (optional)","default":"","description":"Path under assets/ (VO or licensed music). Empty renders silent."},
+  {"id":"book_cover","type":"string","label":"PME 3D book cover (optional)","default":"","description":"Path under assets/. Shown beside PME end screen lockup."}
 ]'>
   <head>
     <meta charset="UTF-8" />
@@ -63,9 +66,33 @@
         position: relative;
         width: 1920px;
         height: 1080px;
-        background: linear-gradient(180deg, var(--bg-a) 0%, var(--bg-b) 82%);
+        background:
+          radial-gradient(ellipse 1300px 800px at 72% 40%, rgba(18, 97, 128, 0.22) 0%, rgba(51, 51, 51, 0) 72%),
+          linear-gradient(180deg, var(--bg-a) 0%, var(--bg-b) 82%);
         font-family: var(--font-body);
         color: var(--ink);
+      }
+      html[data-brand="pme"] #root {
+        background:
+          radial-gradient(ellipse 1300px 800px at 72% 40%, rgba(237, 41, 57, 0.14) 0%, rgba(0, 3, 34, 0) 72%),
+          linear-gradient(180deg, var(--bg-a) 0%, var(--bg-b) 82%);
+      }
+      #root::before {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+        background-size: 72px 72px;
+        mask-image: radial-gradient(circle at 55% 45%, rgba(0, 0, 0, 0.85) 0%, transparent 78%);
+      }
+      .bg-media { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+      .bg-photo { width: 100%; height: 100%; object-fit: cover; opacity: 0.28; filter: saturate(0.85); }
+      .bg-scrim {
+        position: absolute; inset: 0;
+        background: linear-gradient(90deg, rgba(38, 40, 44, 0.94) 0%, rgba(38, 40, 44, 0.86) 58%, rgba(18, 97, 128, 0.58) 100%);
+      }
+      html[data-brand="pme"] .bg-scrim {
+        background: linear-gradient(90deg, rgba(0, 3, 34, 0.95) 0%, rgba(11, 26, 74, 0.86) 60%, rgba(0, 3, 34, 0.72) 100%);
       }
       .clip, .scene { position: absolute; inset: 0; }
       /* 16:9 80% title-safe zone: x 192..1728 (1536px), y 108..972 (864px) */
@@ -130,6 +157,27 @@
             : { text: "Source pending", cls: "tag pending" };
         window.__episode = v;
         document.documentElement.dataset.brand = v.brand === "pme" ? "pme" : "coastline";
+        const rootEl = document.getElementById("root");
+        if (v.bg_image) {
+          const wrap = document.createElement("div");
+          wrap.className = "bg-media";
+          const img = document.createElement("img");
+          img.className = "bg-photo";
+          img.alt = "";
+          img.src = v.bg_image;
+          const scrim = document.createElement("div");
+          scrim.className = "bg-scrim";
+          wrap.appendChild(img);
+          wrap.appendChild(scrim);
+          rootEl.insertBefore(wrap, rootEl.firstChild);
+        }
+        if (v.audio_src) {
+          const aud = document.createElement("audio");
+          aud.src = v.audio_src;
+          aud.setAttribute("data-start", "0");
+          aud.setAttribute("data-duration", "12");
+          rootEl.appendChild(aud);
+        }
       })();
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = gsap.timeline({ paused: true });

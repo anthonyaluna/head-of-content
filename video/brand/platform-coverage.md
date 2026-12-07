@@ -1,6 +1,17 @@
-# Coastline Equity & PME — Multi-Platform Video Coverage Specification (v1.3)
+# Coastline Equity & PME: Multi-Platform Video Coverage Specification (v1.4)
 
 **Scope:** Reels (Instagram & Facebook), TikTok, YouTube Shorts, YouTube Long-Form, Transparent Talking-Head Overlays (16:9 & 9:16), and Supporting Social Static/Carousel Formats.
+
+---
+
+## 1. Live Calibrated Performance Benchmarks (`n=1,188` Coastline Posts)
+
+Grounded in Coastline's calibrated platform dataset (`300` Facebook, `241` Instagram, `468` LinkedIn, `38` TikTok, `141` YouTube) and June Instagram Performance OS Baseline:
+- **Facebook (`300` posts, baseline AVS `18.81`):** Image `1.387x`, Reel `1.172x`; micro `<15s` loops deliver `1.637x` lift and mid `36–65s` commentary delivers `1.152x`; `contrarian_pattern_break` (`1.328x`) and `data_metric_lead` (`1.154x`) lead hooks.
+- **Instagram (`241` posts, baseline AVS `17.56`):** Carousel `1.036x`, Reel `0.997x`; strong bimodal split between `<=12s` micro loops (`1.109x`) / `45–65s`–`121–180s` founder commentary (`0.953x–1.497x`) vs the `15–35s` trough (`0.697x`). Highest-intent topics: business/family delegation & presence, local commercial reality, property-tax/insurance owner math, and management standards (`5/5` lead value).
+- **TikTok (`38` posts, baseline AVS `22.83`):** `36–55s` mid commentary leads (`1.150x`), backed by `tactical_framework` (`1.084x`) and `contrarian_pattern_break` (`1.061x`).
+- **LinkedIn (`468` posts, baseline AVS `20.56`):** Native Video leads all formats (`1.310x`), ahead of PDF Carousel (`1.280x`).
+- **YouTube (`141` posts, baseline AVS `18.68`):** Curiosity questions (`1.066x`), tactical frameworks (`1.061x`), and metric-led breakdowns (`1.024x`) lead hook lifts.
 
 ---
 

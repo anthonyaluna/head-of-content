@@ -1,47 +1,65 @@
 <template id="stat-card-template">
   <div class="scene" data-composition-id="stat-card" data-width="1080" data-height="1920">
     <style>
-      /* Universal 9:16 upper-safe badge: x 120..772 (inside 120..780), y 304..~540 (inside 288..1248) */
+      /* Universal 9:16 compact top-header badge: x 120..772, y 288..406 (clears seated hairlines y >= 420) */
       [data-composition-id="stat-card"] .card {
         position: absolute;
         left: 120px;
-        top: 304px;
+        top: 288px;
         width: 652px;
         background: var(--panel);
-        border-radius: 8px;
-        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 10px;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
       }
       [data-composition-id="stat-card"] .card-rule {
         width: 100%;
-        height: 8px;
+        height: 6px;
+        border-radius: 9px 9px 0 0;
         background: var(--rule);
       }
       [data-composition-id="stat-card"] .card-body {
-        padding: 20px 26px 24px;
+        padding: 10px 20px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      [data-composition-id="stat-card"] .card-meta {
+        flex: 1;
+        min-width: 0;
+      }
+      [data-composition-id="stat-card"] .evidence {
+        font-size: 28px;
+        line-height: 1.05;
+        padding: 4px 12px;
       }
       [data-composition-id="stat-card"] .card-label {
         font-family: var(--font-body);
         font-weight: 500;
-        font-size: 30px;
-        line-height: 1.25;
+        font-size: 28px;
+        line-height: 1.15;
         color: var(--ink);
-        margin-top: 14px;
+        margin-top: 6px;
       }
       [data-composition-id="stat-card"] .card-num {
         font-family: var(--font-title);
         font-weight: 700;
         font-variant-numeric: tabular-nums;
-        font-size: 76px;
-        line-height: 1.05;
+        font-size: 48px;
+        line-height: 1;
         color: var(--num);
-        margin-top: 10px;
+        white-space: nowrap;
+        flex-shrink: 0;
       }
     </style>
     <div class="card" data-hold>
       <div class="card-rule"></div>
       <div class="card-body">
-        <div class="evidence"></div>
-        <div class="card-label"></div>
+        <div class="card-meta">
+          <div class="evidence"></div>
+          <div class="card-label"></div>
+        </div>
         <div class="card-num"></div>
       </div>
     </div>
@@ -61,16 +79,16 @@
         if (E.show_stat === false || !E.stat_value) {
           card.style.display = "none";
         } else {
-          /* Starts at y=-16 from top:304 -> y=288, staying strictly inside y>=288 safe zone */
+          /* Settle cleanly from y=288 without creeping above the safe band */
           tl.fromTo(
             card,
-            { opacity: 0, y: -16 },
-            { opacity: 1, y: 0, duration: 0.42, ease: "power4.out" },
-            1.6
+            { opacity: 0, x: -16 },
+            { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" },
+            1.2
           );
           tl.to(
             card,
-            { opacity: 0, y: -14, duration: 0.22, ease: "power3.in" },
+            { opacity: 0, x: -12, duration: 0.22, ease: "power3.in" },
             5.05
           );
         }

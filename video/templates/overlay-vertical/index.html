@@ -3,7 +3,7 @@
   Coastline vertical talking-head overlay pack (9:16, 6s, transparent). Spec: video/brand/frame.md
   Edit-ready:  npx --yes hyperframes@0.10.15 render --format mov  --variables-file episodes/<file>.json -o renders/<slug>.mov
   Web/alpha:   npx --yes hyperframes@0.10.15 render --format webm --variables-file episodes/<file>.json -o renders/<slug>.webm
-  Universal safe zone: x 120..780, y 288..1248 (passes reels, tiktok, and shorts --strict).
+  3-band collision-free vertical layout: stat-card y 288..406, lower-third y 978..1128 (bottom: 792px), captions y 1148..1244, universal safe width x 120..780.
 -->
 <html lang="en" data-resolution="portrait" data-composition-variables='[
   {"id":"brand","type":"enum","label":"Brand","options":["coastline","pme"],"default":"coastline","portrays":["subject_name"]},

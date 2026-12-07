@@ -5,7 +5,7 @@ Brand-locked, agent-friendly motion templates for Coastline Equity and Property 
 ```
 video/
 ├── brand/
-│   ├── design.json             # v1.3.0 tokens: colors (PMS refs), fonts, two-band safe zones, motion, Never list
+│   ├── design.json             # v1.4.0 tokens: colors (PMS refs), fonts, safe zones, overlay bands, Never list
 │   ├── frame.md                # agent-facing frame: exact tokens + do/don't
 │   └── design.md               # decision log, brand evidence, contrast table, open items
 ├── templates/
@@ -26,7 +26,7 @@ Node 22.19+, FFmpeg and Chrome. Check with `npx --yes hyperframes@0.10.15 doctor
    - Demo numbers: keep `"illustrative": true`. The video shows **Illustrative figures**.
    - Real numbers: set `"illustrative": false` and `"data_source": "..."`. The video shows the source.
    - If `illustrative` is false and `data_source` is empty, the video shows a red **Source pending** tag and must not be published.
-4. Place the official monochrome SVG logos into each template's `assets/` folder (`Official_White..svg` as `coastline_logo.svg` for dark mode, `Official SA.svg` as `coastline_logo_light.svg` for light mode; see `assets/README.md`). They are gitignored.
+4. Place the official monochrome SVG logos into each template's `assets/` folder (`Official_White..svg` as `coastline_logo.svg` for dark mode, `Official SA.svg` as `coastline_logo_light.svg` for light mode; see `assets/README.md`). For `brand: "pme"`, leave `logo` empty (or supply local `book_cover` PNG) and never reference `coastline_logo.svg`. All files in `assets/` are gitignored. Optional `bg_image` and `audio_src` variables support real property stills behind dark scrims and licensed voiceover/audio tracks.
 5. Check (`--strict` + `index.motion.json`), snapshot, and render:
 
 ```bash
