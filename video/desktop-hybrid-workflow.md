@@ -33,6 +33,13 @@ npx --yes hyperframes@0.10.15 doctor
 - **HyperFrames Studio** (optional desktop app). `npx --yes hyperframes@0.10.15 open` from a project folder opens it. The browser preview works without it: `npx --yes hyperframes@0.10.15 preview`.
 - **Antigravity Desktop**: open the `coastline-video/` folder (below) as a workspace. The HyperFrames skills are installed by you, not by the agent: `npx --yes hyperframes@0.10.15 skills update` (back up any pre-existing Codex `figma` skill before running).
 
+### Verify fonts before the first render on each machine
+
+HyperFrames 0.10.15 resolves Oswald and Montserrat by family name. Use its bundled faces when available. For an editor or renderer missing either family, install [Oswald](https://fonts.google.com/specimen/Oswald) Bold (700) and [Montserrat](https://fonts.google.com/specimen/Montserrat) Medium through Black (500–900) for the current user, then restart the editor. Keep font files outside Git. FFmpeg needs its own static Montserrat ExtraBold face as described in Mode B.
+
+1. Preview a PME episode and a Coastline episode. The default check alone only exercises Coastline. Inspect a visible title (`.title` or `.lt-name`) in Chrome DevTools under **Computed → Rendered Fonts**. Verify Oswald Bold (700) on PME and Montserrat Black (900) on Coastline. Check a Reel chip for Montserrat ExtraBold (800).
+2. Confirm the rendered family and weight, since a declared CSS font stack can still fall back. If the face is missing, install the fonts above and repeat the preview and strict checks before delivery. Compare the rendered frame with the preview, especially the longest headline and role.
+
 ## 2. Folder layout
 
 Templates and the brand spec live in this repo. Footage, logos and renders stay outside git.

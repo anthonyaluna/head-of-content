@@ -52,6 +52,8 @@ npx --yes hyperframes@0.10.15 check --safe-zone standard --strict
 npx --yes hyperframes@0.10.15 render --quality delivery --variables-file episodes/demo-coastline.json -o renders/yt-pack.mp4
 ```
 
+Before rendering on a new machine, [verify the rendered Oswald and Montserrat faces](desktop-hybrid-workflow.md#verify-fonts-before-the-first-render-on-each-machine) for both brands.
+
 ## How the templates are wired
 - `index.html` declares every editable value in `data-composition-variables` and copies the merged values to `window.__episode`.
 - Scene files in `compositions/` read `window.__episode`. Render-time `--variables` only reach the top-level composition, so this hand-off is required.
