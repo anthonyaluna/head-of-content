@@ -1,9 +1,9 @@
 <!doctype html>
 <!--
-  Coastline vertical talking-head overlay pack (9:16, 6s, transparent). Spec: video/brand/frame.md
+  Coastline vertical talking-head overlay pack (9:16, 7.5s, transparent). Spec: video/brand/frame.md
   Edit-ready:  npx --yes hyperframes@0.10.15 render --format mov  --variables-file episodes/<file>.json -o renders/<slug>.mov
   Web/alpha:   npx --yes hyperframes@0.10.15 render --format webm --variables-file episodes/<file>.json -o renders/<slug>.webm
-  3-band collision-free vertical layout: stat-card y 288..406, lower-third y 978..1128 (bottom: 792px), captions y 1148..1244, universal safe width x 120..780.
+  Name 0..3.2s at y 1040..1150, then stat 3.4..7.5s at y 288..406. Reserve y 1165..1244 for captions.
 -->
 <html lang="en" data-resolution="portrait" data-composition-variables='[
   {"id":"brand","type":"enum","label":"Brand","options":[{"value":"coastline","label":"Coastline Equity"},{"value":"pme","label":"Property Management Excellence"}],"default":"coastline","portrays":["subject_name"]},
@@ -21,7 +21,7 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
       :root {
-        /* Coastline v1.4 tokens (video/brand/design.json), CE Brand Guidelines V3 2025 */
+        /* Coastline v1.5 tokens (video/brand/design.json), CE Brand Guidelines V3 2025 */
         --panel: rgba(51, 51, 51, 0.92);  /* Black (charcoal) #333333 at 92% */
         --edge: #f6b51f;                  /* Yellow Tuscany */
         --ink: #f5f5f5;                   /* White */
@@ -32,9 +32,14 @@
         --warn-bg: #ed2939;               /* Imperial Red: warnings only in Coastline videos */
         --rule: #f6b51f;
         --font-title: "Montserrat", sans-serif;
+        --title-weight: 900;
+        --title-tracking: -0.02em;
         --font-body: "Montserrat", sans-serif;
       }
       html[data-brand="pme"] {
+        --font-title: "Oswald", sans-serif;
+        --title-weight: 700;
+        --title-tracking: 0;
         --panel: rgba(0, 3, 34, 0.92);
         --edge: #ed2939;
         --ink: #ffffff;
@@ -73,9 +78,9 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1920">
-      <div id="lt-host" class="clip" data-composition-id="lower-third" data-composition-src="compositions/lower-third.html" data-start="0" data-duration="6" data-track-index="0"></div>
-      <div id="stat-host" class="clip" data-composition-id="stat-card" data-composition-src="compositions/stat-card.html" data-start="0" data-duration="6" data-track-index="1"></div>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="7.5" data-width="1080" data-height="1920">
+      <div id="lt-host" class="clip" data-composition-id="lower-third" data-composition-src="compositions/lower-third.html" data-start="0" data-duration="3.2" data-track-index="0"></div>
+      <div id="stat-host" class="clip" data-composition-id="stat-card" data-composition-src="compositions/stat-card.html" data-start="3.4" data-duration="4.1" data-track-index="1"></div>
     </div>
     <script>
       (() => {

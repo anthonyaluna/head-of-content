@@ -1,7 +1,7 @@
 {
   "_meta": {
     "brand": "Coastline Equity",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "decided": "2026-12-07",
     "status": "draft-for-review",
     "schema_note": "Core keys follow Mohcen56/ytb-edit-kit theme.py. Extra keys (sources, modes, sub_brands, safe_zones, formats, logo, never) are Coastline extensions.",
@@ -19,8 +19,8 @@
   "accent_2": "#126180",
   "font_title": "Montserrat",
   "font_body": "Montserrat",
-  "font_mono": "JetBrains Mono",
-  "caption_size": 50,
+  "font_mono": "Montserrat",
+  "caption_size": 64,
   "caption_position": "lower-middle",
   "sfx": false,
   "music": "none-unless-licensed",
@@ -75,6 +75,10 @@
     "pme": {
       "name": "Property Management Excellence",
       "author": "Anthony A. Luna",
+      "font_title": "Oswald",
+      "title_weight": 700,
+      "title_transform": "uppercase",
+      "font_body": "Montserrat",
       "subtitle": "A Values-Based Approach to Real Estate and Property Investing",
       "use_for": ["book promotion", "author content", "PME end cards"],
       "background_gradient": ["#0B1A4A", "#000322"],
@@ -109,7 +113,7 @@
   "type_scale_px_1080w": {
     "hook": 104,
     "headline": 76,
-    "caption": 50,
+    "caption": 64,
     "stat_number": 200,
     "label": 32,
     "minimum": 28
@@ -117,14 +121,17 @@
   "type_rules": {
     "title_family": "Montserrat",
     "title_transform": "uppercase",
-    "title_weight": 700,
+    "title_weight": 900,
+    "title_tracking_em": -0.02,
+    "caption_weight": 800,
+    "caption_tracking_em": -0.02,
     "body_weight": 500,
-    "mono_for": "standalone stat callouts and dates; use Montserrat Bold with font-variant-numeric: tabular-nums for percentage and metric readouts so slashed zeros never misread at mobile thumbnail width",
+    "mono_for": "Use Montserrat Bold with tabular-nums for dates, percentages and metric readouts in both brands.",
     "numeric_discipline": "tabular-nums",
     "label_ink_rule": "Use var(--ink) (#F5F5F5 on Coastline dark, #FFFFFF on PME) on .stat-label and .ec-line2 instead of dim muted gray for crisp mobile legibility.",
     "secondary_face": "Abril Fatface is the guide's secondary typeface, used for sub-brand names (invest, grow, live). Not used in the current video templates.",
     "partner_rules": "Guide p.44: Montserrat, letter spacing 0, line spacing 1.1.",
-    "superseded": "Trade Gothic LT Std (2012 identity) and Oswald are not in the V3 guide and are no longer used."
+    "superseded": "Trade Gothic LT Std is retired. Oswald is reserved for PME display titles."
   },
 
   "logo": {
@@ -180,6 +187,7 @@
       "duration_s": [10, 75],
       "duration_note": "Bimodal distribution: Mode A 10-12s tight loop OR Mode B 45-65s spoken commentary. Avoid the 13-25s empirical dead zone.",
       "mode": "dark",
+      "caption_chip": { "left": 120, "max_width": 660, "align": "left", "size_px": 44 },
       "loop": true
     },
     "tiktok": {
@@ -230,15 +238,28 @@
       "width": 1080,
       "height": 1920,
       "fps": 30,
-      "duration_s": 6,
+      "duration_s": 7.5,
+      "beats_s": { "lower_third": [0, 3.2], "stat_card": [3.4, 7.5] },
+      "ass": {
+        "font": "Montserrat ExtraBold",
+        "size_px": 64,
+        "size_range_px": [62, 66],
+        "max_words_per_cue": 3,
+        "alignment": 2,
+        "margin_l": 150,
+        "margin_r": 150,
+        "margin_v": 676,
+        "center_x": 540,
+        "max_ink_width_px": 480
+      },
       "container": "mov-prores-4444",
       "web_alt": "webm-vp9-alpha",
       "safe_zone": "universal_9x16_1080x1920",
       "collision_free_bands": {
         "stat_card_y": [288, 406],
         "speaker_head_y": [420, 940],
-        "lower_third_y": [978, 1128],
-        "captions_y": [1148, 1244]
+        "lower_third_y": [1040, 1150],
+        "captions_y": [1165, 1244]
       },
       "mode": "dark"
     },
@@ -257,7 +278,7 @@
     "Show unverified metrics as fact; demo numbers carry an 'Illustrative figures' label and real numbers carry a source",
     "Show client street addresses, unit numbers, tenant names, or internal staff names",
     "Touch legal topics (AB 1482, rent control, eviction, just cause, fair housing) without the CA disclaimer card",
-    "Use em dashes in Coastline or PME video copy, captions, overlays, or Facebook posts",
+    "Hyphenate move out or use em dashes in Coastline or PME video copy, captions, overlays, or Facebook posts",
     "Use Yellow Tuscany #F6B51F as text on light backgrounds, or Blue Sapphire #126180 as text on charcoal",
     "Use colors outside the V3 brand guide palette; the superseded 2012 blue #00597C and gold #FECF52 are retired",
     "Place captions or key text outside the 9:16 universal safe zone (upper x:120..888 y:288..840; lower x:120..780 y:840..1248) or 16:9 80% title-safe (192..1728, 108..972)",

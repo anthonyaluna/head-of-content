@@ -6,6 +6,7 @@ safe-zone geometry, template wiring, motion assertions, and public-repo hygiene.
 import json
 import re
 import unittest
+from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -86,7 +87,6 @@ class DesignSpecTests(unittest.TestCase):
             html = path.read_text(encoding='utf-8').upper()
             for hex_color in RETIRED:
                 self.assertNotIn(hex_color, html, path)
-            self.assertNotIn('OSWALD', html, path)
 
     def test_recorded_contrast_ratios_match_computed(self):
         recorded = SPEC['contrast_wcag']
@@ -120,8 +120,8 @@ class DesignSpecTests(unittest.TestCase):
         self.assertLessEqual(SPEC['safe_zones']['captions_bottom_edge_max_y'], z['bottom'])
         self.assertGreaterEqual(SPEC['type_scale_px_1080w']['minimum'], 28)
 
-    def test_v14_safe_zones_overlay_bands_and_formats(self):
-        self.assertEqual(SPEC['_meta']['version'], '1.4.0')
+    def test_v15_safe_zones_overlay_bands_and_formats(self):
+        self.assertEqual(SPEC['_meta']['version'], '1.5.0')
         uni = SPEC['safe_zones']['universal_9x16_1080x1920']
         self.assertEqual(uni['upper'], {'top': 288, 'bottom': 840, 'left': 120, 'right': 888})
         self.assertEqual(uni['lower'], {'top': 840, 'bottom': 1248, 'left': 120, 'right': 780})
@@ -133,12 +133,36 @@ class DesignSpecTests(unittest.TestCase):
         self.assertEqual(SPEC['formats']['reel']['duration_s'], [10, 75])
         ov_bands = SPEC['formats']['overlay_vertical']['collision_free_bands']
         self.assertEqual(ov_bands['stat_card_y'], [288, 406])
-        self.assertEqual(ov_bands['lower_third_y'], [978, 1128])
-        self.assertEqual(ov_bands['captions_y'], [1148, 1244])
+        self.assertEqual(ov_bands['lower_third_y'], [1040, 1150])
+        self.assertEqual(ov_bands['captions_y'], [1165, 1244])
+
+    def test_ass_style_matches_mobile_caption_spec(self):
+        overlay = SPEC['formats']['overlay_vertical']
+        ass = overlay['ass']
+        self.assertEqual(ass['size_range_px'], [62, 66])
+        self.assertEqual(ass['size_px'], 64)
+        self.assertEqual(SPEC['caption_size'], ass['size_px'])
+        self.assertEqual(SPEC['type_scale_px_1080w']['caption'], ass['size_px'])
+        self.assertEqual(ass['max_words_per_cue'], 3)
+        self.assertEqual((ass['margin_l'], ass['margin_r'], ass['alignment']), (150, 150, 2))
+        center = (overlay['width'] + ass['margin_l'] - ass['margin_r']) / 2
+        self.assertEqual(center, ass['center_x'])
+        self.assertEqual(center, 540)
+        rail = SPEC['safe_zones'][overlay['safe_zone']]['lower']['right']
+        self.assertEqual(center + ass['max_ink_width_px'] / 2, rail)
+        self.assertEqual(overlay['height'] - ass['margin_v'], overlay['collision_free_bands']['captions_y'][1])
+        workflow = (VIDEO / 'desktop-hybrid-workflow.md').read_text(encoding='utf-8')
+        fields, values = re.search(r'Format: (Name, Fontname, .*)\nStyle: (Speech,.*)', workflow).groups()
+        style = dict(zip(fields.split(', '), values.split(','), strict=True))
+        self.assertEqual(style['Fontname'], ass['font'])
+        for field, key in [('Fontsize', 'size_px'), ('Alignment', 'alignment'),
+                           ('MarginL', 'margin_l'), ('MarginR', 'margin_r'), ('MarginV', 'margin_v')]:
+            self.assertEqual(int(style[field]), ass[key])
+        self.assertAlmostEqual(float(style['Spacing']), ass['size_px'] * SPEC['type_rules']['caption_tracking_em'])
 
     def test_never_list_keeps_core_guardrails(self):
         text = ' '.join(SPEC['never']).lower()
-        for phrase in ('invent', 'illustrative', 'street addresses', 'disclaimer', 'em dash', 'license'):
+        for phrase in ('invent', 'illustrative', 'street addresses', 'disclaimer', 'em dash', 'move out', 'license'):
             self.assertIn(phrase, text)
 
 
@@ -183,6 +207,82 @@ class TemplateTests(unittest.TestCase):
             for item in assertions:
                 self.assertIn(item.get('kind'), VALID_MOTION_KINDS, item)
 
+    def test_pinned_lint_and_strict_safe_zone_matrix(self):
+        cli = 'npx --yes hyperframes@0.10.15'
+        for name in self.TEMPLATES:
+            package = VIDEO / 'templates' / name / 'package.json'
+            scripts = json.loads(package.read_text(encoding='utf-8'))['scripts']
+            self.assertEqual(scripts['lint'], f'{cli} lint', name)
+            zones = ('reels', 'tiktok', 'shorts') if name in ('reel-data', 'overlay-vertical') else ('standard',)
+            for zone in zones:
+                key = f'check:{zone}' if zone in ('reels', 'shorts') else 'check'
+                self.assertEqual(scripts[key], f'{cli} check --safe-zone {zone} --strict', name)
+
+    def test_brand_scoped_display_type_and_body_fonts(self):
+        rules = SPEC['type_rules']
+        pme = SPEC['sub_brands']['pme']
+        self.assertEqual((SPEC['font_title'], SPEC['font_body']), ('Montserrat', 'Montserrat'))
+        self.assertEqual((rules['title_weight'], rules['title_tracking_em']), (900, -0.02))
+        self.assertEqual((pme['font_title'], pme['title_weight'], pme['font_body']), ('Oswald', 700, 'Montserrat'))
+        for name in self.TEMPLATES:
+            base = VIDEO / 'templates' / name
+            index = (base / 'index.html').read_text(encoding='utf-8')
+            root = re.search(r':root\s*\{([^}]+)\}', index)[1]
+            override = re.search(r'html\[data-brand="pme"\]\s*\{([^}]+)\}', index)[1]
+            self.assertIn('--font-title: "Montserrat", sans-serif;', root, name)
+            self.assertIn('--font-body: "Montserrat", sans-serif;', root, name)
+            self.assertIn('--title-weight: 900;', root, name)
+            self.assertIn('--title-tracking: -0.02em;', root, name)
+            self.assertIn('--font-title: "Oswald", sans-serif;', override, name)
+            self.assertIn('--title-weight: 700;', override, name)
+            self.assertNotIn('--font-body:', override, name)
+            self.assertNotIn('Oswald', index.replace(override, ''), name)
+            if name.startswith('overlay-'):
+                html = (base / 'compositions/lower-third.html').read_text(encoding='utf-8')
+                title = re.search(r'\.lt-name\s*\{([^}]+)\}', html)[1]
+            else:
+                title = re.search(r'\.title\s*\{([^}]+)\}', index)[1]
+            for rule in ('font-family: var(--font-title)', 'font-weight: var(--title-weight)',
+                         'text-transform: uppercase', 'letter-spacing: var(--title-tracking)'):
+                self.assertIn(rule, title, name)
+
+    def test_vertical_overlay_beats_and_local_animation_times(self):
+        base = VIDEO / 'templates/overlay-vertical'
+        index = (base / 'index.html').read_text(encoding='utf-8')
+        overlay = SPEC['formats']['overlay_vertical']
+        motion = json.loads((base / 'index.motion.json').read_text(encoding='utf-8'))
+        self.assertEqual(overlay['duration_s'], 7.5)
+        self.assertEqual(motion['duration'], overlay['duration_s'])
+        self.assertEqual(overlay['beats_s'], {'lower_third': [0, 3.2], 'stat_card': [3.4, 7.5]})
+        beats = {'main': [0, overlay['duration_s']], **overlay['beats_s']}
+        for key, (start, end) in beats.items():
+            scene = key.replace('_', '-')
+            tag = re.search(rf'<div [^>]*data-composition-id="{scene}"[^>]*>', index)[0]
+            actual = Decimal(re.search(r'data-start="([0-9.]+)"', tag)[1])
+            duration = Decimal(re.search(r'data-duration="([0-9.]+)"', tag)[1])
+            self.assertEqual((actual, actual + duration), (Decimal(str(start)), Decimal(str(end))), scene)
+            if scene == 'main':
+                continue
+            html = (base / f'compositions/{scene}.html').read_text(encoding='utf-8')
+            tweens = re.findall(r'duration: ([0-9.]+)[^}]*\},\s*([0-9.]+)\s*\);', html)
+            self.assertTrue(tweens, scene)
+            self.assertEqual(Decimal(tweens[0][1]), 0, scene)
+            last = max(Decimal(at) + Decimal(length) for length, at in tweens)
+            self.assertLessEqual(last, duration, scene)
+            self.assertGreaterEqual(last, duration - Decimal('0.04'), scene)
+
+    def test_reel_caption_chips_follow_the_left_grid(self):
+        base = VIDEO / 'templates/reel-data'
+        index = (base / 'index.html').read_text(encoding='utf-8')
+        cap = re.search(r'\.cap\s*\{([^}]+)\}', index)[1]
+        band = (base / 'compositions/captions.html').read_text(encoding='utf-8')
+        chip = SPEC['formats']['reel']['caption_chip']
+        self.assertEqual(chip, {'left': 120, 'max_width': 660, 'align': 'left', 'size_px': 44})
+        self.assertRegex(band, r'class="cap-band"[^>]*left: 120px; width: 660px;')
+        for rule in ('left: 0;', 'max-width: 100%;', 'text-align: left;', 'font-family: var(--font-body);',
+                     'font-size: 44px;', 'font-weight: 800;', 'letter-spacing: -0.02em;'):
+            self.assertIn(rule, cap)
+
     def test_episode_examples_declare_known_variables(self):
         for name in self.TEMPLATES:
             base = VIDEO / 'templates' / name
@@ -218,7 +318,7 @@ class TemplateTests(unittest.TestCase):
         self.assertIn('left: 192px', yt_html)
         self.assertIn('top: 108px', yt_html)
 
-    def test_v14_overlay_vertical_collision_free_and_media_extensions(self):
+    def test_v15_overlay_vertical_collision_free_and_media_extensions(self):
         ov_sc = (VIDEO / 'templates/overlay-vertical/compositions/stat-card.html').read_text(encoding='utf-8')
         self.assertIn('top: 288px', ov_sc)
         self.assertIn('max-height: 118px', ov_sc)
@@ -226,7 +326,8 @@ class TemplateTests(unittest.TestCase):
         self.assertIn('justify-content: space-between', ov_sc)
         self.assertNotIn('x: -', ov_sc)
         ov_lt = (VIDEO / 'templates/overlay-vertical/compositions/lower-third.html').read_text(encoding='utf-8')
-        self.assertIn('bottom: 792px', ov_lt)
+        self.assertIn('top: 1040px', ov_lt)
+        self.assertIn('height: 110px', ov_lt)
         for tname in ('reel-data', 'youtube-longform'):
             idx = (VIDEO / f'templates/{tname}/index.html').read_text(encoding='utf-8')
             for ext_var in ('bg_image', 'book_cover'):
@@ -240,14 +341,18 @@ class TemplateTests(unittest.TestCase):
         cov = (VIDEO / 'brand/platform-coverage.md').read_text(encoding='utf-8')
         self.assertEqual(cov.count('## 1. '), 1)
 
-    def test_v14_zero_em_dashes_and_pme_brand_purity_in_episodes(self):
+    def test_copy_rules_and_pme_brand_purity(self):
+        for html in (VIDEO / 'templates').rglob('*.html'):
+            if not _is_cache_path(html):
+                self.assertNotRegex(html.read_text(encoding='utf-8'), r'(?i)\u2014|\bmove[-\u2010\u2011]out\b', html)
         for ep in (VIDEO / 'templates').glob('*/episodes/*.json'):
             values = json.loads(ep.read_text(encoding='utf-8'))
             for k, v in values.items():
                 if isinstance(v, str):
-                    self.assertNotIn('\u2014', v, f'Em dash found in {ep} key={k}')
+                    self.assertNotRegex(v, r'(?i)\u2014|\bmove[-\u2010\u2011]out\b', f'{ep} key={k}')
             if values.get('brand') == 'pme':
-                self.assertNotIn('coastline_logo', str(values.get('logo', '')), ep)
+                for key in ('logo', 'book_cover', 'bg_image'):
+                    self.assertNotIn('coastline_logo', values.get(key, '').lower(), ep)
 
 
 class PublicRepoHygieneTests(unittest.TestCase):

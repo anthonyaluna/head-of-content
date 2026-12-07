@@ -1,11 +1,12 @@
 <template id="lower-third-template">
   <div class="scene" data-composition-id="lower-third" data-width="1080" data-height="1920">
     <style>
-      /* Collision-free 3-band 9:16 layout: stat_card 288..406, lower-third bottom: 792px (y 978..1128), captions 1148..1244 */
+      /* Fixed torso band. Keep the caption line 15px below the panel. */
       [data-composition-id="lower-third"] .lt {
         position: absolute;
         left: 120px;
-        bottom: 792px;
+        top: 1040px;
+        height: 110px;
         width: 652px;
         display: flex;
         align-items: stretch;
@@ -24,25 +25,26 @@
         border: 1px solid rgba(255, 255, 255, 0.14);
         border-left: none;
         border-radius: 0 8px 8px 0;
-        padding: 18px 24px 20px 22px;
+        padding: 10px 16px;
+        min-width: 0;
         overflow: hidden;
       }
       [data-composition-id="lower-third"] .lt-name {
         font-family: var(--font-title);
-        font-weight: 700;
-        font-size: 46px;
+        font-weight: var(--title-weight);
+        font-size: 44px;
         line-height: 1.08;
         color: var(--ink);
         text-transform: uppercase;
-        letter-spacing: 0;
+        letter-spacing: var(--title-tracking);
       }
       [data-composition-id="lower-third"] .lt-role {
         font-family: var(--font-body);
         font-weight: 500;
-        font-size: 30px;
+        font-size: 28px;
         line-height: 1.25;
         color: var(--sub);
-        margin-top: 8px;
+        margin-top: 4px;
       }
     </style>
     <div class="lt">
@@ -74,7 +76,7 @@
         );
         tl.fromTo(
           R.querySelector(".lt-role"),
-          { opacity: 0, y: 12 },
+          { opacity: 0, y: 4 },
           { opacity: 1, y: 0, duration: 0.38, ease: "power4.out" },
           0.14
         );
@@ -82,12 +84,12 @@
         tl.to(
           R.querySelector(".lt-panel"),
           { clipPath: "inset(0 100% 0 0)", opacity: 0, duration: 0.24, ease: "power3.in" },
-          5.52
+          2.76
         );
         tl.to(
           R.querySelector(".lt-bar"),
           { scaleY: 0, duration: 0.18, ease: "power3.in" },
-          5.74
+          3.0
         );
         window.__timelines["lower-third"] = tl;
       })();

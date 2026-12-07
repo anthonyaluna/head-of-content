@@ -1,6 +1,6 @@
-# Coastline Desktop Hybrid Video Workflow (macOS)
+# Coastline Desktop Hybrid Video Workflow
 
-**Setup:** macOS/Windows + DaVinci Resolve / Premiere Pro / CapCut · HyperFrames 0.10.15 · Spec: `video/brand/design.json` (v1.4.0) + `video/brand/frame.md`
+**Setup:** macOS/Windows + DaVinci Resolve / Premiere Pro / CapCut · HyperFrames 0.10.15 · Spec: `video/brand/design.json` (v1.5.0) + `video/brand/frame.md`
 
 ```mermaid
 flowchart LR
@@ -32,6 +32,13 @@ npx --yes hyperframes@0.10.15 doctor
 
 - **HyperFrames Studio** (optional desktop app). `npx --yes hyperframes@0.10.15 open` from a project folder opens it. The browser preview works without it: `npx --yes hyperframes@0.10.15 preview`.
 - **Antigravity Desktop**: open the `coastline-video/` folder (below) as a workspace. The HyperFrames skills are installed by you, not by the agent: `npx --yes hyperframes@0.10.15 skills update` (back up any pre-existing Codex `figma` skill before running).
+
+### Verify fonts before the first render on each machine
+
+HyperFrames 0.10.15 resolves Oswald and Montserrat by family name. Use its bundled faces when available. For an editor or renderer missing either family, install [Oswald](https://fonts.google.com/specimen/Oswald) Bold (700) and [Montserrat](https://fonts.google.com/specimen/Montserrat) Medium through Black (500–900) for the current user, then restart the editor. Keep font files outside Git. FFmpeg needs its own static Montserrat ExtraBold face as described in Mode B.
+
+1. Preview a PME episode and a Coastline episode. The default check alone only exercises Coastline. Inspect a visible title (`.title` or `.lt-name`) in Chrome DevTools under **Computed → Rendered Fonts**. Verify Oswald Bold (700) on PME and Montserrat Black (900) on Coastline. Check a Reel chip for Montserrat ExtraBold (800).
+2. Confirm the rendered family and weight, since a declared CSS font stack can still fall back. If the face is missing, install the fonts above and repeat the preview and strict checks before delivery. Compare the rendered frame with the preview, especially the longest headline and role.
 
 ## 2. Folder layout
 
@@ -131,6 +138,41 @@ ffmpeg -c:v libvpx-vp9 -i overlay.webm -c:v prores_ks -profile:v 4444 -pix_fmt y
 > [!IMPORTANT]
 > Use `-c:v libvpx-vp9` *before* `-i`. FFmpeg's default VP9 decoder drops the alpha channel.
 
+### Mode A · Reel chips
+
+Start the chip at x=120, flush with the headline and chart. Left-align the text inside the chip. Keep the entire chip inside x=120..780 and above y=1248. Use Montserrat ExtraBold (800) at 44 px with -0.02em tracking. Use Montserrat Black (900) for Coastline hooks and uppercase Oswald Bold (700) for PME hooks. Both brands use Montserrat for supporting text.
+
+### Mode B · Talking-head captions
+
+1. Review the automatic transcript against the audio and approved script **before** grouping cues. In the reviewed clip, correct “we were” to “we're” and “amenities-you” to “amenities, you”. Preserve genuine past tense and legitimate compound words in other clips. Check punctuation and contractions across cue boundaries. Write “move out” as two words, never hyphenated. Remove em dashes from all copy.
+2. Time one to three words per cue using the original word timestamps. Split on pauses and punctuation. Use one line at 64 px (allowed range 62–66 px). On a 1080×1920 canvas, ASS alignment 2, MarginL=150, MarginR=150 and MarginV=676 center the line at x=540 with its bottom at y=1244. Reset per-event margins to zero to inherit the style.
+3. Measure the rendered cue including its outline. At x=540 the nearer rail is only 240 px away. Split any cue wider than 480 px and inspect single long words separately. Keep ink inside y=1165..1244. Equal margins alone do not enforce the rail.
+4. Place the 7.5s alpha overlay over the reframed shot. The name sits on the torso at y=1040..1150 from 0.0 to 3.2s. The stat appears at y=288..406 from 3.4 to 7.5s. Reframe the footage if the speaker crosses either band. Check that the full name and role fit on one line each.
+
+Use this header for a local UTF-8 `captions.ass`. Append timed Dialogue events using the Speech style. The spacing is -0.02 × 64 px. Keep the static Montserrat ExtraBold font in a local `fonts` directory and verify the selected face in FFmpeg’s `fontselect` output.
+
+```ass
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Speech,Montserrat ExtraBold,64,&H00F5F5F5,&H00F5F5F5,&H00333333,&H00333333,0,0,0,0,100,100,-1.28,0,1,4,0,2,150,150,676,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+```
+
+Composite from the local episode directory with a 1080×1920 source. Let the footage continue after the overlay ends.
+
+```bash
+ffmpeg -i talking-head.mp4 -i lt-vertical.mov -filter_complex "[0:v][1:v]overlay=eof_action=pass,ass=captions.ass:fontsdir=fonts[v]" -map "[v]" -map 0:a? -c:v libx264 -pix_fmt yuv420p -c:a aac proof.mp4
+```
+
 ## 6. Research with yt-dlp, locally
 
 Cloud VMs are often blocked by YouTube. Your home IP is not, so run research on the Mac:
@@ -146,7 +188,7 @@ Use transcripts and metadata to study **structure** (hook timing, card cadence) 
 
 1. Run `npx --yes hyperframes@0.10.15 lint` and `check --safe-zone tiktok|reels|shorts|standard --strict` (`--craft --contrast` where applicable) and inspect `snapshot --review` contact sheets.
 2. Open the final MP4 on a phone **muted**. The hook and first caption must read at Frame 0 (`t=0`) in under 3 seconds.
-3. Run the head-of-content QA gate on the script and caption copy (hook 0–3s, captions burned in with local `Montserrat` Bold TTF via `fontsdir` when available, visual change every 3–5s, length 10–75s avoiding the 13–25s dead zone, zero em dashes in video/overlay/caption/FB copy). On 9:16 talking-head composites (`overlay-vertical`), reserve `y: 1148..1244` (`MarginV=676` at 1920p) directly beneath the lower-third (`y: 978..1128`) and below the compact top `stat-card` (`y: 288..406`) so zero layers collide.
+3. Check the approved hook at 0–3s, a visual change every 3–5s and copy against the approved script. On a tight punch-in, inspect the chin, hairline and caption band at full size. Check the name, the gap at 3.3s, the stat and the last caption.
 4. Commit only the script and QA result to head-of-content. **Never commit** renders, footage, `.hyperframes/` caches, or local SVG logos.
 
 ## Coastline rules (always)
