@@ -5,13 +5,13 @@ Brand-locked, agent-friendly motion templates for Coastline Equity and Property 
 ```
 video/
 ├── brand/
-│   ├── design.json             # v1.4.0 tokens: colors (PMS refs), fonts, safe zones, overlay bands, Never list
+│   ├── design.json             # v1.5.0 tokens: colors (PMS refs), fonts, safe zones, overlay bands, Never list
 │   ├── frame.md                # agent-facing frame: exact tokens + do/don't
 │   └── design.md               # decision log, brand evidence, contrast table, open items
 ├── templates/
 │   ├── reel-data/              # 9:16, 12s (Mode A loop): hook, stat, breakdown, end card, captions
 │   ├── overlay-lower-third/    # 16:9, 6s, transparent (80% title-safe): lower third + stat card
-│   ├── overlay-vertical/       # 9:16, 6s, transparent (two-band safe): lower third + stat card
+│   ├── overlay-vertical/       # 9:16, 7.5s, transparent: name, then stat
 │   └── youtube-longform/       # 16:9, 12s (80% title-safe): chapter, callout, end-screen pack
 └── desktop-hybrid-workflow.md  # Mac + DaVinci / Premiere / CapCut workflow
 ```
@@ -56,7 +56,7 @@ npx --yes hyperframes@0.10.15 render --quality delivery --variables-file episode
 - `index.html` declares every editable value in `data-composition-variables` and copies the merged values to `window.__episode`.
 - Scene files in `compositions/` read `window.__episode`. Render-time `--variables` only reach the top-level composition, so this hand-off is required.
 - `index.motion.json` (`"version": 1`) defines deterministic HyperFrames motion assertions (`appearsBy`, `before`, `staysInFrame`, `keepsMoving`) checked during `hyperframes check`.
-- Brand tokens are CSS custom properties. `html[data-brand="pme"]` swaps in the PME sub-brand.
+- Brand tokens are CSS custom properties. `html[data-brand="pme"]` switches display titles to uppercase Oswald. Coastline titles use Montserrat Black. Both use Montserrat for captions and body text.
 - End cards hold only verified brand facts. Coastline: family-owned since 1972, Southern California multifamily and commercial property management. PME: the book title, subtitle and author.
 
 ## Gotchas (already hit, don't repeat)
@@ -75,6 +75,7 @@ npx --yes hyperframes@0.10.15 render --quality delivery --variables-file episode
 - **Audio extraction reads static authored `<audio src>` only.** HyperFrames `0.10.15` ignores JS-injected `<audio>` and flags fallback-less `data-var-src` audio under `--strict`; keep public templates cleanly silent and mux VO or licensed audio post-render via FFmpeg (`-c:v copy -c:a aac -b:a 192k`) or your NLE.
 
 ## Guardrails
+- Write “move out” as two words without a hyphen. Keep all copy free of em dashes.
 - Exact script text only. No invented slogans, CTAs, quotes or statistics.
 - No client street addresses, unit numbers, tenant names or internal staff names.
 - Legal topics need the CA disclaimer card.

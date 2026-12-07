@@ -38,7 +38,7 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-      /* Coastline v1.4 tokens (video/brand/design.json), CE Brand Guidelines V3 2025, dark mode */
+      /* Coastline v1.5 tokens (video/brand/design.json), CE Brand Guidelines V3 2025, dark mode */
       :root {
         --bg-a: #333333;          /* Black (charcoal), primary palette */
         --bg-b: #333333;
@@ -56,11 +56,15 @@
         --rule: #f6b51f;
         --warn-bg: #ed2939;       /* Imperial Red: warnings only in Coastline videos */
         --font-title: "Montserrat", sans-serif;
+        --title-weight: 900;
+        --title-tracking: -0.02em;
         --font-body: "Montserrat", sans-serif;
-        --font-mono: "JetBrains Mono", monospace;
       }
       /* Property Management Excellence sub-brand */
       html[data-brand="pme"] {
+        --font-title: "Oswald", sans-serif;
+        --title-weight: 700;
+        --title-tracking: 0;
         --bg-a: #0b1a4a;
         --bg-b: #000322;
         --muted: #c9cedd;
@@ -110,16 +114,15 @@
       .clip, .scene { position: absolute; inset: 0; }
       /* Two-band 9:16 universal safe zone: upper x 120-888 (768px), lower y>=840 x 120-780 (660px) */
       .safe { position: absolute; left: 120px; top: 288px; width: 768px; height: 960px; }
-      .title { font-family: var(--font-title); font-weight: 700; text-transform: uppercase; line-height: 1.1; letter-spacing: 0; }
+      .title { font-family: var(--font-title); font-weight: var(--title-weight); text-transform: uppercase; line-height: 1.1; letter-spacing: var(--title-tracking); }
       .accent { color: var(--accent); }
       .rule { width: 120px; height: 10px; background: var(--rule); border-radius: 2px; }
       .label { font-family: var(--font-body); font-weight: 600; font-size: 32px; color: var(--ink); letter-spacing: 0.04em; text-transform: uppercase; }
       .tag { display: inline-block; font-family: var(--font-body); font-weight: 700; font-size: 30px; color: var(--tag-ink); background: var(--tag-bg); padding: 6px 16px; border-radius: 6px; letter-spacing: 0.06em; text-transform: uppercase; }
       .tag.pending { background: var(--warn-bg); color: #ffffff; }
       .tag.sourced { background: transparent; color: var(--ink); padding: 0; text-transform: none; letter-spacing: 0; font-weight: 600; }
-      .mono { font-family: var(--font-mono); font-weight: 700; font-variant-numeric: tabular-nums; }
-      .num-tab { font-family: var(--font-title); font-weight: 700; font-variant-numeric: tabular-nums; }
-      .cap { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-family: var(--font-body); font-weight: 800; font-size: 44px; line-height: 1.15; color: var(--chip-ink); background: var(--chip-bg); padding: 12px 18px; border-radius: 10px; opacity: 0; }
+      .num-tab { font-family: var(--font-body); font-weight: 700; font-variant-numeric: tabular-nums; }
+      .cap { position: absolute; left: 0; bottom: 0; width: fit-content; max-width: 100%; text-align: left; font-family: var(--font-body); font-weight: 800; letter-spacing: -0.02em; font-size: 44px; line-height: 1.15; color: var(--chip-ink); background: var(--chip-bg); padding: 12px 18px; border-radius: 10px; opacity: 0; }
     </style>
   </head>
   <body>

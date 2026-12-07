@@ -1,6 +1,6 @@
 ---
 name: Coastline Equity
-version: 1.4.0
+version: 1.5.0
 source: CE Brand Guidelines V3, 2025
 mode_default: dark
 colors:
@@ -11,25 +11,27 @@ colors:
   yellow: "#F6B51F"      # Yellow Tuscany, secondary palette (accent)
   red: "#ED2939"         # Imperial Red, secondary palette (warnings only in Coastline videos)
 pme:
+  title: { family: Oswald, weight: 700, transform: uppercase }
   midnight: "#000322"
   red: "#ED2939"
   yellow: "#F6B51F"
   rule: ["#126180", "#F6B51F", "#ED2939"]
 fonts:
-  title: { family: Montserrat, weight: 700, transform: uppercase }
+  title: { family: Montserrat, weight: 900, transform: uppercase, tracking: -0.02em }
   body: { family: Montserrat, weight: 500 }
-  mono: { family: JetBrains Mono, weight: 700, note: "use Montserrat Bold tabular-nums for % and metric readouts" }
+  caption: { family: Montserrat, weight: 800, tracking: -0.02em }
+  metrics: { family: Montserrat, weight: 700, numerals: tabular-nums }
   secondary: { family: Abril Fatface, use: "sub-brand names only; not used in current templates" }
 logo:
   on_dark: assets/coastline_logo.svg        # Official_White..svg
   on_light: assets/coastline_logo_light.svg # Official SA.svg
   clear_space: "X on every side, X = height of the wordmark c or e"
-type_px_1080w: { hook: 104, headline: 76, caption: 50, stat: 200, label: 32, min: 28 }
+type_px_1080w: { hook: 104, headline: 76, caption: 64, stat: 200, label: 32, min: 28 }
 safe_zone_9x16:
   reels: { top: 288, bottom: 1248, left: 120, right: 888 }
   universal_upper: { top: 288, bottom: 840, left: 120, right: 888 }   # 768 px wide for large titles
   universal_lower: { top: 840, bottom: 1248, left: 120, right: 780 }  # 660 px wide clearing TikTok right rail
-  overlay_vertical_bands: { stat_card: "288..406", speaker_face: "420..940", lower_third: "978..1128", captions: "1148..1244" }
+  overlay_vertical_bands: { stat_card: "288..406", speaker_face: "420..940", lower_third: "1040..1150", captions: "1165..1244" }
   shorts: { top: 288, bottom: 1248, left: 48, right: 888 }
 safe_zone_16x9:
   title_safe_80pct: { top: 108, bottom: 972, left: 192, right: 1728 }
@@ -53,12 +55,14 @@ Calm, institutional and operator-grade. Southern California multifamily and comm
 - Render **only** the exact script text supplied. No other words on screen.
 - Dark mode is a flat charcoal #333333 background with White #F5F5F5 text, Yellow Tuscany accents and Blue Sapphire data. Use it for Reels, TikTok, Shorts, YouTube long-form graphics, and overlays.
 - Light mode is White #F5F5F5 with charcoal headings and body, Blue Sapphire data, and yellow only as a filled block. Use it for LinkedIn cards.
-- Set titles in Montserrat Bold 700 uppercase, supporting lines in Montserrat Medium, and percentage/metric readouts with `font-variant-numeric: tabular-nums` (Montserrat Bold 700 so slashed zeros never misread on mobile).
+- Use uppercase Montserrat Black (900) with `-0.02em` tracking for Coastline titles. Switch only PME display titles to uppercase Oswald Bold (700). Use Montserrat for both brands’ body text (500), tabular metrics (700) and captions (800).
 - Use `var(--ink)` (`#F5F5F5` on Coastline dark, `#FFFFFF` on PME) on `.stat-label` and `.ec-line2` instead of dim muted gray so labels remain legible on phone screens.
-- Caption chips are yellow with charcoal text. Evidence tags are Blue Sapphire with white text.
+- Left-align Mode A caption chips with the headline and bars at `x=120`. Cap the width at 660 px. Use charcoal on yellow for Coastline and midnight on white for PME.
 - Overlay panels are charcoal at 92% opacity with a yellow edge bar.
 - Use the official monochrome logo files only: `Official_White..svg` (`assets/coastline_logo.svg`) on dark and `Official SA.svg` (`assets/coastline_logo_light.svg`) on light, with clear space X on every side. For `brand: "pme"`, use the stacked PME typographic wordmark and optional `book_cover` (`assets/pme_book_cover.png`), never Coastline's logo.
-- Keep `overlay-vertical` strictly inside its 3 collision-free horizontal bands (`stat-card`: `y 288..406`, `lower-third`: `y 978..1128` via `bottom: 792px`, `captions`: `y 1148..1244` inside `x: 120..780`) so talking-head eyes/hair (`y 420..940`), stats, name plates, and Montserrat captions never collide.
+- In Mode B, hold the name on the torso at `y 1040..1150` from 0.0 to 3.2s. Leave a 0.2s gap, then show the stat at `y 288..406` from 3.4 to 7.5s. Check the tightest crop for hair and chin clearance.
+- Burn one line of up to three words at `y 1165..1244` with Montserrat ExtraBold at 64 px (62–66 px), centered at `x=540`. Set ASS alignment 2, MarginL=150, MarginR=150 and MarginV=676. Split cues when the rendered text including outline exceeds 480 px.
+- Check automatic transcripts against the recording before grouping words. Correct the verified mishearing “we were” to “we're” and the glued phrase “amenities-you” to “amenities, you” only where the audio supports them. Always write “move out” as two words without a hyphen. Use no em dashes.
 - Optional episode depth variables (`bg_image`, `book_cover`) may be supplied on local gitignored runs behind the calibrated dark scrim while keeping text contrast >= 4.5:1 AA and zero em dashes anywhere in on-screen text (mux VO or licensed audio post-render via FFmpeg/NLE).
 - Follow the two-band universal 9:16 safe zone: `768 px` upper band (`x: 120..888, y: 288..840`) for large `104px`/`96px` titles, and `660 px` lower band (`x: 120..780, y: 840..1248`) for captions, breakdown bars, and lower overlays so nothing hits TikTok's right rail.
 - Keep all 16:9 overlays, lower thirds, and YouTube long-form graphics inside 80% title-safe (`192 px` horizontal, `108 px` vertical: `x: 192..1728, y: 108..972`), and preserve bottom `220 px` clearance in the final 20s of YouTube long-form videos for end-screen widgets.

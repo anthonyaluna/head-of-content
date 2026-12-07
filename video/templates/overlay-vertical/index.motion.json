@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "duration": 6,
-  "notes": "3-band collision-free layout: stat-card y 288..406, lower-third y 978..1128 (bottom 792px), captions band y 1148..1244.",
+  "duration": 7.5,
+  "notes": "Lower third 0..3.2s at y 1040..1150, then stat 3.4..7.5s at y 288..406. Captions y 1165..1244.",
   "assertions": [
     { "kind": "appearsBy", "selector": ".lt-name", "bySec": 0.5 },
     { "kind": "appearsBy", "selector": ".lt-role", "bySec": 0.8 },
-    { "kind": "appearsBy", "selector": ".card-num", "bySec": 1.7 },
+    { "kind": "appearsBy", "selector": ".card-num", "bySec": 3.9 },
     { "kind": "staysInFrame", "selector": ".lt" },
     { "kind": "staysInFrame", "selector": ".card" }
   ]

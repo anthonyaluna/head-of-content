@@ -54,7 +54,7 @@
         max-width: 100%;
       }
       [data-composition-id="stat-card"] .card-num {
-        font-family: var(--font-title);
+        font-family: var(--font-body);
         font-weight: 700;
         font-variant-numeric: tabular-nums;
         font-size: 46px;
@@ -96,12 +96,12 @@
             card,
             { opacity: 0, scale: 0.96, transformOrigin: "50% 50%" },
             { opacity: 1, scale: 1, duration: 0.38, ease: "expo.out" },
-            1.2
+            0
           );
           tl.to(
             card,
             { opacity: 0, scale: 0.98, duration: 0.22, ease: "power3.in" },
-            5.05
+            3.88
           );
         }
         window.__timelines["stat-card"] = tl;

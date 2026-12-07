@@ -26,7 +26,7 @@
     <meta name="viewport" content="width=1920, height=1080" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-      /* Coastline v1.4 tokens (video/brand/design.json), CE Brand Guidelines V3 2025, dark mode */
+      /* Coastline v1.5 tokens (video/brand/design.json), CE Brand Guidelines V3 2025, dark mode */
       :root {
         --bg-a: #333333;          /* Black (charcoal), primary palette */
         --bg-b: #333333;
@@ -42,10 +42,15 @@
         --rule: #f6b51f;
         --warn-bg: #ed2939;       /* Imperial Red: warnings only in Coastline videos */
         --font-title: "Montserrat", sans-serif;
+        --title-weight: 900;
+        --title-tracking: -0.02em;
         --font-body: "Montserrat", sans-serif;
       }
       /* Property Management Excellence sub-brand */
       html[data-brand="pme"] {
+        --font-title: "Oswald", sans-serif;
+        --title-weight: 700;
+        --title-tracking: 0;
         --bg-a: #0b1a4a;
         --bg-b: #000322;
         --panel: rgba(0, 3, 34, 0.92);
@@ -104,10 +109,10 @@
       }
       .title {
         font-family: var(--font-title);
-        font-weight: 700;
+        font-weight: var(--title-weight);
         text-transform: uppercase;
         line-height: 1.08;
-        letter-spacing: 0;
+        letter-spacing: var(--title-tracking);
       }
       .accent { color: var(--accent); }
       .rule {
