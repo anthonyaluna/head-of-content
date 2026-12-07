@@ -36,6 +36,21 @@
         line-height: 1.05;
         color: var(--ink);
       }
+      [data-composition-id="endscreen"] .pme-mark-row {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+      [data-composition-id="endscreen"] .book-cover {
+        display: none;
+        width: 170px;
+        height: auto;
+        border-radius: 6px;
+        filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.55));
+        flex-shrink: 0;
+      }
+      [data-composition-id="endscreen"] .has-cover .book-cover { display: block; }
+      [data-composition-id="endscreen"] .has-cover .pme-title { font-size: 62px; }
       [data-composition-id="endscreen"] .pme-rule {
         width: 360px;
         height: 8px;
@@ -70,7 +85,7 @@
         </div>
         <!-- Property Management Excellence: title, subtitle and author from the cover -->
         <div class="brand-block ec-pme">
-          <div class="mark">
+          <div class="mark pme-mark-row">
             <div class="lockup title pme-title">Property<br />Management<br /><span class="accent">Excellence</span></div>
           </div>
           <div class="pme-rule ec-rule"></div>
@@ -85,8 +100,19 @@
         const E = window.__episode || {};
         const brand = E.brand === "pme" ? "pme" : "coastline";
         const block = R.querySelector(brand === "pme" ? ".ec-pme" : ".ec-coastline");
-        if (E.logo) {
-          const mark = block.querySelector(".mark");
+        const mark = block.querySelector(".mark");
+        if (brand === "pme" && E.book_cover) {
+          const cov = document.createElement("img");
+          cov.className = "book-cover";
+          cov.alt = "Property Management Excellence book cover";
+          cov.onerror = () => {
+            mark.classList.remove("has-cover");
+            cov.remove();
+          };
+          cov.src = E.book_cover;
+          mark.insertBefore(cov, mark.firstChild);
+          mark.classList.add("has-cover");
+        } else if (E.logo && !(brand === "pme" && E.logo.indexOf("coastline_logo") !== -1)) {
           const img = document.createElement("img");
           img.className = "logo";
           img.alt = brand === "pme" ? "Property Management Excellence logo" : "Coastline Equity logo";

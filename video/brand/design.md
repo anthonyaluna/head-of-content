@@ -1,6 +1,6 @@
 # Coastline Visual Design Spec: Decision Log
 
-Status: **Draft for review (v1.3.0)** · Machine spec: `design.json` · Agent frame: `frame.md` · Governing source: **CE Brand Guidelines V3, 2025**
+Status: **Draft for review (v1.4.0)** · Machine spec: `design.json` · Agent frame: `frame.md` · Governing source: **CE Brand Guidelines V3, 2025**
 
 ## Decisions
 
@@ -23,6 +23,7 @@ Status: **Draft for review (v1.3.0)** · Machine spec: `design.json` · Agent fr
 | 2026-12-05 | **v1.3 bimodal duration rule** | Short-form Reels/TikTok target **Mode A (`10–12s` tight loop)** or **Mode B (`45–65s` spoken commentary)**; avoid the `13–25s` empirical trough. | Coastline empirical calibration (`n=1,188` posts) shows `13–25s` IG Reels lag both `<=12s` loops (`242` median views, `55.6%` retention) and `46–90s` spoken commentary. |
 | 2026-12-05 | **v1.3 role-based motion & legibility** | `expo.out`/`power4.out` arrivals, `power3.in` exits `40–50%` shorter, dead-still landed titles, zero creeping `scale`, no scene opacity crossfades, zero frame-0 specks/`first_frame_empty`, `tabular-nums` for percentages/metrics, `var(--ink)` on `.stat-label`/`.ec-line2`. | Fixes HyperFrames v1.2 critique issues: removes `1 -> 1.03` scale creep, removes the `scaleX: 0.15` frame-0 rule speck, prevents `20%` reading like `28%` on mobile, and raises `.stat-label`/`.ec-line2` contrast from `3.7:1` gray to `11.6:1`/`21:1`. |
 | 2026-12-05 | **v1.3 HyperFrames 0.10.15 & format pack** | Pin `hyperframes@0.10.15` across templates; add `overlay-vertical` (9:16 transparent) and `youtube-longform` (16:9 chapter/callout/endscreen) alongside `reel-data` and `overlay-lower-third`, all validated with `index.motion.json` (`version: 1`) and `--strict` safe-zone gates. | Covers every active short-form, talking-head overlay, and YouTube long-form format under deterministic motion and safe-zone assertions. |
+| 2026-12-07 | **v1.4 Collision-free 9:16 overlays, visual depth & PME purity** | Compact `overlay-vertical` `stat-card` (`y: 288..406`), lift `lower-third` to `bottom: 792px` (`y: 978..1128`), reserve `y: 1148..1244` for Montserrat captions; add subtle architectural grid/vignette, glass borders, and optional `bg_image` / `book_cover` episode vars (VO/licensed audio muxed post-render via FFmpeg or NLE because HyperFrames `0.10.15` reads static authored `<audio src>` only); forbid `coastline_logo.svg` on PME content and enforce zero em dashes across all video copy. | Visual audit on real 4K footage showed `y: 304..540` stat cards hit seated hairlines and `bottom: 688px` overlapped lower captions; `n=1,188` multi-platform calibration (FB `300`, IG `241`, LI `468`, TikTok `38`, YouTube `141`) backs studio depth, real footage, and zero-placeholder thumbnails. |
 
 ## Brand evidence
 
@@ -61,7 +62,7 @@ Note: the guide prints Yellow Tuscany's RGB as 256, 181, 31. 256 is not a valid 
 2. Unverified metrics shown as fact. Demo numbers carry "Illustrative figures". Real numbers carry a source. Missing evidence stays **Pending**.
 3. Client street addresses, unit numbers, tenant names, or internal staff names.
 4. Legal topics (AB 1482, rent control, eviction, just cause, fair housing) without the CA disclaimer card.
-5. Em dashes in Facebook copy.
+5. Em dashes in Coastline or PME video copy, captions, overlays, or Facebook posts.
 6. Yellow as text on light backgrounds, or Blue Sapphire as text on charcoal.
 7. Colors outside the V3 guide palette, including the retired 2012 blue and gold.
 8. Text outside the 9:16 universal safe zone (`upper` 288..840 vertical × 120..888 horizontal; `lower` 840..1248 vertical × 120..780 horizontal) or 16:9 80% title-safe (108..972 vertical × 192..1728 horizontal).

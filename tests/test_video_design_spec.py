@@ -120,8 +120,8 @@ class DesignSpecTests(unittest.TestCase):
         self.assertLessEqual(SPEC['safe_zones']['captions_bottom_edge_max_y'], z['bottom'])
         self.assertGreaterEqual(SPEC['type_scale_px_1080w']['minimum'], 28)
 
-    def test_v13_two_band_safe_zones_and_formats(self):
-        self.assertEqual(SPEC['_meta']['version'], '1.3.0')
+    def test_v14_safe_zones_overlay_bands_and_formats(self):
+        self.assertEqual(SPEC['_meta']['version'], '1.4.0')
         uni = SPEC['safe_zones']['universal_9x16_1080x1920']
         self.assertEqual(uni['upper'], {'top': 288, 'bottom': 840, 'left': 120, 'right': 888})
         self.assertEqual(uni['lower'], {'top': 840, 'bottom': 1248, 'left': 120, 'right': 780})
@@ -131,6 +131,10 @@ class DesignSpecTests(unittest.TestCase):
                     'youtube_thumbnail', 'overlay', 'overlay_vertical', 'linkedin_card'):
             self.assertIn(fmt, SPEC['formats'], fmt)
         self.assertEqual(SPEC['formats']['reel']['duration_s'], [10, 75])
+        ov_bands = SPEC['formats']['overlay_vertical']['collision_free_bands']
+        self.assertEqual(ov_bands['stat_card_y'], [288, 406])
+        self.assertEqual(ov_bands['lower_third_y'], [978, 1128])
+        self.assertEqual(ov_bands['captions_y'], [1148, 1244])
 
     def test_never_list_keeps_core_guardrails(self):
         text = ' '.join(SPEC['never']).lower()
@@ -213,6 +217,37 @@ class TemplateTests(unittest.TestCase):
         yt_html = (VIDEO / 'templates/youtube-longform/index.html').read_text(encoding='utf-8')
         self.assertIn('left: 192px', yt_html)
         self.assertIn('top: 108px', yt_html)
+
+    def test_v14_overlay_vertical_collision_free_and_media_extensions(self):
+        ov_sc = (VIDEO / 'templates/overlay-vertical/compositions/stat-card.html').read_text(encoding='utf-8')
+        self.assertIn('top: 288px', ov_sc)
+        self.assertIn('max-height: 118px', ov_sc)
+        self.assertIn('text-overflow: ellipsis', ov_sc)
+        self.assertIn('justify-content: space-between', ov_sc)
+        self.assertNotIn('x: -', ov_sc)
+        ov_lt = (VIDEO / 'templates/overlay-vertical/compositions/lower-third.html').read_text(encoding='utf-8')
+        self.assertIn('bottom: 792px', ov_lt)
+        for tname in ('reel-data', 'youtube-longform'):
+            idx = (VIDEO / f'templates/{tname}/index.html').read_text(encoding='utf-8')
+            for ext_var in ('bg_image', 'book_cover'):
+                self.assertIn(f'"id":"{ext_var}"', idx, (tname, ext_var))
+            self.assertNotIn('createElement("audio")', idx, tname)
+            self.assertNotIn('data-var-src="audio_src"', idx, tname)
+        for tname in self.TEMPLATES:
+            idx = (VIDEO / f'templates/{tname}/index.html').read_text(encoding='utf-8')
+            self.assertIn('{"value":"coastline"', idx, tname)
+            self.assertIn('{"value":"pme"', idx, tname)
+        cov = (VIDEO / 'brand/platform-coverage.md').read_text(encoding='utf-8')
+        self.assertEqual(cov.count('## 1. '), 1)
+
+    def test_v14_zero_em_dashes_and_pme_brand_purity_in_episodes(self):
+        for ep in (VIDEO / 'templates').glob('*/episodes/*.json'):
+            values = json.loads(ep.read_text(encoding='utf-8'))
+            for k, v in values.items():
+                if isinstance(v, str):
+                    self.assertNotIn('\u2014', v, f'Em dash found in {ep} key={k}')
+            if values.get('brand') == 'pme':
+                self.assertNotIn('coastline_logo', str(values.get('logo', '')), ep)
 
 
 class PublicRepoHygieneTests(unittest.TestCase):

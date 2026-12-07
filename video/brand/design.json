@@ -1,8 +1,8 @@
 {
   "_meta": {
     "brand": "Coastline Equity",
-    "version": "1.3.0",
-    "decided": "2026-12-05",
+    "version": "1.4.0",
+    "decided": "2026-12-07",
     "status": "draft-for-review",
     "schema_note": "Core keys follow Mohcen56/ytb-edit-kit theme.py. Extra keys (sources, modes, sub_brands, safe_zones, formats, logo, never) are Coastline extensions.",
     "sources": [
@@ -86,7 +86,7 @@
       "chip_bg": "#FFFFFF",
       "chip_text": "#000322",
       "rule_note": "The cover's sampled rule (#166180 / #F5B41C / #EB2B3A) is the guide's secondary palette, so PME uses the exact guide hexes. PME red is for large text only (4.8:1 on midnight). It never appears in Coastline-branded videos, where red means warning.",
-      "logo": "None found in OneDrive (searched Content and IP Library and Documents - Marketing). The PME end card uses the typographic title from the cover."
+      "logo": "No standalone PME SVG logo on file; PME end cards use the stacked Property Management Excellence typographic wordmark paired with an optional 3D book_cover PNG (never Coastline Equity logo files)."
     }
   },
 
@@ -234,6 +234,12 @@
       "container": "mov-prores-4444",
       "web_alt": "webm-vp9-alpha",
       "safe_zone": "universal_9x16_1080x1920",
+      "collision_free_bands": {
+        "stat_card_y": [288, 406],
+        "speaker_head_y": [420, 940],
+        "lower_third_y": [978, 1128],
+        "captions_y": [1148, 1244]
+      },
       "mode": "dark"
     },
     "linkedin_card": { "width": 1080, "height": 1350, "mode": "light" }
@@ -242,7 +248,8 @@
   "assets": {
     "coastline_logo_on_dark": "assets/coastline_logo.svg (Official_White..svg, local gitignored placement)",
     "coastline_logo_on_light": "assets/coastline_logo_light.svg (Official SA.svg, local gitignored placement)",
-    "pme_logo": "None on file. Typographic end card."
+    "pme_logo": "Stacked Property Management Excellence wordmark plus optional gitignored assets/pme_book_cover.png (never coastline_logo.svg).",
+    "optional_episode_vars": ["bg_image", "book_cover"]
   },
 
   "never": [
@@ -250,7 +257,7 @@
     "Show unverified metrics as fact; demo numbers carry an 'Illustrative figures' label and real numbers carry a source",
     "Show client street addresses, unit numbers, tenant names, or internal staff names",
     "Touch legal topics (AB 1482, rent control, eviction, just cause, fair housing) without the CA disclaimer card",
-    "Use em dashes in Facebook copy",
+    "Use em dashes in Coastline or PME video copy, captions, overlays, or Facebook posts",
     "Use Yellow Tuscany #F6B51F as text on light backgrounds, or Blue Sapphire #126180 as text on charcoal",
     "Use colors outside the V3 brand guide palette; the superseded 2012 blue #00597C and gold #FECF52 are retired",
     "Place captions or key text outside the 9:16 universal safe zone (upper x:120..888 y:288..840; lower x:120..780 y:840..1248) or 16:9 80% title-safe (192..1728, 108..972)",

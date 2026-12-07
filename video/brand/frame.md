@@ -1,6 +1,6 @@
 ---
 name: Coastline Equity
-version: 1.3.0
+version: 1.4.0
 source: CE Brand Guidelines V3, 2025
 mode_default: dark
 colors:
@@ -29,6 +29,7 @@ safe_zone_9x16:
   reels: { top: 288, bottom: 1248, left: 120, right: 888 }
   universal_upper: { top: 288, bottom: 840, left: 120, right: 888 }   # 768 px wide for large titles
   universal_lower: { top: 840, bottom: 1248, left: 120, right: 780 }  # 660 px wide clearing TikTok right rail
+  overlay_vertical_bands: { stat_card: "288..406", speaker_face: "420..940", lower_third: "978..1128", captions: "1148..1244" }
   shorts: { top: 288, bottom: 1248, left: 48, right: 888 }
 safe_zone_16x9:
   title_safe_80pct: { top: 108, bottom: 972, left: 192, right: 1728 }
@@ -56,7 +57,9 @@ Calm, institutional and operator-grade. Southern California multifamily and comm
 - Use `var(--ink)` (`#F5F5F5` on Coastline dark, `#FFFFFF` on PME) on `.stat-label` and `.ec-line2` instead of dim muted gray so labels remain legible on phone screens.
 - Caption chips are yellow with charcoal text. Evidence tags are Blue Sapphire with white text.
 - Overlay panels are charcoal at 92% opacity with a yellow edge bar.
-- Use the official monochrome logo files only: `Official_White..svg` (`assets/coastline_logo.svg`) on dark and `Official SA.svg` (`assets/coastline_logo_light.svg`) on light, with clear space X on every side.
+- Use the official monochrome logo files only: `Official_White..svg` (`assets/coastline_logo.svg`) on dark and `Official SA.svg` (`assets/coastline_logo_light.svg`) on light, with clear space X on every side. For `brand: "pme"`, use the stacked PME typographic wordmark and optional `book_cover` (`assets/pme_book_cover.png`), never Coastline's logo.
+- Keep `overlay-vertical` strictly inside its 3 collision-free horizontal bands (`stat-card`: `y 288..406`, `lower-third`: `y 978..1128` via `bottom: 792px`, `captions`: `y 1148..1244` inside `x: 120..780`) so talking-head eyes/hair (`y 420..940`), stats, name plates, and Montserrat captions never collide.
+- Optional episode depth variables (`bg_image`, `book_cover`) may be supplied on local gitignored runs behind the calibrated dark scrim while keeping text contrast >= 4.5:1 AA and zero em dashes anywhere in on-screen text (mux VO or licensed audio post-render via FFmpeg/NLE).
 - Follow the two-band universal 9:16 safe zone: `768 px` upper band (`x: 120..888, y: 288..840`) for large `104px`/`96px` titles, and `660 px` lower band (`x: 120..780, y: 840..1248`) for captions, breakdown bars, and lower overlays so nothing hits TikTok's right rail.
 - Keep all 16:9 overlays, lower thirds, and YouTube long-form graphics inside 80% title-safe (`192 px` horizontal, `108 px` vertical: `x: 192..1728, y: 108..972`), and preserve bottom `220 px` clearance in the final 20s of YouTube long-form videos for end-screen widgets.
 - Follow the bimodal short-form duration rule: ship **Mode A (`10–12s` tight loop)** or **Mode B (`45–65s` spoken commentary)**; exit the `13–25s` empirical dead zone.
