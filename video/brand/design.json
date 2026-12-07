@@ -249,7 +249,7 @@
     "coastline_logo_on_dark": "assets/coastline_logo.svg (Official_White..svg, local gitignored placement)",
     "coastline_logo_on_light": "assets/coastline_logo_light.svg (Official SA.svg, local gitignored placement)",
     "pme_logo": "Stacked Property Management Excellence wordmark plus optional gitignored assets/pme_book_cover.png (never coastline_logo.svg).",
-    "optional_episode_vars": ["bg_image", "audio_src", "book_cover"]
+    "optional_episode_vars": ["bg_image", "book_cover"]
   },
 
   "never": [

@@ -106,6 +106,12 @@ npx --yes hyperframes@0.10.15 check --safe-zone standard --strict
 npx --yes hyperframes@0.10.15 render --quality delivery --variables-file episodes/demo-coastline.json -o renders/yt-pack.mp4
 ```
 
+To add verified Anthony voiceover or licensed audio to a rendered `reel-data` / `youtube-longform` MP4, mux post-render via FFmpeg (or in your NLE) because HyperFrames `0.10.15` requires static authored audio `src` files rather than dynamic `data-var-src` paths:
+
+```bash
+ffmpeg -i reel.mp4 -i vo.mp3 -filter_complex "[1:a]adelay=200|200,apad=whole_dur=12.0[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -t 12.0 -movflags +faststart reel-with-vo.mp4
+```
+
 Use `"brand": "pme"` in the episode file for Property Management Excellence content.
 
 ## 5. Import alpha overlays into your NLE

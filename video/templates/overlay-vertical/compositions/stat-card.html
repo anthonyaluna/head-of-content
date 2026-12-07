@@ -1,12 +1,14 @@
 <template id="stat-card-template">
   <div class="scene" data-composition-id="stat-card" data-width="1080" data-height="1920">
     <style>
-      /* Universal 9:16 compact top-header badge: x 120..772, y 288..406 (clears seated hairlines y >= 420) */
+      /* Universal 9:16 compact top-header badge: x 120..780, y 288..406 (clears seated hairlines y >= 420) */
       [data-composition-id="stat-card"] .card {
         position: absolute;
         left: 120px;
         top: 288px;
-        width: 652px;
+        width: 660px;
+        max-height: 118px;
+        overflow: hidden;
         background: var(--panel);
         border: 1px solid rgba(255, 255, 255, 0.14);
         border-radius: 10px;
@@ -19,11 +21,11 @@
         background: var(--rule);
       }
       [data-composition-id="stat-card"] .card-body {
-        padding: 10px 20px 12px;
+        padding: 10px 16px 12px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 14px;
+        gap: 12px;
       }
       [data-composition-id="stat-card"] .card-meta {
         flex: 1;
@@ -32,7 +34,12 @@
       [data-composition-id="stat-card"] .evidence {
         font-size: 28px;
         line-height: 1.05;
-        padding: 4px 12px;
+        padding: 4px 10px;
+        letter-spacing: 0.02em;
+        max-width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       [data-composition-id="stat-card"] .card-label {
         font-family: var(--font-body);
@@ -41,12 +48,16 @@
         line-height: 1.15;
         color: var(--ink);
         margin-top: 6px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
       }
       [data-composition-id="stat-card"] .card-num {
         font-family: var(--font-title);
         font-weight: 700;
         font-variant-numeric: tabular-nums;
-        font-size: 48px;
+        font-size: 46px;
         line-height: 1;
         color: var(--num);
         white-space: nowrap;
@@ -69,26 +80,27 @@
         const E = window.__episode || {};
         const card = R.querySelector(".card");
         const ev = R.querySelector(".evidence");
+        const clamp = (s, max) => (s && s.length > max ? s.slice(0, max - 3).trimEnd() + "..." : (s || ""));
         if (E.evidence) {
           ev.className = "evidence " + E.evidence.cls;
-          ev.textContent = E.evidence.text;
+          ev.textContent = E.evidence.cls.includes("sourced") ? clamp(E.evidence.text, 28) : E.evidence.text;
         }
-        R.querySelector(".card-label").textContent = E.stat_label || "";
+        R.querySelector(".card-label").textContent = clamp(E.stat_label || "", 29);
         R.querySelector(".card-num").textContent = E.stat_value || "";
         const tl = gsap.timeline({ paused: true });
         if (E.show_stat === false || !E.stat_value) {
           card.style.display = "none";
         } else {
-          /* Settle cleanly from y=288 without creeping above the safe band */
+          /* Settle cleanly inside x: 120..780, y: 288..406 with inward scale + opacity */
           tl.fromTo(
             card,
-            { opacity: 0, x: -16 },
-            { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" },
+            { opacity: 0, scale: 0.96, transformOrigin: "50% 50%" },
+            { opacity: 1, scale: 1, duration: 0.38, ease: "expo.out" },
             1.2
           );
           tl.to(
             card,
-            { opacity: 0, x: -12, duration: 0.22, ease: "power3.in" },
+            { opacity: 0, scale: 0.98, duration: 0.22, ease: "power3.in" },
             5.05
           );
         }

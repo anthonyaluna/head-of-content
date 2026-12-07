@@ -6,7 +6,7 @@
   variables only reach this top-level composition.
 -->
 <html lang="en" data-resolution="portrait" data-composition-variables='[
-  {"id":"brand","type":"enum","label":"Brand","options":["coastline","pme"],"default":"coastline","description":"Which brand this video promotes. Sets palette and end card.","portrays":["subject_name"]},
+  {"id":"brand","type":"enum","label":"Brand","options":[{"value":"coastline","label":"Coastline Equity"},{"value":"pme","label":"Property Management Excellence"}],"default":"coastline","description":"Which brand this video promotes. Sets palette and end card.","portrays":["subject_name"]},
   {"id":"hook_pre","type":"string","label":"Hook (before accent)","default":"Where a unit"},
   {"id":"hook_accent","type":"string","label":"Hook accent word","default":"turnover"},
   {"id":"hook_post","type":"string","label":"Hook (after accent)","default":"budget goes"},
@@ -31,7 +31,6 @@
   {"id":"cap3","type":"string","label":"Caption 3 (5.7-9.5s)","default":"Vacant days are the biggest line"},
   {"id":"logo","type":"string","label":"End card logo file","default":"","description":"Path under assets/. Empty uses the typographic lockup.","portrays":["subject_logo"]},
   {"id":"bg_image","type":"string","label":"Background photo (optional)","default":"","description":"Path under assets/. Renders full-bleed behind a brand dark scrim."},
-  {"id":"audio_src","type":"string","label":"Licensed audio track (optional)","default":"","description":"Path under assets/ (VO or licensed music). Empty renders silent."},
   {"id":"book_cover","type":"string","label":"PME 3D book cover (optional)","default":"","description":"Path under assets/. Shown beside PME end card lockup."}
 ]'>
   <head>
@@ -39,7 +38,7 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-      /* Coastline v1.3 tokens (video/brand/design.json), CE Brand Guidelines V3 2025, dark mode */
+      /* Coastline v1.4 tokens (video/brand/design.json), CE Brand Guidelines V3 2025, dark mode */
       :root {
         --bg-a: #333333;          /* Black (charcoal), primary palette */
         --bg-b: #333333;
@@ -154,13 +153,6 @@
           wrap.appendChild(img);
           wrap.appendChild(scrim);
           rootEl.insertBefore(wrap, rootEl.firstChild);
-        }
-        if (v.audio_src) {
-          const aud = document.createElement("audio");
-          aud.src = v.audio_src;
-          aud.setAttribute("data-start", "0");
-          aud.setAttribute("data-duration", "12");
-          rootEl.appendChild(aud);
         }
       })();
       window.__timelines = window.__timelines || {};

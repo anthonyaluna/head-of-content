@@ -221,13 +221,24 @@ class TemplateTests(unittest.TestCase):
     def test_v14_overlay_vertical_collision_free_and_media_extensions(self):
         ov_sc = (VIDEO / 'templates/overlay-vertical/compositions/stat-card.html').read_text(encoding='utf-8')
         self.assertIn('top: 288px', ov_sc)
+        self.assertIn('max-height: 118px', ov_sc)
+        self.assertIn('text-overflow: ellipsis', ov_sc)
         self.assertIn('justify-content: space-between', ov_sc)
+        self.assertNotIn('x: -', ov_sc)
         ov_lt = (VIDEO / 'templates/overlay-vertical/compositions/lower-third.html').read_text(encoding='utf-8')
         self.assertIn('bottom: 792px', ov_lt)
         for tname in ('reel-data', 'youtube-longform'):
             idx = (VIDEO / f'templates/{tname}/index.html').read_text(encoding='utf-8')
-            for ext_var in ('bg_image', 'audio_src', 'book_cover'):
+            for ext_var in ('bg_image', 'book_cover'):
                 self.assertIn(f'"id":"{ext_var}"', idx, (tname, ext_var))
+            self.assertNotIn('createElement("audio")', idx, tname)
+            self.assertNotIn('data-var-src="audio_src"', idx, tname)
+        for tname in self.TEMPLATES:
+            idx = (VIDEO / f'templates/{tname}/index.html').read_text(encoding='utf-8')
+            self.assertIn('{"value":"coastline"', idx, tname)
+            self.assertIn('{"value":"pme"', idx, tname)
+        cov = (VIDEO / 'brand/platform-coverage.md').read_text(encoding='utf-8')
+        self.assertEqual(cov.count('## 1. '), 1)
 
     def test_v14_zero_em_dashes_and_pme_brand_purity_in_episodes(self):
         for ep in (VIDEO / 'templates').glob('*/episodes/*.json'):
